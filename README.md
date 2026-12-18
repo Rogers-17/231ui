@@ -1,0 +1,95 @@
+# 231UI
+
+> Built for Liberia. Designed for everyone.
+
+231UI is an open-source, framework-independent design system, UI library and localization toolkit for Liberian digital products: accessible, mobile-first and light on data.
+
+**Status: pre-alpha (Milestone 1 of 6).** Nothing is published to npm or a CDN yet. All APIs are experimental. See the [roadmap](docs/roadmap.md).
+
+## What works today
+
+| Package                            | What it does                                                                                                  | Status                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------- |
+| [`@231ui/css`](packages/css)       | Standalone stylesheet for forms and buttons. Plain HTML, **no JavaScript or build step**. 3.1 KB gzip.        | Experimental          |
+| [`@231ui/tokens`](packages/tokens) | Design tokens as CSS variables, JSON and JS; light and dark themes; WCAG-checked contrast.                    | Experimental          |
+| [`@231ui/core`](packages/core)     | Liberian phone validation and formatting, county lookup, exact LRD/USD money handling, for browsers and Node. | Experimental          |
+| [`@231ui/data`](packages/data)     | Versioned datasets with provenance: LTA numbering plan, 15 counties, currencies. JSON for any language.       | Experimental          |
+| `@231ui/web`                       | Custom elements (`<lr-phone-input>`, …)                                                                       | Planned (Milestone 2) |
+
+## Quick look
+
+### Plain HTML, no build step
+
+```html
+<link rel="stylesheet" href="231ui.min.css" />
+
+<div class="lr-field">
+  <label class="lr-label" for="phone">Phone number</label>
+  <div class="lr-input-group">
+    <span class="lr-input-group__addon" aria-hidden="true">+231</span>
+    <input class="lr-input" id="phone" name="phone" type="tel" autocomplete="tel-national" />
+  </div>
+</div>
+<button class="lr-button" type="submit">Register</button>
+```
+
+Until the first release, build the file locally (`pnpm build`) and copy `packages/css/dist/231ui.min.css`.
+
+### Validation in the browser or on the server
+
+```js
+import { parsePhone, getCounty, parseMoney, formatMoney } from '@231ui/core';
+
+parsePhone('0770 123 456');
+// → { ok: true, value: { e164: '+231770123456', nationalNumber: '770123456', block: {…} } }
+
+parsePhone('+233 24 123 4567');
+// → { ok: false, error: { code: 'NOT_LIBERIAN', message: 'Only Liberian numbers (+231) are supported.' } }
+
+getCounty('Rivercess')?.code; // → 'LR-RI'
+
+const fee = parseMoney('1,500.50', 'LRD');
+if (fee.ok) formatMoney(fee.value); // → 'L$1,500.50' (exact: bigint minor units)
+```
+
+Phone numbers are validated against the Liberia Telecommunications Authority's published allocations (via the ITU). Validation is syntactic: it cannot tell whether a number is in service or who owns it.
+
+## Try the examples
+
+```bash
+corepack enable          # provides the pinned pnpm version
+pnpm install
+pnpm build
+```
+
+- [examples/html](examples/html/index.html): open the file directly in a browser. No JavaScript.
+- [examples/vanilla-js](examples/vanilla-js/index.html): run `npx serve .` from the repository root and open `/examples/vanilla-js/` (browsers block ES modules on `file://`).
+- [examples/node](examples/node/validate.mjs): `pnpm smoke`.
+
+## Principles
+
+1. **The web comes first.** HTML and CSS work alone; JavaScript enhances.
+2. **Frameworks are optional.** React, Vue and others are integrations, never requirements.
+3. **Verified data only.** Every dataset names its source, date, license and known gaps.
+4. **Exact money.** No floating point, no implicit currency conversion.
+5. **Accessible by default.** WCAG 2.2 AA is the target, and contrast is tested in CI.
+6. **Light on data.** System fonts, small bundles, budgets enforced in CI.
+7. **Privacy.** No telemetry. 231UI never collects or logs phone numbers, addresses or payment data.
+
+## Documentation
+
+- [Product brief](docs/product-brief.md): the original specification
+- [Architecture review](docs/architecture/review.md) and [decision records](docs/adr/README.md)
+- [Component API conventions](docs/conventions/component-api.md)
+- [Brand guidelines (proposal)](docs/brand/guidelines.md)
+- [Dataset sourcing plan](docs/data/sourcing-plan.md)
+- [Performance budgets](docs/architecture/performance.md)
+- [Roadmap](docs/roadmap.md)
+
+## Contributing
+
+Contributions are welcome, especially from Liberian developers and anyone who can help verify data. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE). Third-party dataset licenses are recorded per dataset in `@231ui/data`.
