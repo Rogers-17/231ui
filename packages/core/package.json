@@ -1,0 +1,33 @@
+{
+  "name": "@231ui/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-independent Liberian validation and formatting utilities: phone numbers, counties, money.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@231ui/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./browser": "./dist/browser/231ui-core.min.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs dist && tsc -p tsconfig.build.json && node build/bundle.mjs",
+    "clean": "node ../../scripts/clean.mjs dist",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@231ui/data": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
