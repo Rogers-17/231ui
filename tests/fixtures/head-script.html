@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Classic script in head fixture</title>
+    <link rel="stylesheet" href="../../packages/css/dist/231ui.min.css" />
+    <link rel="stylesheet" href="fixture.css" />
+    <!-- Deliberately blocking and in <head>: elements upgrade before their children exist. -->
+    <script src="../../packages/web/dist/browser/231ui.global.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <lr-phone-input class="lr-field" required>
+        <label class="lr-label" for="phone">Phone number</label>
+        <input class="lr-input" id="phone" name="phone" />
+      </lr-phone-input>
+      <lr-county-select class="lr-field" label="County" name="county"></lr-county-select>
+    </main>
+  </body>
+</html>

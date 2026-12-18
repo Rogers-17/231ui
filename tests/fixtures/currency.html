@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Currency input fixture</title>
+    <link rel="stylesheet" href="../../packages/css/dist/231ui.min.css" />
+    <link rel="stylesheet" href="fixture.css" />
+    <script type="module" src="../../packages/web/dist/browser/231ui.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Currency input</h1>
+      <form id="form" action="submitted.html" method="get">
+        <lr-currency-input id="with-select" class="lr-field" normalized-name="amount_decimal">
+          <label class="lr-label" for="amount">Amount</label>
+          <div class="lr-input-group">
+            <select class="lr-select" id="currency" name="currency" aria-label="Currency">
+              <option value="LRD">LRD</option>
+              <option value="USD">USD</option>
+            </select>
+            <input class="lr-input lr-input--numeric" id="amount" name="amount" />
+          </div>
+        </lr-currency-input>
+
+        <lr-currency-input id="grouped" class="lr-field" currency="USD" format="grouped" required>
+          <label class="lr-label" for="amount2">Price in US dollars</label>
+          <input class="lr-input lr-input--numeric" id="amount2" name="amount2" />
+        </lr-currency-input>
+
+        <lr-currency-input id="negative" class="lr-field" currency="LRD" allow-negative>
+          <label class="lr-label" for="amount3">Adjustment</label>
+          <input class="lr-input lr-input--numeric" id="amount3" name="amount3" />
+        </lr-currency-input>
+
+        <button class="lr-button" type="submit">Submit</button>
+      </form>
+
+      <lr-currency-input id="no-currency">
+        <label class="lr-label" for="amount4">No currency</label>
+        <input class="lr-input" id="amount4" />
+      </lr-currency-input>
+    </main>
+  </body>
+</html>

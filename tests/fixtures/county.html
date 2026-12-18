@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>County select fixture</title>
+    <link rel="stylesheet" href="../../packages/css/dist/231ui.min.css" />
+    <link rel="stylesheet" href="fixture.css" />
+    <script type="module" src="../../packages/web/dist/browser/231ui.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>County select</h1>
+      <form id="form" action="submitted.html" method="get">
+        <lr-county-select id="server" class="lr-field">
+          <label class="lr-label" for="county">County</label>
+          <select class="lr-select" id="county" name="county">
+            <option value="">Select a county</option>
+            <option value="LR-BM">Bomi</option>
+            <option value="LR-MO">Montserrado</option>
+          </select>
+        </lr-county-select>
+
+        <lr-county-select id="empty" class="lr-field" required>
+          <label class="lr-label" for="county2">Home county</label>
+          <select class="lr-select" id="county2" name="county2">
+            <option value="">Select a county</option>
+          </select>
+        </lr-county-select>
+
+        <lr-county-select
+          id="rendered"
+          class="lr-field"
+          name="county3"
+          label="County of birth"
+          placeholder="Choose one"
+          required
+        ></lr-county-select>
+
+        <button class="lr-button" type="submit">Submit</button>
+      </form>
+    </main>
+  </body>
+</html>

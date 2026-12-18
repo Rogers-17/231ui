@@ -1,0 +1,12 @@
+/* Page layout for test fixtures only; not part of 231UI. */
+body {
+  margin: 0;
+  background: var(--lr-color-bg);
+  color: var(--lr-color-fg);
+  font-family: var(--lr-font-family-sans);
+}
+main {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1rem;
+}

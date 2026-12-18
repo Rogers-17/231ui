@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Full form fixture</title>
+    <link rel="stylesheet" href="../../packages/css/dist/231ui.min.css" />
+    <link rel="stylesheet" href="fixture.css" />
+    <script type="module" src="../../packages/web/dist/browser/231ui.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Registration</h1>
+      <form id="form" action="submitted.html" method="get">
+        <div class="lr-field">
+          <label class="lr-label" for="name">Full name</label>
+          <input class="lr-input" id="name" name="name" autocomplete="name" />
+        </div>
+
+        <lr-phone-input class="lr-field" required normalized-name="phone_e164">
+          <label class="lr-label" for="phone">Phone number</label>
+          <input class="lr-input" id="phone" name="phone" />
+        </lr-phone-input>
+
+        <lr-county-select class="lr-field" required>
+          <label class="lr-label" for="county">County</label>
+          <select class="lr-select" id="county" name="county">
+            <option value="">Select a county</option>
+            <option value="LR-BM">Bomi</option>
+            <option value="LR-MO">Montserrado</option>
+          </select>
+        </lr-county-select>
+
+        <lr-currency-input class="lr-field" currency="LRD" required normalized-name="fee_decimal">
+          <label class="lr-label" for="fee">Fee (LRD)</label>
+          <input class="lr-input lr-input--numeric" id="fee" name="fee" />
+        </lr-currency-input>
+
+        <button class="lr-button" type="submit">Submit</button>
+        <button class="lr-button lr-button--secondary" type="reset">Reset</button>
+      </form>
+    </main>
+  </body>
+</html>

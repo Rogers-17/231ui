@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phone input fixture</title>
+    <link rel="stylesheet" href="../../packages/css/dist/231ui.min.css" />
+    <link rel="stylesheet" href="fixture.css" />
+    <script type="module" src="../../packages/web/dist/browser/231ui.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Phone input</h1>
+      <form id="form" action="submitted.html" method="get">
+        <lr-phone-input id="basic" class="lr-field">
+          <label class="lr-label" for="phone">Phone number</label>
+          <p class="lr-hint" id="phone-hint">For example 0770 123 456.</p>
+          <input class="lr-input" id="phone" name="phone" aria-describedby="phone-hint" />
+        </lr-phone-input>
+
+        <lr-phone-input
+          id="formatted"
+          class="lr-field"
+          required
+          format="international"
+          normalized-name="phone_e164"
+        >
+          <label class="lr-label" for="phone2">Mobile number</label>
+          <input class="lr-input" id="phone2" name="phone2" />
+        </lr-phone-input>
+
+        <lr-phone-input id="national" class="lr-field" format="national">
+          <label class="lr-label" for="phone3">Work number</label>
+          <input class="lr-input" id="phone3" name="phone3" />
+        </lr-phone-input>
+
+        <lr-phone-input id="relaxed" class="lr-field" allow-unallocated>
+          <label class="lr-label" for="phone4">Any 9-digit number</label>
+          <input class="lr-input" id="phone4" name="phone4" />
+        </lr-phone-input>
+
+        <lr-phone-input id="custom" class="lr-field" data-msg-too-short="Custom: too short.">
+          <label class="lr-label" for="phone5">Custom messages</label>
+          <input class="lr-input" id="phone5" name="phone5" type="text" />
+          <p class="lr-error" id="phone5-error" data-lr-error hidden></p>
+        </lr-phone-input>
+
+        <button class="lr-button" type="submit">Submit</button>
+      </form>
+
+      <lr-phone-input id="broken"></lr-phone-input>
+    </main>
+  </body>
+</html>
