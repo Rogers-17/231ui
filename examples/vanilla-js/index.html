@@ -1,0 +1,194 @@
+<!doctype html>
+<!--
+  231UI vanilla JavaScript example: the stylesheet plus the @231ui/core browser
+  bundle, imported as an ES module. No npm or bundler in the consuming page.
+
+  Browsers block ES modules on file:// URLs, so serve the repository root:
+    pnpm build
+    npx serve .            (or: python -m http.server 8080)
+  then open /examples/vanilla-js/.
+
+  The form still submits without JavaScript; the script only adds validation.
+-->
+<html lang="en" data-lr-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payment details · 231UI vanilla JS example</title>
+    <link rel="stylesheet" href="../../packages/css/dist/231ui.min.css" />
+    <link rel="stylesheet" href="../../packages/css/dist/base.min.css" />
+    <style>
+      main {
+        max-width: 32rem;
+        margin: 0 auto;
+        padding: var(--lr-space-6) var(--lr-space-4);
+      }
+      output {
+        display: block;
+        padding: var(--lr-space-3);
+        border-radius: var(--lr-radius-md);
+        background: var(--lr-color-bg-subtle);
+        font-family: var(--lr-font-family-mono);
+        font-size: var(--lr-font-size-sm);
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Payment details</h1>
+
+      <form id="form" action="#" method="get" novalidate>
+        <div class="lr-field">
+          <label class="lr-label" for="phone">Phone number</label>
+          <p class="lr-hint" id="phone-hint">For example 0770 123 456 or +231 886 123 456.</p>
+          <input
+            class="lr-input lr-input--numeric"
+            id="phone"
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            aria-describedby="phone-hint phone-error"
+          />
+          <p class="lr-error" id="phone-error" hidden></p>
+        </div>
+
+        <div class="lr-field">
+          <label class="lr-label" for="county">County</label>
+          <!-- Options are server-rendered so the form works without JavaScript. -->
+          <select class="lr-select" id="county" name="county" aria-describedby="county-error">
+            <option value="">Select a county</option>
+            <option value="LR-BM">Bomi</option>
+            <option value="LR-BG">Bong</option>
+            <option value="LR-GP">Gbarpolu</option>
+            <option value="LR-GB">Grand Bassa</option>
+            <option value="LR-CM">Grand Cape Mount</option>
+            <option value="LR-GG">Grand Gedeh</option>
+            <option value="LR-GK">Grand Kru</option>
+            <option value="LR-LO">Lofa</option>
+            <option value="LR-MG">Margibi</option>
+            <option value="LR-MY">Maryland</option>
+            <option value="LR-MO">Montserrado</option>
+            <option value="LR-NI">Nimba</option>
+            <option value="LR-RI">River Cess</option>
+            <option value="LR-RG">River Gee</option>
+            <option value="LR-SI">Sinoe</option>
+          </select>
+          <p class="lr-error" id="county-error" hidden></p>
+        </div>
+
+        <div class="lr-field">
+          <label class="lr-label" for="amount">Amount</label>
+          <label class="lr-visually-hidden" for="currency">Currency</label>
+          <div class="lr-input-group">
+            <select class="lr-select" id="currency" name="currency">
+              <option value="LRD">LRD</option>
+              <option value="USD">USD</option>
+            </select>
+            <input
+              class="lr-input lr-input--numeric"
+              id="amount"
+              name="amount"
+              inputmode="decimal"
+              autocomplete="off"
+              aria-describedby="amount-error"
+            />
+          </div>
+          <p class="lr-error" id="amount-error" hidden></p>
+        </div>
+
+        <button class="lr-button lr-button--block" type="submit">Continue</button>
+      </form>
+
+      <h2>What your server would receive</h2>
+      <output id="result" for="phone county amount currency" aria-live="polite">
+        Submit the form to see normalized values.
+      </output>
+    </main>
+
+    <script type="module">
+      import {
+        formatMoney,
+        isCountyCode,
+        parseMoney,
+        parsePhone,
+        toDecimalString,
+      } from '../../packages/core/dist/browser/231ui-core.min.js';
+
+      // Application-owned copy. Error codes are stable; wording is yours to translate.
+      const PHONE_MESSAGES = {
+        EMPTY: 'Enter your phone number.',
+        INVALID_CHARACTERS: 'Use digits only, for example 0770 123 456.',
+        NOT_LIBERIAN: 'Enter a Liberian (+231) number.',
+        TOO_SHORT: 'This number is too short. Liberian numbers have 9 digits after +231.',
+        TOO_LONG: 'This number is too long. Liberian numbers have 9 digits after +231.',
+        UNALLOCATED_RANGE: 'Check the number. It does not start like a Liberian number.',
+      };
+      const MONEY_MESSAGES = {
+        EMPTY: 'Enter an amount.',
+        INVALID_FORMAT: 'Enter an amount using digits, for example 1,500.00.',
+        TOO_MANY_DECIMALS: 'Use at most two decimal places.',
+        NEGATIVE_NOT_ALLOWED: 'Enter an amount of zero or more.',
+        UNSUPPORTED_CURRENCY: 'Choose LRD or USD.',
+      };
+
+      const form = document.getElementById('form');
+      const result = document.getElementById('result');
+
+      function setError(input, message) {
+        const error = document.getElementById(`${input.id}-error`);
+        error.textContent = message ?? '';
+        error.hidden = !message;
+        if (message) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+        return !message;
+      }
+
+      function checkPhone() {
+        const parsed = parsePhone(form.phone.value);
+        setError(form.phone, parsed.ok ? null : PHONE_MESSAGES[parsed.error.code]);
+        return parsed;
+      }
+
+      function checkCounty() {
+        const ok = isCountyCode(form.county.value);
+        setError(form.county, ok ? null : 'Select your county.');
+        return ok;
+      }
+
+      function checkAmount() {
+        const parsed = parseMoney(form.amount.value, form.currency.value);
+        setError(form.amount, parsed.ok ? null : MONEY_MESSAGES[parsed.error.code]);
+        return parsed;
+      }
+
+      // Validate on blur (not on every keystroke) so users are not interrupted mid-typing.
+      form.phone.addEventListener('blur', checkPhone);
+      form.county.addEventListener('change', checkCounty);
+      form.amount.addEventListener('blur', checkAmount);
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const phone = checkPhone();
+        const countyOk = checkCounty();
+        const amount = checkAmount();
+        if (!phone.ok || !countyOk || !amount.ok) {
+          form.querySelector('[aria-invalid="true"]')?.focus();
+          return;
+        }
+        result.textContent = JSON.stringify(
+          {
+            phone: phone.value.e164,
+            county: form.county.value,
+            currency: amount.value.currency,
+            amount: toDecimalString(amount.value),
+            display: formatMoney(amount.value),
+          },
+          null,
+          2,
+        );
+      });
+    </script>
+  </body>
+</html>
