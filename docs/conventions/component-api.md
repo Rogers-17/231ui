@@ -43,42 +43,53 @@
 - Works at 200% zoom and 320 px viewport width; respects reduced motion and forced colours.
 - Tested with axe-core (automated) and manually with a screen reader (NVDA or TalkBack) before a component is marked **stable**.
 
-## 5. Custom elements (`@231ui/web`), Milestone 2 proposal
+## 5. Custom elements (`@231ui/web`)
 
-Per [ADR-0001](../adr/0001-web-components-light-dom.md), elements live in light DOM and enhance native controls.
+Per [ADR-0001](../adr/0001-web-components-light-dom.md), elements live in light DOM and enhance native controls. The form value contract is [ADR-0008](../adr/0008-form-value-contract.md). Component pages: [phone input](../components/phone-input.md), [county select](../components/county-select.md), [currency input](../components/currency-input.md).
 
 ### Markup
 
 ```html
 <!-- Enhance mode (recommended): works without JavaScript and with any server. -->
-<lr-phone-input>
-  <label for="phone">Phone number</label>
-  <input id="phone" name="phone" type="tel" autocomplete="tel" />
+<lr-phone-input class="lr-field">
+  <label class="lr-label" for="phone">Phone number</label>
+  <input class="lr-input" id="phone" name="phone" />
 </lr-phone-input>
 ```
 
-If the expected native control is missing, the element logs a console warning naming the required markup and does nothing else. It never throws during upgrade.
+- If the expected native control is missing, the element logs one console warning naming the required markup and does nothing else. It never throws during upgrade.
+- If the control has no accessible name (`<label for>`, `aria-label` or `aria-labelledby`), the element logs a warning.
+- Elements upgraded before their children are parsed (a classic script in `<head>`) retry on `DOMContentLoaded`.
+- Importing `@231ui/web` on a server (no DOM) does not throw; definitions are skipped.
 
-### Form value contract (decision pending)
+### Form value contract
 
-| Situation       | Submitted value                                                                                                                                                                           |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| No JavaScript   | Raw text typed by the user, under the input's `name`.                                                                                                                                     |
-| With JavaScript | Proposed: the visible input keeps its `name` and is reformatted on blur (e.g. `+231 770 123 456`). An opt-in `normalized-name="phone_e164"` adds a hidden input carrying the E.164 value. |
+| Situation       | Submitted value                                                                                                                             |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| No JavaScript   | Raw text typed by the user, under the control's `name`.                                                                                     |
+| With JavaScript | The same raw value. Opt-in `format` rewrites it on blur when valid. Opt-in `normalized-name` adds a hidden input with the normalized value. |
 
 **Servers must always re-validate** with `@231ui/core` (Node) or the JSON datasets (other languages). Client-side validation is a convenience, not a guarantee.
 
 ### Properties, attributes and events
 
-- `value` (string) mirrors the native control. Typed getters expose parsed data, e.g. `phoneInput.phone → PhoneNumber | null`, `currencyInput.money → Money | null`.
-- Standard attributes are forwarded to the native control when set on the element: `required`, `disabled`, `readonly`, `placeholder`.
-- Native `input` and `change` events bubble from the inner control unchanged. 231UI adds `lr-validate` with `detail: { valid, code }` after each validation pass.
-- Validity uses the **Constraint Validation API** (`setCustomValidity`) on the inner control, so `form.checkValidity()`, `:invalid` and `reportValidity()` work.
+- `value` (string) mirrors the native control. Typed getters expose parsed data: `phone → PhoneNumber | null`, `county → County | null`, `money → Money | null`. `errorCode` gives the current code or `null`.
+- `checkValidity()` and `reportValidity()` delegate to the native control.
+- `disabled` and `required` set on the element are copied to the native control (and removed again when removed from the element). Attributes the author put on the control directly are never removed. Other attributes (`placeholder`, `readonly`, `autocomplete`) go on the native control.
+- Every attribute that also exists as a property has a setter that reflects to the attribute, because React 19 assigns properties on custom elements.
+- Native `input` and `change` events bubble from the inner control unchanged. 231UI adds a bubbling `lr-validate` event with `detail: { valid, code }` when the validity state changes.
+- Validity uses the **Constraint Validation API** (`setCustomValidity`) on the inner control, so `form.checkValidity()`, `:invalid` and `reportValidity()` work. Do not add `novalidate` to the form: the elements show errors and move focus when the browser blocks an invalid submit.
+
+### Errors
+
+- Shown on blur (only if the field has a value) and on a submit attempt; never while typing. Cleared on the first input that makes the value valid.
+- The error element is the first `[data-lr-error]` inside the element, or a generated `<p class="lr-error" data-lr-error>`. Render your own in framework templates so the framework owns the markup.
+- The error id is in the control's `aria-describedby` only while the error is visible; `aria-invalid="true"` is set at the same time.
 
 ### Localization
 
-- `messages` property: `{ [code]: string }` overrides per instance; `data-msg-<code>` attributes provide the same in HTML. English defaults ship in the component.
-- Numbers and money format with an explicit `locale` attribute; the default is `en`.
+- `messages` property: `{ [code]: string }` overrides per instance; `data-msg-<code>` attributes (code lowercased, `_` → `-`) provide the same in HTML. Priority: property, attribute, English default.
+- Error codes are public API; message wording is not.
 
 ## 6. Stability labels
 
@@ -88,4 +99,4 @@ Every public API is labelled in docs and JSDoc:
 - **Experimental:** may change in minor releases; feedback wanted.
 - **Planned:** documented intent only; not implemented.
 
-Milestone 1 status: all APIs are **experimental** until v0.1.0.
+All APIs, including the Milestone 2 elements, are **experimental** until v0.1.0. No element is labelled stable before a manual screen reader pass.
