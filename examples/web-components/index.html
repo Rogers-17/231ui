@@ -1,0 +1,124 @@
+<!doctype html>
+<!--
+  231UI web components example: the stylesheet plus the classic (IIFE) bundle of
+  @231ui/web. No npm, no bundler, no server needed: after `pnpm build`, open
+  this file directly in a browser (file:// works, because the bundle is a
+  classic script rather than an ES module).
+
+  In a real project, replace the relative paths with a version-pinned,
+  self-hosted copy of 231ui.min.css and 231ui.global.min.js.
+
+  Without JavaScript the form still renders and submits; the custom elements
+  only add validation, error messages and normalized hidden fields.
+-->
+<html lang="en" data-lr-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payment details · 231UI web components example</title>
+    <link rel="stylesheet" href="../../packages/css/dist/231ui.min.css" />
+    <link rel="stylesheet" href="../../packages/css/dist/base.min.css" />
+    <script defer src="../../packages/web/dist/browser/231ui.global.min.js"></script>
+    <style>
+      /* Page layout only. Everything else comes from 231UI. */
+      main {
+        max-width: 32rem;
+        margin: 0 auto;
+        padding: var(--lr-space-6) var(--lr-space-4);
+      }
+      output {
+        display: block;
+        padding: var(--lr-space-3);
+        border-radius: var(--lr-radius-md);
+        background: var(--lr-color-bg-subtle);
+        font-family: var(--lr-font-family-mono);
+        font-size: var(--lr-font-size-sm);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Payment details</h1>
+
+      <form id="form" action="#" method="get">
+        <lr-phone-input
+          class="lr-field"
+          required
+          format="international"
+          normalized-name="phone_e164"
+        >
+          <label class="lr-label" for="phone">Phone number</label>
+          <p class="lr-hint" id="phone-hint">For example 0770 123 456 or +231 886 123 456.</p>
+          <input
+            class="lr-input lr-input--numeric"
+            id="phone"
+            name="phone"
+            aria-describedby="phone-hint"
+          />
+        </lr-phone-input>
+
+        <lr-county-select class="lr-field" required>
+          <label class="lr-label" for="county">County</label>
+          <!-- Server-rendered options: the form works before and without JavaScript. -->
+          <select class="lr-select" id="county" name="county">
+            <option value="">Select a county</option>
+            <option value="LR-BM">Bomi</option>
+            <option value="LR-BG">Bong</option>
+            <option value="LR-GP">Gbarpolu</option>
+            <option value="LR-GB">Grand Bassa</option>
+            <option value="LR-CM">Grand Cape Mount</option>
+            <option value="LR-GG">Grand Gedeh</option>
+            <option value="LR-GK">Grand Kru</option>
+            <option value="LR-LO">Lofa</option>
+            <option value="LR-MG">Margibi</option>
+            <option value="LR-MY">Maryland</option>
+            <option value="LR-MO">Montserrado</option>
+            <option value="LR-NI">Nimba</option>
+            <option value="LR-RI">River Cess</option>
+            <option value="LR-RG">River Gee</option>
+            <option value="LR-SI">Sinoe</option>
+          </select>
+        </lr-county-select>
+
+        <lr-currency-input
+          class="lr-field"
+          required
+          format="grouped"
+          normalized-name="amount_decimal"
+        >
+          <label class="lr-label" for="amount">Amount</label>
+          <label class="lr-visually-hidden" for="currency">Currency</label>
+          <div class="lr-input-group">
+            <select class="lr-select" id="currency" name="currency">
+              <option value="LRD">LRD</option>
+              <option value="USD">USD</option>
+            </select>
+            <input class="lr-input lr-input--numeric" id="amount" name="amount" />
+          </div>
+        </lr-currency-input>
+
+        <button class="lr-button lr-button--block" type="submit">Continue</button>
+      </form>
+
+      <h2>What your server would receive</h2>
+      <output id="result" for="form" aria-live="polite"
+        >Submit the form to see the form data.</output
+      >
+    </main>
+
+    <script>
+      // Demo only: show the submitted form data instead of leaving the page.
+      // The submit event fires only after every 231UI element is valid.
+      document.getElementById('form').addEventListener('submit', function (event) {
+        event.preventDefault();
+        var lines = [];
+        new FormData(event.target).forEach(function (value, name) {
+          lines.push(name + ' = ' + value);
+        });
+        document.getElementById('result').textContent = lines.join('\n');
+      });
+    </script>
+  </body>
+</html>

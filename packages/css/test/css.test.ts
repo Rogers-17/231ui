@@ -63,7 +63,7 @@ describe('examples', () => {
   it('list exactly the 15 counties with ISO codes, matching @231ui/data', async () => {
     const { counties } = await import('../../data/src/index.js');
     const expected = counties.map((c) => `<option value="${c.code}">${c.name}</option>`);
-    for (const example of ['html', 'vanilla-js']) {
+    for (const example of ['html', 'vanilla-js', 'web-components']) {
       const html = readFileSync(
         new URL(`../../../examples/${example}/index.html`, import.meta.url),
         'utf8',
