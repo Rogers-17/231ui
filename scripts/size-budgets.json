@@ -1,0 +1,18 @@
+{
+  "$comment": "Gzip byte budgets for distributed files. Raising a budget needs a justification in the pull request. See docs/architecture/performance.md.",
+  "budgets": [
+    {
+      "files": ["packages/css/dist/231ui.min.css"],
+      "maxGzipBytes": 6144
+    },
+    {
+      "files": ["packages/css/dist/base.min.css"],
+      "maxGzipBytes": 1024
+    },
+    {
+      "label": "@231ui/core browser bundle (includes @231ui/data)",
+      "files": ["packages/core/dist/browser/231ui-core.min.js"],
+      "maxGzipBytes": 5120
+    }
+  ]
+}
