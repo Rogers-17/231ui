@@ -1,0 +1,60 @@
+{
+  "name": "@231ui/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "231UI custom elements: accessible, framework-independent enhancements for native form controls.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./src/index.ts",
+    "./src/define/*.ts",
+    "./dist/index.js",
+    "./dist/define/*.js",
+    "./dist/browser/*.js"
+  ],
+  "exports": {
+    ".": {
+      "@231ui/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./classes": {
+      "@231ui/source": "./src/classes.ts",
+      "types": "./dist/classes.d.ts",
+      "default": "./dist/classes.js"
+    },
+    "./phone-input": {
+      "@231ui/source": "./src/define/phone-input.ts",
+      "types": "./dist/define/phone-input.d.ts",
+      "default": "./dist/define/phone-input.js"
+    },
+    "./county-select": {
+      "@231ui/source": "./src/define/county-select.ts",
+      "types": "./dist/define/county-select.d.ts",
+      "default": "./dist/define/county-select.js"
+    },
+    "./currency-input": {
+      "@231ui/source": "./src/define/currency-input.ts",
+      "types": "./dist/define/currency-input.d.ts",
+      "default": "./dist/define/currency-input.js"
+    },
+    "./browser": "./dist/browser/231ui.min.js",
+    "./browser/global": "./dist/browser/231ui.global.min.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs dist && tsc -p tsconfig.build.json && node build/bundle.mjs",
+    "clean": "node ../../scripts/clean.mjs dist",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@231ui/core": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
