@@ -1,0 +1,41 @@
+name: Data correction
+description: Report missing, outdated or incorrect reference data (phone ranges, counties, currencies, …)
+labels: [data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you! Accurate data is the heart of 231UI. Please **do not** include anyone's real phone number, address or personal details.
+  - type: dropdown
+    id: dataset
+    attributes:
+      label: Dataset
+      options:
+        - Phone numbering plan
+        - Counties
+        - Currencies
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      placeholder: e.g. The LTA allocated a new mobile block 0XX on <date>.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary source URL
+      description: Regulator, statistics office or ISO publication. Secondary sources may be added below as supporting evidence.
+    validations:
+      required: true
+  - type: input
+    id: source-date
+    attributes:
+      label: Source publication or effective date
+  - type: textarea
+    id: supporting
+    attributes:
+      label: Supporting evidence (optional)
