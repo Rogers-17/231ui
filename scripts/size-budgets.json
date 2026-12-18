@@ -13,6 +13,16 @@
       "label": "@231ui/core browser bundle (includes @231ui/data)",
       "files": ["packages/core/dist/browser/231ui-core.min.js"],
       "maxGzipBytes": 5120
+    },
+    {
+      "label": "@231ui/web ES module bundle (includes @231ui/core and @231ui/data)",
+      "files": ["packages/web/dist/browser/231ui.min.js"],
+      "maxGzipBytes": 10240
+    },
+    {
+      "label": "@231ui/web classic script bundle (includes @231ui/core and @231ui/data)",
+      "files": ["packages/web/dist/browser/231ui.global.min.js"],
+      "maxGzipBytes": 10240
     }
   ]
 }
