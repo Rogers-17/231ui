@@ -1,0 +1,136 @@
+<!doctype html>
+<!--
+  231UI plain HTML example: no JavaScript, no npm, no build step.
+  Open this file directly in a browser after `pnpm build` (which produces the CSS).
+  In a real project, replace the relative paths with a version-pinned CDN or
+  self-hosted copy of 231ui.min.css.
+-->
+<html lang="en" data-lr-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registration · 231UI plain HTML example</title>
+    <link rel="stylesheet" href="../../packages/css/dist/231ui.min.css" />
+    <link rel="stylesheet" href="../../packages/css/dist/base.min.css" />
+    <style>
+      /* Page layout only. Everything else comes from 231UI. */
+      main {
+        max-width: 32rem;
+        margin: 0 auto;
+        padding: var(--lr-space-6) var(--lr-space-4);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--lr-space-3);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Register</h1>
+      <p>This form uses only HTML and the 231UI stylesheet. It submits without JavaScript.</p>
+
+      <form action="#" method="get" novalidate>
+        <div class="lr-field">
+          <label class="lr-label" for="name">Full name</label>
+          <input class="lr-input" id="name" name="name" autocomplete="name" required />
+        </div>
+
+        <div class="lr-field">
+          <label class="lr-label" for="phone">Phone number</label>
+          <p class="lr-hint" id="phone-hint">Liberian mobile number, for example 0770 123 456.</p>
+          <div class="lr-input-group">
+            <span class="lr-input-group__addon" aria-hidden="true">+231</span>
+            <input
+              class="lr-input lr-input--numeric"
+              id="phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel-national"
+              aria-describedby="phone-hint"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="lr-field">
+          <label class="lr-label" for="county">County</label>
+          <select
+            class="lr-select"
+            id="county"
+            name="county"
+            autocomplete="address-level1"
+            required
+          >
+            <option value="">Select a county</option>
+            <option value="LR-BM">Bomi</option>
+            <option value="LR-BG">Bong</option>
+            <option value="LR-GP">Gbarpolu</option>
+            <option value="LR-GB">Grand Bassa</option>
+            <option value="LR-CM">Grand Cape Mount</option>
+            <option value="LR-GG">Grand Gedeh</option>
+            <option value="LR-GK">Grand Kru</option>
+            <option value="LR-LO">Lofa</option>
+            <option value="LR-MG">Margibi</option>
+            <option value="LR-MY">Maryland</option>
+            <option value="LR-MO">Montserrado</option>
+            <option value="LR-NI">Nimba</option>
+            <option value="LR-RI">River Cess</option>
+            <option value="LR-RG">River Gee</option>
+            <option value="LR-SI">Sinoe</option>
+          </select>
+        </div>
+
+        <fieldset class="lr-fieldset">
+          <legend class="lr-legend">Registration fee</legend>
+          <div class="lr-field">
+            <label class="lr-label" for="amount">Amount</label>
+            <p class="lr-hint" id="amount-hint">Up to two decimal places.</p>
+            <label class="lr-visually-hidden" for="currency">Currency</label>
+            <div class="lr-input-group">
+              <select class="lr-select" id="currency" name="currency">
+                <option value="LRD">LRD</option>
+                <option value="USD">USD</option>
+              </select>
+              <input
+                class="lr-input lr-input--numeric"
+                id="amount"
+                name="amount"
+                inputmode="decimal"
+                autocomplete="off"
+                aria-describedby="amount-hint"
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="lr-field">
+          <label class="lr-label" for="notes">
+            Notes <span class="lr-label__optional">(optional)</span>
+          </label>
+          <textarea class="lr-textarea" id="notes" name="notes"></textarea>
+        </div>
+
+        <div class="lr-field">
+          <label class="lr-label" for="invalid-demo">Error state demo</label>
+          <input
+            class="lr-input"
+            id="invalid-demo"
+            value="12345"
+            aria-invalid="true"
+            aria-describedby="invalid-demo-error"
+          />
+          <p class="lr-error" id="invalid-demo-error">Enter a 9-digit Liberian number.</p>
+        </div>
+
+        <div class="actions">
+          <button class="lr-button" type="submit">Register</button>
+          <button class="lr-button lr-button--secondary" type="reset">Clear</button>
+          <button class="lr-button lr-button--ghost" type="button" disabled>Disabled</button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>
