@@ -1,0 +1,75 @@
+/* Field: label + control + hint + error, stacked. */
+
+.lr-field {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lr-space-2);
+  min-width: 0;
+  margin: 0 0 var(--lr-space-5);
+  font-family: var(--lr-font-family-sans);
+}
+
+.lr-label {
+  display: block;
+  color: var(--lr-color-fg);
+  font-family: var(--lr-font-family-sans);
+  font-size: var(--lr-font-size-md);
+  font-weight: var(--lr-font-weight-semibold);
+  line-height: var(--lr-font-line-height-tight);
+}
+
+/* "(optional)" marker inside a label. Prefer marking optional fields over
+   marking required ones with a symbol only. */
+.lr-label__optional {
+  color: var(--lr-color-fg-muted);
+  font-weight: var(--lr-font-weight-regular);
+}
+
+.lr-hint {
+  margin: 0;
+  color: var(--lr-color-fg-muted);
+  font-family: var(--lr-font-family-sans);
+  font-size: var(--lr-font-size-sm);
+  line-height: var(--lr-font-line-height-normal);
+}
+
+/* Error text. Connect it with aria-describedby and set aria-invalid="true" on
+   the control. Never communicate errors with colour alone. */
+.lr-error {
+  display: flex;
+  gap: var(--lr-space-1);
+  margin: 0;
+  color: var(--lr-color-danger);
+  font-family: var(--lr-font-family-sans);
+  font-size: var(--lr-font-size-sm);
+  font-weight: var(--lr-font-weight-medium);
+  line-height: var(--lr-font-line-height-normal);
+}
+
+/* `display: flex` above would otherwise defeat the hidden attribute. */
+.lr-error[hidden] {
+  display: none;
+}
+
+.lr-fieldset {
+  min-width: 0;
+  margin: 0 0 var(--lr-space-5);
+  padding: 0;
+  border: 0;
+}
+
+/* The fieldset already provides the bottom spacing. */
+.lr-fieldset > .lr-field:last-child {
+  margin-bottom: 0;
+}
+
+.lr-legend {
+  margin: 0 0 var(--lr-space-3);
+  padding: 0;
+  color: var(--lr-color-fg);
+  font-family: var(--lr-font-family-sans);
+  font-size: var(--lr-font-size-lg);
+  font-weight: var(--lr-font-weight-semibold);
+  line-height: var(--lr-font-line-height-tight);
+}
