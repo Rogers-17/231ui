@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="title">231UI logo concepts (proposal, not approved)</title>
+  <desc id="desc">Concept A: the digits 231 in white on a dark blue rounded square with three thin red and white stripes along the bottom. Concept B: a wordmark with 231 in dark blue and UI in red, underlined by a short red bar.</desc>
+  <rect width="640" height="320" fill="#F7F8FA"/>
+
+  <!-- Concept A: Tile -->
+  <g transform="translate(64 72)">
+    <rect width="160" height="160" rx="28" fill="#1A3D85"/>
+    <text x="80" y="98" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="58" font-weight="700" letter-spacing="-1">231</text>
+    <rect x="36" y="122" width="88" height="5" rx="2.5" fill="#EA8080"/>
+    <rect x="36" y="131" width="88" height="5" rx="2.5" fill="#FFFFFF"/>
+    <rect x="36" y="140" width="88" height="5" rx="2.5" fill="#EA8080"/>
+  </g>
+  <text x="144" y="270" text-anchor="middle" fill="#535B68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14">Concept A · Tile</text>
+
+  <!-- Concept B: Wordmark -->
+  <g transform="translate(320 110)">
+    <text x="0" y="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="-2"><tspan fill="#1A3D85">231</tspan><tspan fill="#A82425">UI</tspan></text>
+    <rect x="4" y="100" width="64" height="8" rx="4" fill="#A82425"/>
+  </g>
+  <text x="448" y="270" text-anchor="middle" fill="#535B68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14">Concept B · Wordmark</text>
+
+  <text x="320" y="36" text-anchor="middle" fill="#1A1E25" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="16" font-weight="600">231UI logo concepts · PROPOSAL, NOT APPROVED</text>
+</svg>
