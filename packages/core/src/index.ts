@@ -10,7 +10,8 @@ export type {
   PhoneParseOptions,
 } from './phone.js';
 
-export { getCounties, getCounty, isCountyCode } from './counties.js';
+export { getCounties, getCounty, isCountyCode, parseCountyCode } from './counties.js';
+export type { CountyError, CountyErrorCode } from './counties.js';
 
 export {
   createMoney,

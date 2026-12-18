@@ -1,5 +1,28 @@
 import { describe, expect, it } from 'vitest';
-import { getCounties, getCounty, isCountyCode } from '../src/index.js';
+import { getCounties, getCounty, isCountyCode, parseCountyCode } from '../src/index.js';
+
+describe('parseCountyCode', () => {
+  it('accepts every exact ISO code', () => {
+    for (const county of getCounties()) {
+      expect(parseCountyCode(county.code)).toEqual({ ok: true, value: county });
+    }
+  });
+
+  it.each([
+    ['', 'EMPTY'],
+    ['  ', 'EMPTY'],
+    ['lr-mo', 'UNKNOWN_COUNTY'],
+    ['Montserrado', 'UNKNOWN_COUNTY'],
+    ['LR-XX', 'UNKNOWN_COUNTY'],
+  ])('%j → %s', (value, code) => {
+    const result = parseCountyCode(value);
+    expect(result.ok ? 'ok' : result.error.code).toBe(code);
+  });
+
+  it('throws on non-string input (programmer error)', () => {
+    expect(() => parseCountyCode(undefined as unknown as string)).toThrow(TypeError);
+  });
+});
 
 describe('counties', () => {
   it('returns all 15 counties in alphabetical order', () => {

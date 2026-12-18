@@ -1,4 +1,8 @@
 import { counties, type County } from '@231ui/data';
+import { fail, ok, type Result, type ValidationError } from './result.js';
+
+export type CountyErrorCode = 'EMPTY' | 'UNKNOWN_COUNTY';
+export type CountyError = ValidationError<CountyErrorCode>;
 
 const byKey = new Map<string, County>();
 for (const county of counties) {
@@ -33,4 +37,17 @@ export function getCounty(query: string): County | undefined {
 /** `true` when `value` is exactly one of the 15 ISO 3166-2:LR codes. */
 export function isCountyCode(value: unknown): value is string {
   return typeof value === 'string' && counties.some((county) => county.code === value);
+}
+
+/**
+ * Validates a submitted county value, which must be an exact ISO 3166-2:LR
+ * code such as `LR-MO`. Use {@link getCounty} for lenient lookups by name.
+ */
+export function parseCountyCode(value: string): Result<County, CountyError> {
+  if (typeof value !== 'string') {
+    throw new TypeError(`parseCountyCode expects a string, received ${typeof value}`);
+  }
+  if (value.trim() === '') return fail('EMPTY', 'Select a county.');
+  const county = counties.find((c) => c.code === value);
+  return county ? ok(county) : fail('UNKNOWN_COUNTY', 'Not one of the 15 Liberian county codes.');
 }
