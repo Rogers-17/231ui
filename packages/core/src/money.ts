@@ -30,8 +30,11 @@ export interface ParseMoneyOptions {
 export interface FormatMoneyOptions {
   /** BCP 47 locale used for digit grouping. Default `en`. */
   readonly locale?: string;
-  /** `symbol` → `L$1,500.00` (default); `code` → `LRD 1,500.00`. */
-  readonly display?: 'symbol' | 'code';
+  /**
+   * `symbol` → `L$1,500.00` (default); `code` → `LRD 1,500.00`;
+   * `none` → `1,500.00` (for form fields that show the currency separately).
+   */
+  readonly display?: 'symbol' | 'code' | 'none';
 }
 
 // Optional sign; integer part either plain digits or correctly grouped with
@@ -169,7 +172,8 @@ export function formatMoney(money: Money, options: FormatMoneyOptions = {}): str
     info.minorUnits > 0
       ? `${decimal}${(abs % scale).toString().padStart(info.minorUnits, '0')}`
       : '';
-  const marker = options.display === 'code' ? `${info.code} ` : info.symbol;
+  const marker =
+    options.display === 'code' ? `${info.code} ` : options.display === 'none' ? '' : info.symbol;
   return `${negative ? '-' : ''}${marker}${whole}${fraction}`;
 }
 

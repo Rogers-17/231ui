@@ -110,6 +110,11 @@ describe('formatting', () => {
     );
   });
 
+  it('can omit the currency marker for form fields', () => {
+    expect(formatMoney({ minor: 150050n, currency: 'LRD' }, { display: 'none' })).toBe('1,500.50');
+    expect(formatMoney({ minor: -5n, currency: 'USD' }, { display: 'none' })).toBe('-0.05');
+  });
+
   it('uses locale grouping and decimal separators', () => {
     const formatted = formatMoney({ minor: 150050n, currency: 'USD' }, { locale: 'de-DE' });
     expect(formatted).toBe('US$1.500,50');
