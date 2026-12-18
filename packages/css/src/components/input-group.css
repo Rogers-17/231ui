@@ -1,0 +1,85 @@
+/* Joined controls: a "+231" prefix, or a currency select beside an amount.
+   <div class="lr-input-group">
+     <span class="lr-input-group__addon">+231</span>
+     <input class="lr-input">
+   </div> */
+
+.lr-input-group {
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.lr-input-group > .lr-input {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.lr-input-group > .lr-select {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.lr-input-group__addon {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 0 var(--lr-space-3);
+  color: var(--lr-color-fg-muted);
+  background-color: var(--lr-color-bg-muted);
+  border: var(--lr-border-width-thin) solid var(--lr-color-border-strong);
+  border-radius: var(--lr-radius-md);
+  font-family: var(--lr-font-family-sans);
+  font-size: var(--lr-font-size-md);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Collapse shared borders and square off inner corners. */
+.lr-input-group > * + * {
+  margin-left: calc(-1 * var(--lr-border-width-thin));
+}
+
+.lr-input-group > :not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.lr-input-group > :not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Keep the focused or invalid control's ring above its neighbours. */
+.lr-input-group > :focus,
+.lr-input-group > [aria-invalid='true'] {
+  position: relative;
+  z-index: 1;
+}
+
+/* Right-to-left mirroring. */
+[dir='rtl'] .lr-input-group > * + * {
+  margin-right: calc(-1 * var(--lr-border-width-thin));
+  margin-left: 0;
+}
+
+[dir='rtl'] .lr-input-group > :not(:first-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: var(--lr-radius-md);
+  border-bottom-left-radius: var(--lr-radius-md);
+}
+
+[dir='rtl'] .lr-input-group > :not(:last-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: var(--lr-radius-md);
+  border-bottom-right-radius: var(--lr-radius-md);
+}
+
+[dir='rtl'] .lr-input-group > :not(:first-child):not(:last-child) {
+  border-radius: 0;
+}
