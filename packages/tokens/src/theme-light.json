@@ -1,0 +1,41 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": { "$value": "{color.neutral.0}", "$description": "Page background." },
+    "bg-subtle": {
+      "$value": "{color.neutral.50}",
+      "$description": "Alternate sections, table stripes."
+    },
+    "bg-muted": { "$value": "{color.neutral.100}", "$description": "Hover backgrounds, addons." },
+    "surface": { "$value": "{color.neutral.0}", "$description": "Cards and form controls." },
+    "fg": { "$value": "{color.neutral.900}", "$description": "Body text." },
+    "fg-muted": {
+      "$value": "{color.neutral.600}",
+      "$description": "Hints and secondary text (meets 4.5:1)."
+    },
+    "border": { "$value": "{color.neutral.200}", "$description": "Decorative dividers only." },
+    "border-strong": {
+      "$value": "{color.neutral.500}",
+      "$description": "Form-control boundaries (meets 3:1)."
+    },
+    "primary": { "$value": "{color.blue.700}" },
+    "primary-hover": { "$value": "{color.blue.800}" },
+    "primary-active": { "$value": "{color.blue.900}" },
+    "on-primary": { "$value": "{color.neutral.0}" },
+    "accent": { "$value": "{color.red.600}" },
+    "on-accent": { "$value": "{color.neutral.0}" },
+    "focus": { "$value": "{color.blue.600}" },
+    "danger": { "$value": "{color.red.600}" },
+    "danger-hover": { "$value": "{color.red.700}" },
+    "danger-bg": { "$value": "{color.red.50}" },
+    "on-danger": { "$value": "{color.neutral.0}" },
+    "success": { "$value": "{color.green.700}" },
+    "success-bg": { "$value": "{color.green.50}" },
+    "warning": { "$value": "{color.amber.700}" },
+    "warning-bg": { "$value": "{color.amber.50}" },
+    "info": { "$value": "{color.blue.700}" },
+    "info-bg": { "$value": "{color.blue.50}" },
+    "disabled-bg": { "$value": "{color.neutral.100}" },
+    "disabled-fg": { "$value": "{color.neutral.500}" }
+  }
+}
