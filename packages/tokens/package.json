@@ -1,0 +1,30 @@
+{
+  "name": "@231ui/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "231UI design tokens as CSS custom properties, JSON and JavaScript, with light and dark themes.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs dist && node build/build.mjs",
+    "clean": "node ../../scripts/clean.mjs dist",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
