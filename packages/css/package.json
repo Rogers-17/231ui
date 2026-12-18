@@ -1,0 +1,35 @@
+{
+  "name": "@231ui/css",
+  "version": "0.0.0",
+  "private": true,
+  "description": "231UI standalone stylesheet: plain CSS for semantic HTML. No JavaScript, framework or build step required.",
+  "license": "MIT",
+  "type": "module",
+  "style": "./dist/231ui.css",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./dist/231ui.css",
+    "./231ui.css": "./dist/231ui.css",
+    "./231ui.min.css": "./dist/231ui.min.css",
+    "./base.css": "./dist/base.css",
+    "./base.min.css": "./dist/base.min.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./components/*.css": "./dist/components/*.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs dist && node build/build.mjs",
+    "clean": "node ../../scripts/clean.mjs dist",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@231ui/tokens": "workspace:*",
+    "lightningcss": "^1.33.0"
+  }
+}
