@@ -1,0 +1,115 @@
+/* <button class="lr-button"> and <a class="lr-button">. */
+
+.lr-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lr-space-2);
+  min-height: var(--lr-control-height-md);
+  margin: 0;
+  padding: var(--lr-space-2) var(--lr-space-5);
+  color: var(--lr-color-on-primary);
+  background-color: var(--lr-color-primary);
+  /* Transparent border becomes visible in forced-colors (high contrast) mode. */
+  border: var(--lr-border-width-thin) solid transparent;
+  border-radius: var(--lr-radius-md);
+  font-family: var(--lr-font-family-sans);
+  font-size: var(--lr-font-size-md);
+  font-weight: var(--lr-font-weight-semibold);
+  line-height: var(--lr-font-line-height-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    background-color var(--lr-duration-fast) var(--lr-easing-standard),
+    border-color var(--lr-duration-fast) var(--lr-easing-standard),
+    color var(--lr-duration-fast) var(--lr-easing-standard);
+}
+
+.lr-button:hover {
+  background-color: var(--lr-color-primary-hover);
+}
+
+.lr-button:active {
+  background-color: var(--lr-color-primary-active);
+}
+
+.lr-button:focus {
+  outline: var(--lr-focus-ring-width) solid var(--lr-color-focus);
+  outline-offset: var(--lr-focus-ring-offset);
+}
+
+/* Browsers without :focus-visible ignore this rule and keep the ring. */
+.lr-button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Secondary: outlined. */
+.lr-button--secondary {
+  color: var(--lr-color-primary);
+  background-color: var(--lr-color-surface);
+  border-color: var(--lr-color-border-strong);
+}
+
+.lr-button--secondary:hover,
+.lr-button--secondary:active {
+  background-color: var(--lr-color-bg-muted);
+}
+
+/* Ghost: text only, for low-emphasis actions. */
+.lr-button--ghost {
+  color: var(--lr-color-primary);
+  background-color: transparent;
+}
+
+.lr-button--ghost:hover,
+.lr-button--ghost:active {
+  background-color: var(--lr-color-bg-muted);
+}
+
+/* Danger: destructive actions. Always pair with a clear text label. */
+.lr-button--danger {
+  color: var(--lr-color-on-danger);
+  background-color: var(--lr-color-danger);
+}
+
+.lr-button--danger:hover,
+.lr-button--danger:active {
+  background-color: var(--lr-color-danger-hover);
+}
+
+.lr-button--sm {
+  min-height: var(--lr-control-height-sm);
+  padding: var(--lr-space-1) var(--lr-space-3);
+  font-size: var(--lr-font-size-sm);
+}
+
+.lr-button--lg {
+  min-height: var(--lr-control-height-lg);
+  padding: var(--lr-space-3) var(--lr-space-6);
+  font-size: var(--lr-font-size-lg);
+}
+
+.lr-button--block {
+  display: flex;
+  width: 100%;
+}
+
+/* aria-disabled keeps the button focusable so its purpose can still be read. */
+.lr-button:disabled,
+.lr-button[aria-disabled='true'] {
+  color: var(--lr-color-disabled-fg);
+  background-color: var(--lr-color-disabled-bg);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-button {
+    transition: none;
+  }
+}
