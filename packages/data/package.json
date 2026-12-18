@@ -1,0 +1,27 @@
+{
+  "name": "@231ui/data",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Versioned Liberian reference datasets with provenance: numbering plan, counties, currencies.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@231ui/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./json/*.json": "./dist/json/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs dist && tsc -p tsconfig.build.json && node scripts/emit-json.mjs",
+    "clean": "node ../../scripts/clean.mjs dist",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}
