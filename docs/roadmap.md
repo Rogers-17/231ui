@@ -22,18 +22,21 @@ Maps to brief week 1 plus the non-component half of week 2.
 - ✅ Size budgets enforced in CI
 - ✅ Name check: `231ui` and `@231ui/*` show no published npm packages (scope ownership **unverified**)
 
-## Milestone 2: Vertical slice components ⬜
+## Milestone 2: Vertical slice components 🟡
 
-- ⬜ `@231ui/web` package with a small internal base class (ADR-0001)
-- ⬜ `<lr-phone-input>`: enhance mode, blur formatting, `lr-validate`, Constraint Validation API
-- ⬜ `<lr-county-select>`: enhance mode; render mode generates the 15 options
-- ⬜ `<lr-currency-input>`: currency select + amount, exact parsing, `money` getter
-- ⬜ Resolve the form value contract (normalized hidden field), recorded as an ADR
-- ⬜ CDN bundle `231ui.js` and per-component entry points; size budgets
-- ⬜ Playwright: Chromium, Firefox, WebKit; mobile viewport; throttled network; no-JS run
-- ⬜ axe-core automated checks; manual NVDA/TalkBack pass
-- ⬜ React 19 example app (Vite) consuming the custom elements; typed JSX declarations
-- ⬜ Component docs pages (Markdown) with copyable code
+Implemented 2026-12-18; closes after the manual screen reader pass.
+
+- ✅ `@231ui/web` package with a small internal base class (ADR-0001)
+- ✅ `<lr-phone-input>`: enhance mode, opt-in blur formatting, `lr-validate`, Constraint Validation API
+- ✅ `<lr-county-select>`: enhance mode; render mode generates the 15 options
+- ✅ `<lr-currency-input>`: currency select or attribute + amount, exact parsing, `money` getter
+- ✅ Form value contract recorded as [ADR-0008](adr/0008-form-value-contract.md)
+- ✅ Browser bundles `231ui.min.js` (ES module) and `231ui.global.min.js` (classic script) and per-element entry points; size budgets
+- ✅ Playwright: Chromium, Firefox, WebKit; mobile viewport; slow network; no-JS run; 320 px reflow
+- ✅ axe-core automated checks in light and dark themes, default and error states
+- ⬜ Manual NVDA or TalkBack pass (needed before any element is labelled stable)
+- ✅ React 19 example app (Vite) consuming the custom elements; typed JSX declarations
+- ✅ Component docs pages (Markdown) with copyable code
 
 ## Milestone 3: Localization and finance components ⬜
 

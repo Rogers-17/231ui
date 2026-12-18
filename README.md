@@ -4,17 +4,17 @@
 
 231UI is an open-source, framework-independent design system, UI library and localization toolkit for Liberian digital products: accessible, mobile-first and light on data.
 
-**Status: pre-alpha (Milestone 1 of 6).** Nothing is published to npm or a CDN yet. All APIs are experimental. See the [roadmap](docs/roadmap.md).
+**Status: pre-alpha (Milestone 2 of 6).** Nothing is published to npm or a CDN yet. All APIs are experimental. See the [roadmap](docs/roadmap.md).
 
 ## What works today
 
-| Package                            | What it does                                                                                                  | Status                |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------- |
-| [`@231ui/css`](packages/css)       | Standalone stylesheet for forms and buttons. Plain HTML, **no JavaScript or build step**. 3.1 KB gzip.        | Experimental          |
-| [`@231ui/tokens`](packages/tokens) | Design tokens as CSS variables, JSON and JS; light and dark themes; WCAG-checked contrast.                    | Experimental          |
-| [`@231ui/core`](packages/core)     | Liberian phone validation and formatting, county lookup, exact LRD/USD money handling, for browsers and Node. | Experimental          |
-| [`@231ui/data`](packages/data)     | Versioned datasets with provenance: LTA numbering plan, 15 counties, currencies. JSON for any language.       | Experimental          |
-| `@231ui/web`                       | Custom elements (`<lr-phone-input>`, …)                                                                       | Planned (Milestone 2) |
+| Package                            | What it does                                                                                                  | Status       |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------ |
+| [`@231ui/css`](packages/css)       | Standalone stylesheet for forms and buttons. Plain HTML, **no JavaScript or build step**. 3.1 KB gzip.        | Experimental |
+| [`@231ui/tokens`](packages/tokens) | Design tokens as CSS variables, JSON and JS; light and dark themes; WCAG-checked contrast.                    | Experimental |
+| [`@231ui/core`](packages/core)     | Liberian phone validation and formatting, county lookup, exact LRD/USD money handling, for browsers and Node. | Experimental |
+| [`@231ui/data`](packages/data)     | Versioned datasets with provenance: LTA numbering plan, 15 counties, currencies. JSON for any language.       | Experimental |
+| [`@231ui/web`](packages/web)       | Custom elements: `<lr-phone-input>`, `<lr-county-select>`, `<lr-currency-input>`. One script, ~6 KB gzip.     | Experimental |
 
 ## Quick look
 
@@ -34,6 +34,20 @@
 ```
 
 Until the first release, build the file locally (`pnpm build`) and copy `packages/css/dist/231ui.min.css`.
+
+### Validated form fields, still no build step
+
+```html
+<link rel="stylesheet" href="231ui.min.css" />
+<script defer src="231ui.global.min.js"></script>
+
+<lr-phone-input class="lr-field" required normalized-name="phone_e164">
+  <label class="lr-label" for="phone">Phone number</label>
+  <input class="lr-input" id="phone" name="phone" />
+</lr-phone-input>
+```
+
+The form still submits `phone` without JavaScript. With it, errors appear on blur and submit, and a hidden `phone_e164` field carries `+231770123456`. Works in React 19 and other frameworks without a wrapper. See the [component docs](docs/components/phone-input.md).
 
 ### Validation in the browser or on the server
 
@@ -64,6 +78,8 @@ pnpm build
 
 - [examples/html](examples/html/index.html): open the file directly in a browser. No JavaScript.
 - [examples/vanilla-js](examples/vanilla-js/index.html): run `npx serve .` from the repository root and open `/examples/vanilla-js/` (browsers block ES modules on `file://`).
+- [examples/web-components](examples/web-components/index.html): open the file directly in a browser. Uses the classic script bundle of `@231ui/web`.
+- [examples/react](examples/react/src/App.tsx): `pnpm --filter @231ui-examples/react dev`, or open `/examples/react/dist/` with `npx serve .` after `pnpm build`.
 - [examples/node](examples/node/validate.mjs): `pnpm smoke`.
 
 ## Principles
@@ -81,6 +97,7 @@ pnpm build
 - [Product brief](docs/product-brief.md): the original specification
 - [Architecture review](docs/architecture/review.md) and [decision records](docs/adr/README.md)
 - [Component API conventions](docs/conventions/component-api.md)
+- Components: [phone input](docs/components/phone-input.md), [county select](docs/components/county-select.md), [currency input](docs/components/currency-input.md)
 - [Brand guidelines (proposal)](docs/brand/guidelines.md)
 - [Dataset sourcing plan](docs/data/sourcing-plan.md)
 - [Performance budgets](docs/architecture/performance.md)

@@ -21,14 +21,16 @@ pnpm check           # format, lint, typecheck, test, build, size, smoke: what C
 
 Useful scripts:
 
-| Command                         | Does                                           |
-| ------------------------------- | ---------------------------------------------- |
-| `pnpm test` / `pnpm test:watch` | Unit tests (Vitest) against TypeScript sources |
-| `pnpm typecheck`                | TypeScript in every package                    |
-| `pnpm lint` / `pnpm format`     | ESLint / Prettier (write)                      |
-| `pnpm build`                    | Build all packages in dependency order         |
-| `pnpm size`                     | Check gzip size budgets (after build)          |
-| `pnpm smoke`                    | Run the Node example against built output      |
+| Command                         | Does                                            |
+| ------------------------------- | ----------------------------------------------- |
+| `pnpm test` / `pnpm test:watch` | Unit tests (Vitest) against TypeScript sources  |
+| `pnpm typecheck`                | TypeScript in every package                     |
+| `pnpm lint` / `pnpm format`     | ESLint / Prettier (write)                       |
+| `pnpm build`                    | Build all packages in dependency order          |
+| `pnpm size`                     | Check gzip size budgets (after build)           |
+| `pnpm smoke`                    | Run the Node example against built output       |
+| `pnpm test:e2e:install`         | Download Playwright browsers (once)             |
+| `pnpm test:e2e`                 | Browser tests and axe-core checks (after build) |
 
 ## Repository layout
 
