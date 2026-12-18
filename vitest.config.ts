@@ -13,6 +13,8 @@ export default defineConfig({
   },
   test: {
     include: ['packages/*/test/**/*.test.ts', 'tests/**/*.test.ts'],
+    // Playwright specs (tests/e2e/*.spec.ts) run with `pnpm test:e2e`, not Vitest.
+    exclude: ['**/node_modules/**', '**/dist/**', 'tests/e2e/**'],
     environment: 'node',
     coverage: {
       provider: 'v8',

@@ -1,4 +1,7 @@
 dist/
 coverage/
+test-results/
+playwright-report/
+blob-report/
 pnpm-lock.yaml
 docs/product-brief.md

@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // Playwright transpiles these files itself; extensionless imports are fine.
+    "module": "ESNext",
+    "moduleResolution": "Bundler"
+  },
+  "include": ["e2e", "../playwright.config.ts"]
+}
