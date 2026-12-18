@@ -1,0 +1,54 @@
+/* Optional page-level base styles. NOT included in 231ui.css: opt in only if
+   231UI owns the whole page. Requires tokens (included in 231ui.css). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-bg);
+  font-family: var(--lr-font-family-sans);
+  font-size: var(--lr-font-size-md);
+  line-height: var(--lr-font-line-height-normal);
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--lr-color-primary);
+  text-underline-offset: 0.15em;
+}
+
+a:focus {
+  outline: var(--lr-focus-ring-width) solid var(--lr-color-focus);
+  outline-offset: var(--lr-focus-ring-offset);
+}
+
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
