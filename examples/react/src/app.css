@@ -1,0 +1,21 @@
+/* Page layout only. Everything else comes from 231UI. */
+main {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: var(--lr-space-6) var(--lr-space-4);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lr-space-3);
+}
+output {
+  display: block;
+  padding: var(--lr-space-3);
+  border-radius: var(--lr-radius-md);
+  background: var(--lr-color-bg-subtle);
+  font-family: var(--lr-font-family-mono);
+  font-size: var(--lr-font-size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
