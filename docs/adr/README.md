@@ -11,6 +11,7 @@ Each record captures one significant decision: its context, the options consider
 | [0005](0005-money-representation.md)                  | Money as bigint minor units; decimal strings at boundaries; no implicit FX                    | Accepted |
 | [0006](0006-datasets-and-validation.md)               | Dataset provenance, strict phone validation and data versioning                               | Accepted |
 | [0007](0007-esm-only.md)                              | ESM-only packages targeting ES2020                                                            | Accepted |
+| [0008](0008-form-value-contract.md)                   | Web components submit raw values; opt-in formatting and normalized hidden fields              | Accepted |
 
 ## Template
 
