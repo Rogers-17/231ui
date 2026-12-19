@@ -51,18 +51,19 @@ Goal: install 231UI in a client project before the npm release. Decision: [ADR-0
 - ✅ CI: starter job; versioned artifacts uploaded on every push to `main`
 - ⬜ First artifact cut from a committed, clean tree, handed to the client project
 
-## Milestone 4: Documentation website ⬜
+## Milestone 4: Documentation website 🟡
 
-- ⬜ ADR-0010: Astro 7 static site in `apps/docs`, no UI framework islands, Pagefind search, Cloudflare Pages
-- ⬜ Landing page, getting started, installation (HTML/CDN, npm, preview tarballs)
-- ⬜ Framework guides marked **tested** or **untested**: HTML, React, Next.js (tested by starters); Vue, Angular, Svelte (untested until a starter test exists)
-- ⬜ Component pages with live previews and copyable code from one source per example; API references
-- ⬜ Localization utilities, data provenance, design tokens and theme customization
-- ⬜ Light, dark and auto themes; mobile navigation; component search
-- ⬜ Interactive playground (sandboxed, local bundles, nothing stored or sent)
-- ⬜ Changelog and contribution pages generated from the repository files
-- ⬜ SEO (titles, descriptions, sitemap, canonical URLs) and accessibility (axe-core on every page template)
-- ⬜ Deployment configuration and a manually triggered deploy workflow (no deploy without approval)
+- ✅ ADR-0010: Astro 7 static site in `apps/docs`, no UI framework islands, Pagefind search, Cloudflare Pages
+- ✅ Landing page, getting started, installation (HTML/CDN, npm, preview tarballs)
+- ✅ Framework guides marked **tested** or **untested**: HTML, React, Next.js (tested by starters); Vue, Angular, Svelte (untested until a starter test exists)
+- ✅ Component pages with live previews and copyable code from one source per example; API references
+- ✅ Localization utilities, data provenance, design tokens and theme customization
+- ✅ Light, dark and auto themes; mobile navigation; component search
+- ✅ Interactive playground (sandboxed, local bundles, nothing stored or sent)
+- ✅ Changelog and contribution pages generated from the repository files
+- ✅ SEO (titles, descriptions, sitemap, canonical URLs) and accessibility (axe-core on every page template)
+- 🟡 Deployment configuration and a manually triggered deploy workflow (no deploy without approval)
+- ⬜ First deploy: needs the owner to approve the brand and landing copy, a domain and a Cloudflare account
 
 ## Milestone 5: General UI components ⬜
 

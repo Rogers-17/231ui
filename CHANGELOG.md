@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Added
 
+- Documentation website (`apps/docs`, ADR-0010): Astro 7 static site built with 231UI itself; landing page, getting started, installation, framework guides marked tested or untested, component pages with live examples and copyable code, API reference, tokens and theming, data provenance, accessibility, Pagefind search, sandboxed playground, light/dark/auto themes, mobile navigation; repository Markdown (changelog, ADRs, roadmap, contributing) rendered from source. Strict CSP with no inline scripts or styles; every page under its page-weight budget.
+- Testing: `pnpm test:docs` runs Playwright and axe-core on every docs page in both themes, in Chromium, Firefox, WebKit, mobile and without JavaScript; content tests check that every public export and CSS component is documented.
 - Developer preview distribution (ADR-0009): all packages versioned `0.1.0-alpha.0` in lockstep (`pnpm version:set`); `pnpm release:pack` builds a versioned artifact folder with package tarballs, CDN files, JSON datasets, `SHA256SUMS`, a manifest and npm/pnpm override snippets.
 - Starters for client projects: plain HTML, React 19 + Vite, Next.js 16 App Router (`starters/`), with `pnpm test:starters` installing the packed tarballs in a clean project outside the repository (npm and pnpm) and running Playwright and axe-core smoke tests, including a hydration check.
 - `@231ui/web/react`: types-only JSX declarations for React 19 and Next.js; `@types/react` is an optional peer dependency.
@@ -27,6 +29,9 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Changed
 
+- Component reference pages moved from `docs/components/` to the documentation site; the old files point to the new pages.
+- `pnpm version:set` also updates artifact paths in the docs site.
+- `scripts/serve.mjs` applies a Cloudflare-style `_headers` file and serves `404.html` when the root has one.
 - Roadmap reprioritized around a client-ready developer preview, a documentation website and a public alpha `v0.1.0-alpha.1`; outstanding blockers listed.
 - Repository development now requires Node.js 22.23.4 or newer (was 22.12), for the planned documentation site toolchain. Package consumers are unaffected.
 - `examples/react` uses the `@231ui/web/react` typings instead of a local declaration file.

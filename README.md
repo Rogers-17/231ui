@@ -111,7 +111,7 @@ pnpm build
 - [Product brief](docs/product-brief.md): the original specification
 - [Architecture review](docs/architecture/review.md) and [decision records](docs/adr/README.md)
 - [Component API conventions](docs/conventions/component-api.md)
-- Components: [phone input](docs/components/phone-input.md), [county select](docs/components/county-select.md), [currency input](docs/components/currency-input.md)
+- Documentation website: `pnpm --filter @231ui-apps/docs dev`, then open http://localhost:4321 (not deployed yet). Component pages live in [apps/docs/src/content/docs/components](apps/docs/src/content/docs/components/)
 - [Brand guidelines (proposal)](docs/brand/guidelines.md)
 - [Dataset sourcing plan](docs/data/sourcing-plan.md)
 - [Performance budgets](docs/architecture/performance.md)

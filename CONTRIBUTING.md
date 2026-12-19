@@ -21,18 +21,20 @@ pnpm check           # format, lint, typecheck, test, build, size, smoke: what C
 
 Useful scripts:
 
-| Command                         | Does                                                            |
-| ------------------------------- | --------------------------------------------------------------- |
-| `pnpm test` / `pnpm test:watch` | Unit tests (Vitest) against TypeScript sources                  |
-| `pnpm typecheck`                | TypeScript in every package                                     |
-| `pnpm lint` / `pnpm format`     | ESLint / Prettier (write)                                       |
-| `pnpm build`                    | Build all packages in dependency order                          |
-| `pnpm size`                     | Check gzip size budgets (after build)                           |
-| `pnpm smoke`                    | Run the Node example against built output                       |
-| `pnpm test:e2e:install`         | Download Playwright browsers (once)                             |
-| `pnpm test:e2e`                 | Browser tests and axe-core checks (after build)                 |
-| `pnpm release:pack`             | Versioned artifact folder (after build)                         |
-| `pnpm test:starters`            | Install the tarballs into the starters and test (needs network) |
+| Command                              | Does                                                            |
+| ------------------------------------ | --------------------------------------------------------------- |
+| `pnpm test` / `pnpm test:watch`      | Unit tests (Vitest) against TypeScript sources                  |
+| `pnpm typecheck`                     | TypeScript in every package                                     |
+| `pnpm lint` / `pnpm format`          | ESLint / Prettier (write)                                       |
+| `pnpm build`                         | Build all packages in dependency order                          |
+| `pnpm size`                          | Check gzip size budgets (after build)                           |
+| `pnpm smoke`                         | Run the Node example against built output                       |
+| `pnpm test:e2e:install`              | Download Playwright browsers (once)                             |
+| `pnpm test:e2e`                      | Browser tests and axe-core checks (after build)                 |
+| `pnpm release:pack`                  | Versioned artifact folder (after build)                         |
+| `pnpm test:starters`                 | Install the tarballs into the starters and test (needs network) |
+| `pnpm --filter @231ui-apps/docs dev` | Docs site with live reload at http://localhost:4321             |
+| `pnpm test:docs`                     | Docs site browser and axe-core tests (after build)              |
 
 ## Repository layout
 
@@ -43,6 +45,7 @@ packages/
   tokens/   design tokens (JSON source → CSS/JSON/JS)
   css/      standalone stylesheet (depends on tokens)
   web/      custom elements (depends on core)
+apps/docs/  documentation website (Astro, private; ADR-0010)
 examples/   html (no JS), vanilla-js, web-components, react, node
 starters/   templates for client projects (outside the workspace; tested by test:starters)
 tests/      Playwright end-to-end and starter smoke tests
@@ -57,6 +60,7 @@ scripts/    repo tooling (clean, size budgets, versioning, release:pack, test:st
 - Passes `pnpm check`.
 - Adds or updates tests for behaviour changes.
 - Updates docs and `CHANGELOG.md` (under **Unreleased**) for user-visible changes.
+- For a new or changed component: updates its page in `apps/docs/src/content/docs/components/`, with at least one example in `apps/docs/src/examples/<component>/` (the same file is the live preview and the copyable code), and adds it to `apps/docs/src/lib/nav.ts`. `pnpm test` fails if a public export or CSS component has no page.
 - Keeps scope focused: one concern per pull request.
 - Follows [Conventional Commits](https://www.conventionalcommits.org/) for commit messages, e.g. `feat(core): add formatPhone national style`, `fix(css): restore select arrow in RTL`, `data(phone): add 889 block (LTA 2025-05-22)`.
 
