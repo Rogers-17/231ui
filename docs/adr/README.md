@@ -2,16 +2,17 @@
 
 Each record captures one significant decision: its context, the options considered, what was decided and the consequences. Records are immutable once accepted. To change a decision, add a new record that supersedes the old one.
 
-| #                                                     | Decision                                                                                      | Status   |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------- | -------- |
-| [0001](0001-web-components-light-dom.md)              | Native custom elements in light DOM, enhancing native controls (not Lit, not shadow DOM)      | Accepted |
-| [0002](0002-repository-tooling.md)                    | pnpm workspaces, tsc, esbuild, lightningcss, Vitest; defer Turborepo, Storybook and docs site | Accepted |
-| [0003](0003-css-architecture-and-browser-baseline.md) | `lr-` namespace, flat class selectors, opt-in dark mode, browser baseline                     | Accepted |
-| [0004](0004-design-tokens.md)                         | DTCG-style JSON tokens with an in-repo generator and contrast tests                           | Accepted |
-| [0005](0005-money-representation.md)                  | Money as bigint minor units; decimal strings at boundaries; no implicit FX                    | Accepted |
-| [0006](0006-datasets-and-validation.md)               | Dataset provenance, strict phone validation and data versioning                               | Accepted |
-| [0007](0007-esm-only.md)                              | ESM-only packages targeting ES2020                                                            | Accepted |
-| [0008](0008-form-value-contract.md)                   | Web components submit raw values; opt-in formatting and normalized hidden fields              | Accepted |
+| #                                                     | Decision                                                                                                | Status                     |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------- |
+| [0001](0001-web-components-light-dom.md)              | Native custom elements in light DOM, enhancing native controls (not Lit, not shadow DOM)                | Accepted                   |
+| [0002](0002-repository-tooling.md)                    | pnpm workspaces, tsc, esbuild, lightningcss, Vitest; defer Turborepo, Storybook and docs site           | Accepted                   |
+| [0003](0003-css-architecture-and-browser-baseline.md) | `lr-` namespace, flat class selectors, opt-in dark mode, browser baseline                               | Accepted                   |
+| [0004](0004-design-tokens.md)                         | DTCG-style JSON tokens with an in-repo generator and contrast tests                                     | Accepted                   |
+| [0005](0005-money-representation.md)                  | Money as bigint minor units; decimal strings at boundaries; no implicit FX                              | Accepted                   |
+| [0006](0006-datasets-and-validation.md)               | Dataset provenance, strict phone validation and data versioning                                         | Accepted                   |
+| [0007](0007-esm-only.md)                              | ESM-only packages targeting ES2020                                                                      | Accepted (amended by 0009) |
+| [0008](0008-form-value-contract.md)                   | Web components submit raw values; opt-in formatting and normalized hidden fields                        | Accepted                   |
+| [0009](0009-pre-release-distribution.md)              | Pre-release distribution: lockstep versions, versioned artifact folders, mandatory `@231ui/*` overrides | Accepted                   |
 
 ## Template
 
