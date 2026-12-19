@@ -1,0 +1,82 @@
+# 0010. Static documentation site with Astro, built with 231UI itself
+
+- Status: Accepted
+- Date: 2026-12-19
+- Amends: [0002](0002-repository-tooling.md) (the deferred docs site is now adopted)
+
+## Context
+
+ADR-0002 deferred a docs site until there were components worth documenting interactively, and asked for "the option with the least client JavaScript". Milestone 2 shipped three custom elements and the CSS components, and a client project now needs to use them. Developers need a public reference: installation, framework guides, live examples, API reference, tokens and theming, the changelog and the decisions.
+
+The site has to follow the same rules as the library it documents:
+
+- low bandwidth: small pages, no web fonts, no framework runtime;
+- accessible (WCAG 2.2 AA) and usable at 320 px, with and without JavaScript;
+- framework independent: it must not require React or Tailwind CSS, and must show 231UI working without them;
+- private: no analytics, no third-party requests;
+- safe to host as static files on any CDN.
+
+## Options considered
+
+| Option                                 | Verdict                                                                                                                                                         |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Next.js (as the product brief planned) | Rejected: ships a React runtime on every page; the site would contradict the "no React required" message.                                                       |
+| Astro Starlight                        | Rejected: its own component and style system would hide 231UI's; its client scripts and inline styles conflict with a strict CSP.                               |
+| Eleventy                               | Viable, but MDX, content collections, type-checked pages and build-time syntax highlighting would all be hand-assembled.                                        |
+| Storybook                              | Rejected: a component workbench, not a documentation site; heavy client JavaScript. ADR-0002's trigger (HTML examples no longer adequate) has not been met.     |
+| **Astro 7, static output, no islands** | **Chosen**: zero JavaScript by default, MDX and typed content collections, pages rendered at build time, and plain `<script>` modules for the little JS needed. |
+
+## Decision
+
+### Shape
+
+- `apps/docs` is a private workspace app (`@231ui-apps/docs`). It is never published.
+- Astro 7 with `output: 'static'`, `trailingSlash: 'always'` and directory output. No UI framework integration and no client islands.
+- The site is styled with `@231ui/css` and its own `site-*` classes, which use semantic tokens only and follow the CSS rules of ADR-0003. Interactive examples use `@231ui/web` from the workspace.
+- Guides and component pages are MDX in `src/content/docs/`. Repository Markdown (changelog, contributing, roadmap, ADRs, conventions, sourcing plan) is rendered from its source files, so it is never copied or out of date.
+- Example markup lives in `src/examples/` as plain `.html` and `.tsx` files. The same file is rendered as the live preview and shown as the copyable code; a test checks they are identical.
+- Values shown as results in the API reference (`// → …`) are computed at build time by calling `@231ui/core`, so they cannot drift from the code.
+- `pnpm build` builds the site after the packages (pnpm's topological order).
+
+### Markdown processing
+
+Astro 7's default Markdown processor (Sätteri) does not run rehype plugins. The site's three transforms (repository link rewriting, code blocks, accessible table wrappers) are written as Sätteri HAST plugins in `src/lib/markdown-plugins.mjs`.
+
+### Strict Content Security Policy
+
+The site ships a strict CSP in `public/_headers`: `script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`, with no `'unsafe-inline'`. To keep it:
+
+- No inline `<script>` or `<style>`, and no `style` attributes. Stylesheets are never inlined (`build.inlineStylesheets: 'never'`, `assetsInlineLimit: 0`).
+- Syntax highlighting uses Shiki at build time with a CSS-variables theme, mapped to `tok-*` classes instead of inline colours. Token colours are tested for 4.5:1 contrast in both themes.
+- The early theme script is a static file (`/theme.js`), not inline.
+- Colour swatches are SVG `fill` attributes, not styles.
+
+`'wasm-unsafe-eval'` is required by Pagefind only. It does not allow `eval()` of JavaScript.
+
+### Search
+
+Pagefind indexes the built HTML after the build. The index is static and loaded on demand from the search page. No external search service is used and queries never leave the browser.
+
+### Playground
+
+The playground renders author HTML in an `<iframe sandbox="allow-scripts allow-forms">` with no `allow-same-origin`, so the frame has an opaque origin and cannot read the site's storage or cookies. It inherits the page CSP, so scripts typed into it do not run. Only the site-hosted, versioned 231UI bundle (`/assets/231ui/<version>/`) and a small preview helper load. State is shared through the URL fragment, which is never sent to a server.
+
+### Budgets and checks
+
+- Page weight (gzip of HTML, linked CSS and scripts, excluding the search index): landing page ≤ 35 KB, every other page ≤ 50 KB. `pnpm --filter @231ui-apps/docs check:weight` enforces it, and each page's footer shows its measured weight.
+- `pnpm test` includes content tests: every public export is documented, every component has a page with its status, navigation links resolve, examples are faithful, phone numbers are illustrative, and the site CSS follows ADR-0003.
+- `pnpm test:docs` runs Playwright and axe-core on every page in both themes, in Chromium, Firefox, WebKit, mobile and with JavaScript disabled. It also checks the built HTML for inline scripts and styles, one `h1` per page, canonical URLs and broken internal links.
+
+### Hosting
+
+The output in `apps/docs/dist` is plain static files. `_headers` follows the Cloudflare Pages format, and `scripts/serve.mjs` applies it locally so tests run under the same headers. Cloudflare Pages is the intended host. Deploying is a manual, approval-gated workflow (`workflow_dispatch` with a protected environment), and nothing is deployed until the project owner approves it.
+
+Until `DOCS_SITE_URL` is set for a real domain, every page is `noindex` and `robots.txt` disallows crawling.
+
+## Consequences
+
+- The site proves the library's claims: it is built from `@231ui/css` and `@231ui/web` without React or Tailwind, and stays within its page budget.
+- Adding a component now includes a docs page and examples (CONTRIBUTING, definition of done). The content tests fail if a public export or CSS component has no page.
+- The docs app needs Node ≥ 22.23.4 (ADR-0009 already raised the development floor). It adds dev-only dependencies (Astro, MDX, Shiki, Pagefind) that do not affect any published package.
+- Layout patterns built for the site (header, sidebar, table of contents, code block, cards) are `site-*` classes, not public API. They are candidates for Milestone 5 components once their markup has settled.
+- A strict CSP rules out third-party embeds, analytics and inline styles. Any future need for them requires a new ADR.
