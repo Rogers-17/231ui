@@ -4,7 +4,7 @@
 
 231UI is an open-source, framework-independent design system, UI library and localization toolkit for Liberian digital products: accessible, mobile-first and light on data.
 
-**Status: pre-alpha (Milestone 2 of 6).** Nothing is published to npm or a CDN yet. All APIs are experimental. See the [roadmap](docs/roadmap.md).
+**Status: developer preview `0.1.0-alpha.0`.** Nothing is published to npm or a CDN yet; preview builds are versioned artifact folders you can install today. All APIs are experimental. See the [roadmap](docs/roadmap.md).
 
 ## What works today
 
@@ -68,6 +68,19 @@ if (fee.ok) formatMoney(fee.value); // → 'L$1,500.50' (exact: bigint minor uni
 
 Phone numbers are validated against the Liberia Telecommunications Authority's published allocations (via the ITU). Validation is syntactic: it cannot tell whether a number is in service or who owns it.
 
+## Use it before the npm release
+
+Build a versioned, checksummed folder with npm tarballs and CDN files:
+
+```bash
+corepack enable
+pnpm install
+pnpm build
+pnpm release:pack        # → artifacts/0.1.0-alpha.0/
+```
+
+Copy that folder into your project at `vendor/231ui/0.1.0-alpha.0/`, then either link the CSS and script files directly, or install the tarballs with npm or pnpm. The [client integration guide](docs/guides/client-integration.md) covers verification, the required `@231ui/*` overrides, React, Next.js, production builds, upgrades and rollback. Ready-made templates are in [starters/](starters): [plain HTML](starters/html), [React + Vite](starters/react-vite) and [Next.js](starters/nextjs), each tested by `pnpm test:starters` from the packed tarballs in a clean project.
+
 ## Try the examples
 
 ```bash
@@ -94,6 +107,7 @@ pnpm build
 
 ## Documentation
 
+- [Client integration guide](docs/guides/client-integration.md): using 231UI before the npm release
 - [Product brief](docs/product-brief.md): the original specification
 - [Architecture review](docs/architecture/review.md) and [decision records](docs/adr/README.md)
 - [Component API conventions](docs/conventions/component-api.md)

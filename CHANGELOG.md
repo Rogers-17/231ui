@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Added
 
+- Developer preview distribution (ADR-0009): all packages versioned `0.1.0-alpha.0` in lockstep (`pnpm version:set`); `pnpm release:pack` builds a versioned artifact folder with package tarballs, CDN files, JSON datasets, `SHA256SUMS`, a manifest and npm/pnpm override snippets.
+- Starters for client projects: plain HTML, React 19 + Vite, Next.js 16 App Router (`starters/`), with `pnpm test:starters` installing the packed tarballs in a clean project outside the repository (npm and pnpm) and running Playwright and axe-core smoke tests, including a hydration check.
+- `@231ui/web/react`: types-only JSX declarations for React 19 and Next.js; `@types/react` is an optional peer dependency.
+- Client integration guide: installation, verification, React, Next.js, production checklist, upgrade and rollback.
+- CI: starter job; versioned artifacts uploaded on every push to `main` and on manual runs.
 - Monorepo foundation: pnpm workspaces, TypeScript (strict), ESLint, Prettier, Vitest, GitHub Actions CI, Dependabot.
 - `@231ui/data`: Liberia numbering plan, 15 counties (ISO 3166-2:LR), LRD and USD currencies, each with provenance metadata; JSON exports for non-JavaScript consumers.
 - `@231ui/core`: `parsePhone`, `isValidPhone`, `normalizePhone`, `formatPhone`, `findNumberBlock`; `getCounties`, `getCounty`, `isCountyCode`; `parseMoney`, `createMoney`, `formatMoney`, `formatCurrency`, `toDecimalString`, `getCurrency`, `getCurrencies`, `isCurrencyCode`; self-contained browser bundle.
@@ -19,6 +24,17 @@ All notable changes to this project are documented here. The format is based on 
 - Testing: Playwright end-to-end tests in Chromium, Firefox, WebKit and a mobile viewport, with JavaScript disabled, on a slow network and at 320 px; axe-core checks in light and dark themes.
 - Component documentation pages for the three elements.
 - Documentation: architecture review, ADRs 0001–0007, brand guideline proposal, component API conventions, dataset sourcing plan, performance budgets, roadmap.
+
+### Changed
+
+- Roadmap reprioritized around a client-ready developer preview, a documentation website and a public alpha `v0.1.0-alpha.1`; outstanding blockers listed.
+- Repository development now requires Node.js 22.23.4 or newer (was 22.12), for the planned documentation site toolchain. Package consumers are unaffected.
+- `examples/react` uses the `@231ui/web/react` typings instead of a local declaration file.
+- `scripts/serve.mjs` accepts an optional root directory.
+
+### Known issues
+
+- `.lr-button`, `.lr-field` and `.lr-input-group` set `display`, which overrides the `hidden` attribute. Fix planned in Milestone 5.
 
 ### Data
 

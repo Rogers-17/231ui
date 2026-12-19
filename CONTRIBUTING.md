@@ -11,7 +11,7 @@ Thank you for helping build 231UI. This guide covers setup, workflow and the sta
 
 ## Setup
 
-Requirements: Node.js 22.12 or newer, and Git.
+Requirements: Node.js 22.23.4 or newer (22.x or 24.x LTS), and Git.
 
 ```bash
 corepack enable      # installs the pnpm version pinned in package.json
@@ -21,16 +21,18 @@ pnpm check           # format, lint, typecheck, test, build, size, smoke: what C
 
 Useful scripts:
 
-| Command                         | Does                                            |
-| ------------------------------- | ----------------------------------------------- |
-| `pnpm test` / `pnpm test:watch` | Unit tests (Vitest) against TypeScript sources  |
-| `pnpm typecheck`                | TypeScript in every package                     |
-| `pnpm lint` / `pnpm format`     | ESLint / Prettier (write)                       |
-| `pnpm build`                    | Build all packages in dependency order          |
-| `pnpm size`                     | Check gzip size budgets (after build)           |
-| `pnpm smoke`                    | Run the Node example against built output       |
-| `pnpm test:e2e:install`         | Download Playwright browsers (once)             |
-| `pnpm test:e2e`                 | Browser tests and axe-core checks (after build) |
+| Command                         | Does                                                            |
+| ------------------------------- | --------------------------------------------------------------- |
+| `pnpm test` / `pnpm test:watch` | Unit tests (Vitest) against TypeScript sources                  |
+| `pnpm typecheck`                | TypeScript in every package                                     |
+| `pnpm lint` / `pnpm format`     | ESLint / Prettier (write)                                       |
+| `pnpm build`                    | Build all packages in dependency order                          |
+| `pnpm size`                     | Check gzip size budgets (after build)                           |
+| `pnpm smoke`                    | Run the Node example against built output                       |
+| `pnpm test:e2e:install`         | Download Playwright browsers (once)                             |
+| `pnpm test:e2e`                 | Browser tests and axe-core checks (after build)                 |
+| `pnpm release:pack`             | Versioned artifact folder (after build)                         |
+| `pnpm test:starters`            | Install the tarballs into the starters and test (needs network) |
 
 ## Repository layout
 
@@ -40,9 +42,12 @@ packages/
   core/     validation and formatting (depends on data)
   tokens/   design tokens (JSON source → CSS/JSON/JS)
   css/      standalone stylesheet (depends on tokens)
-examples/   html (no JS), vanilla-js, node
-docs/       architecture review, ADRs, brand, conventions, data plan, roadmap
-scripts/    repo tooling (clean, size budgets)
+  web/      custom elements (depends on core)
+examples/   html (no JS), vanilla-js, web-components, react, node
+starters/   templates for client projects (outside the workspace; tested by test:starters)
+tests/      Playwright end-to-end and starter smoke tests
+docs/       architecture review, ADRs, brand, conventions, data plan, guides, roadmap
+scripts/    repo tooling (clean, size budgets, versioning, release:pack, test:starters)
 ```
 
 ## Standards
@@ -86,4 +91,15 @@ Significant or hard-to-reverse choices need an ADR in `docs/adr/`. Propose it in
 
 ## Releases
 
-Nothing is published yet. Release gates are listed in the [roadmap](docs/roadmap.md#milestone-6-v010-release-). All packages are `"private": true` until the project owner approves publishing.
+Nothing is published yet. Release gates are listed in the [roadmap](docs/roadmap.md#milestone-8-public-alpha-v010-alpha1-). All packages are `"private": true` until the project owner approves publishing.
+
+Until then, preview builds are versioned artifact folders ([ADR-0009](docs/adr/0009-pre-release-distribution.md)):
+
+```bash
+pnpm version:set 0.1.0-alpha.0.1   # all five packages, plus paths in starters/
+pnpm build
+pnpm release:pack                  # artifacts/<version>/ (refuses to overwrite)
+pnpm test:starters                 # clean install of the tarballs, outside the repository
+```
+
+Pack only from a committed, clean tree: `manifest.json` records `dirty: true` otherwise. How projects consume these folders: [client integration guide](docs/guides/client-integration.md).
