@@ -71,6 +71,28 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
+  docs:
+    name: Docs site (build, page weight, Playwright + axe-core)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @231ui-apps/docs check:weight
+      - run: pnpm test:e2e:install
+      - run: pnpm test:docs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: docs-report
+          path: playwright-report/
+          retention-days: 7
+
   starters:
     name: Starters (packed tarballs, clean install)
     runs-on: ubuntu-latest
