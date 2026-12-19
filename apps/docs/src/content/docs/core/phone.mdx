@@ -1,0 +1,91 @@
+---
+title: Phone numbers
+description: Parse, validate, normalize and format Liberian phone numbers with @231ui/core.
+status: experimental
+---
+
+import {
+  findNumberBlock,
+  formatPhone,
+  isValidPhone,
+  normalizePhone,
+  parsePhone,
+} from '@231ui/core';
+import Callout from '../../../components/Callout.astro';
+import CodeBlock from '../../../components/CodeBlock.astro';
+import MessageTable from '../../../components/MessageTable.astro';
+import { calls } from '../../../lib/calls';
+
+Pure functions with no DOM and no network access. They run in browsers (`cdn/js/231ui-core.min.js`) and in Node.js. Results on this page are computed by the current build.
+
+<CodeBlock
+  lang="js"
+  label="Phone functions, JavaScript code"
+  code={calls(
+    "import { formatPhone, isValidPhone, normalizePhone, parsePhone } from '@231ui/core';",
+    [
+      ["normalizePhone('0770 123 456')", normalizePhone('0770 123 456')],
+      ["formatPhone('00231770123456')", formatPhone('00231770123456')],
+      ["formatPhone('+231770123456', 'national')", formatPhone('+231770123456', 'national')],
+      ["isValidPhone('0770 12')", isValidPhone('0770 12')],
+      ["parsePhone('0770 12')", parsePhone('0770 12')],
+    ],
+  )}
+/>
+
+## parsePhone(input, options?)
+
+Returns `{ ok: true, value: PhoneNumber }` or `{ ok: false, error: { code, message } }`. Never throws for bad input.
+
+- Accepts `+231…`, `00231…`, `231…` (long form), a trunk `0…` and bare 9 digits, with spaces, dots, dashes, slashes or parentheses. Tolerates `+231 0…`.
+- `options.allowUnallocated: true` accepts 9-digit numbers outside the active LTA blocks (length and characters are still checked).
+
+`PhoneNumber`:
+
+| Property         | Type                  | Notes                                                                        |
+| ---------------- | --------------------- | ---------------------------------------------------------------------------- |
+| `e164`           | `string`              | `+231770123456`. Store this.                                                 |
+| `nationalNumber` | `string`              | The 9-digit national significant number.                                     |
+| `block`          | `NumberBlock \| null` | The LTA block that contains the number; `null` only with `allowUnallocated`. |
+
+Error codes, checked in this order:
+
+<MessageTable catalogue="phone" attributes={false} />
+
+The messages above are the elements' user-facing defaults; `error.message` from `parsePhone` is a developer-facing English explanation.
+
+## isValidPhone(input, options?)
+
+`true` when `parsePhone` succeeds.
+
+## normalizePhone(input, options?)
+
+The E.164 string, or `null` when invalid. Use it on the server before storing.
+
+## formatPhone(input, style?, options?)
+
+`input` is a string or a `PhoneNumber`. Returns `null` when invalid.
+
+| Style                     | Result                                                       |
+| ------------------------- | ------------------------------------------------------------ |
+| `international` (default) | `+231 770 123 456`                                           |
+| `national`                | `0770 123 456` (a common convention, not an official format) |
+| `e164`                    | `+231770123456` (storage and `tel:` links)                   |
+
+## findNumberBlock(nationalNumber)
+
+Returns the active block for a 9-digit national number, or `undefined`.
+
+<CodeBlock
+  lang="js"
+  label="findNumberBlock, JavaScript code"
+  code={calls('', [["findNumberBlock('770123456')", findNumberBlock('770123456')]])}
+/>
+
+<Callout kind="warning" title="Allocation is not identity">
+  `allocatedTo` is the LTA allocation holder of a number range. Never present it as the person's
+  network, carrier or mobile money provider, and never treat a valid number as proof that it is in
+  service.
+</Callout>
+
+The full list of blocks is on [Data and sources](/docs/data/#phone-numbering).

@@ -1,0 +1,61 @@
+---
+title: React
+description: Use 231UI with React 19 and Vite, with typed JSX for the custom elements.
+status: tested
+---
+
+**Tested on every change**: `starters/react-vite/` (React 19.3, Vite 8) is installed from the preview tarballs in a clean project with npm and with pnpm, built, and tested in a browser with axe-core.
+
+## Setup
+
+Install from the preview folder ([Installation](/docs/installation/)), then load the CSS and register the elements once:
+
+```tsx
+// src/main.tsx
+import '@231ui/css/231ui.min.css';
+import '@231ui/web'; // registers <lr-phone-input>, <lr-county-select>, <lr-currency-input>
+```
+
+Add JSX types for the elements (types only, nothing is added to the bundle):
+
+```ts
+// src/231ui.d.ts
+import type {} from '@231ui/web/react';
+```
+
+## Patterns that work well
+
+- Keep inputs **uncontrolled** (`defaultValue`) and read values with `FormData` on submit.
+- Render the error element yourself inside each element, so React owns all the markup: `<p className="lr-error" data-lr-error="" hidden />`.
+- Listen for validity with a ref: `element.addEventListener('lr-validate', handler)`.
+- React 19 sets properties on custom elements. Every attribute that is also a property reflects, so `required` and `format` work as props.
+
+```tsx
+import { useEffect, useRef, type ReactElement } from 'react';
+
+export function PhoneField(): ReactElement {
+  const ref = useRef<HTMLElementTagNameMap['lr-phone-input']>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const onValidate = (event: CustomEvent<{ valid: boolean; code: string | null }>) => {
+      console.log(event.detail.valid, event.detail.code);
+    };
+    element.addEventListener('lr-validate', onValidate);
+    return () => element.removeEventListener('lr-validate', onValidate);
+  }, []);
+
+  return (
+    <lr-phone-input ref={ref} className="lr-field" required>
+      <label className="lr-label" htmlFor="phone">
+        Phone number
+      </label>
+      <input className="lr-input" id="phone" name="phone" defaultValue="" />
+      <p className="lr-error" id="phone-error" data-lr-error="" hidden />
+    </lr-phone-input>
+  );
+}
+```
+
+Validate again on the server with `@231ui/core` (see [Getting started](/docs/getting-started/#4-validate-again-on-the-server)).

@@ -1,0 +1,45 @@
+---
+title: Accessibility
+description: What 231UI tests for accessibility, what it does not test yet, and what you are responsible for.
+---
+
+import Callout from '../../components/Callout.astro';
+
+231UI targets **WCAG 2.2 level AA**. Automated tests catch only part of all issues, so this page lists exactly what is checked.
+
+## Tested on every change
+
+| Check                                                                                                  | Where                                                                                             |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| axe-core (WCAG 2.0, 2.1, 2.2 A and AA rules), light and dark themes, before and after errors are shown | Element test pages, the HTML, React and Next.js starters, and every page and example on this site |
+| Keyboard: tab order, focus moves to the first invalid field on submit                                  | Element tests and this site's navigation                                                          |
+| 320 px width without horizontal scrolling                                                              | Starters and this site                                                                            |
+| JavaScript disabled: forms render and submit                                                           | Element tests and this site                                                                       |
+| Chromium, Firefox, WebKit and a mobile viewport                                                        | Element tests and this site                                                                       |
+| Colour contrast of every semantic token pair, both themes                                              | Token tests (text 4.5:1, body text 7:1, boundaries and focus 3:1)                                 |
+
+## Not tested yet
+
+<Callout kind="warning" title="Manual screen reader pass pending">
+  No component has had a manual pass with NVDA or TalkBack yet. Until it has, every component is
+  labelled **Experimental**, and none is labelled stable.
+</Callout>
+
+- Voice control and switch access.
+- Translations: messages are English only.
+
+## What 231UI does for you
+
+- Labels stay visible; placeholders are never used as labels.
+- Errors are text, linked with `aria-describedby`, and `aria-invalid="true"` is set on invalid controls.
+- Errors appear on blur and submit, never on every keystroke, and clear as soon as the value is valid.
+- Controls are at least 44 px tall with 16 px text, so phones do not zoom in.
+- Focus indicators have 3:1 contrast and stay visible in forced-colours mode.
+
+## What you are responsible for
+
+- A visible `<label for>` for every control, with unique ids on the page.
+- Clear, specific button text and page titles.
+- Testing your own pages, including custom colours (see [Theming](/docs/theming/)).
+
+Report accessibility problems as issues in the repository. They are treated as bugs.

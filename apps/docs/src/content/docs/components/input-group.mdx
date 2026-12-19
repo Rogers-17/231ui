@@ -1,0 +1,25 @@
+---
+title: Input group
+description: Join an input with a text addon or a select, such as +231 or a currency, with .lr-input-group.
+status: experimental
+---
+
+import Example from '../../../components/Example.astro';
+
+<Example file="input-group/addon" title="Input group with addon" />
+
+CSS only. Shared borders collapse, inner corners are squared, and the focused or invalid control's ring stays on top. The group mirrors correctly in right-to-left layouts.
+
+## Patterns
+
+- **Phone prefix:** see the [phone input with +231](/docs/components/phone-input/#with-a-231-prefix).
+- **Currency and amount:** see the [currency input](/docs/components/currency-input/).
+
+## Classes
+
+| Class                   | Effect                                                                                                           |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `lr-input-group`        | Flex row that joins its children.                                                                                |
+| `lr-input-group__addon` | Text before or after the control. Decorative addons get `aria-hidden="true"`; say the same in the label or hint. |
+
+A select inside the group needs its own label; use `lr-visually-hidden` when the visible label is shared.

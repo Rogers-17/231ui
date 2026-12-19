@@ -1,0 +1,20 @@
+<form>
+  <lr-currency-input class="lr-field" required normalized-name="amount_decimal">
+    <label class="lr-label" for="amount-select">Amount</label>
+    <p class="lr-hint" id="amount-select-hint">For example 1,500.00. Up to two decimal places.</p>
+    <label class="lr-visually-hidden" for="amount-select-currency">Currency</label>
+    <div class="lr-input-group">
+      <select class="lr-select" id="amount-select-currency" name="currency">
+        <option value="LRD">LRD</option>
+        <option value="USD">USD</option>
+      </select>
+      <input
+        class="lr-input lr-input--numeric"
+        id="amount-select"
+        name="amount"
+        aria-describedby="amount-select-hint"
+      />
+    </div>
+  </lr-currency-input>
+  <button class="lr-button" type="submit">Pay</button>
+</form>

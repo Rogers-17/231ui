@@ -1,0 +1,16 @@
+<form>
+  <lr-phone-input class="lr-field" required normalized-name="phone_e164">
+    <label class="lr-label" for="phone-prefix">Phone number</label>
+    <p class="lr-hint" id="phone-prefix-hint">9 digits, for example 770 123 456.</p>
+    <div class="lr-input-group">
+      <span class="lr-input-group__addon" aria-hidden="true">+231</span>
+      <input
+        class="lr-input lr-input--numeric"
+        id="phone-prefix"
+        name="phone"
+        aria-describedby="phone-prefix-hint"
+      />
+    </div>
+  </lr-phone-input>
+  <button class="lr-button" type="submit">Continue</button>
+</form>

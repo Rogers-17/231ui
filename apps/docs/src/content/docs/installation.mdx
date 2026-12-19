@@ -1,0 +1,87 @@
+---
+title: Installation
+description: Install the 231UI developer preview today from a verified folder, and what changes after the npm release.
+---
+
+import Callout from '../../components/Callout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+
+<Callout kind="warning" title="Developer preview">
+  231UI is not on npm or any CDN yet. Do not install `@231ui/*` packages from the public npm
+  registry: any package found there under that scope today is not from this project.
+</Callout>
+
+## Today: the preview folder
+
+Every change to the main branch builds a preview folder, `artifacts/<version>/`, that contains:
+
+| Path                          | Contents                                                         |
+| ----------------------------- | ---------------------------------------------------------------- |
+| `cdn/css/231ui.min.css`       | Tokens and all component styles                                  |
+| `cdn/css/base.min.css`        | Optional page-level base styles                                  |
+| `cdn/js/231ui.global.min.js`  | All custom elements, classic `<script defer>`                    |
+| `cdn/js/231ui.min.js`         | The same, as an ES module                                        |
+| `cdn/js/231ui-core.min.js`    | Validation and formatting functions only, as an ES module        |
+| `cdn/data/*.json`             | Datasets for server-side validation in any language              |
+| `npm/*.tgz`                   | Package tarballs for npm and pnpm projects                       |
+| `package-overrides.json`      | Ready-made `overrides` for npm and pnpm                          |
+| `SHA256SUMS`, `manifest.json` | Checksums, versions and the source commit                        |
+| `INSTALL.md`                  | The [client integration guide](/docs/guides/client-integration/) |
+
+To build it yourself from the repository:
+
+```bash
+pnpm install
+pnpm build
+pnpm release:pack
+```
+
+Then verify the checksums and vendor the folder as described in the [client integration guide](/docs/guides/client-integration/).
+
+## Plain HTML
+
+```html
+<link rel="stylesheet" href="/vendor/231ui/0.1.0-alpha.0/cdn/css/231ui.min.css" />
+<script defer src="/vendor/231ui/0.1.0-alpha.0/cdn/js/231ui.global.min.js"></script>
+```
+
+The classic script also works from `file://`. If you prefer modules:
+
+```html
+<script type="module" src="/vendor/231ui/0.1.0-alpha.0/cdn/js/231ui.min.js"></script>
+```
+
+## npm and pnpm
+
+Point every `@231ui/*` package at the vendored tarballs, and override the ones you do not list too: the packages depend on each other by exact version. Copy the snippet from `package-overrides.json`:
+
+```json
+{
+  "dependencies": {
+    "@231ui/core": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-core-0.1.0-alpha.0.tgz",
+    "@231ui/css": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-css-0.1.0-alpha.0.tgz",
+    "@231ui/web": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-web-0.1.0-alpha.0.tgz"
+  },
+  "overrides": {
+    "@231ui/data": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-data-0.1.0-alpha.0.tgz",
+    "@231ui/core": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-core-0.1.0-alpha.0.tgz",
+    "@231ui/tokens": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-tokens-0.1.0-alpha.0.tgz",
+    "@231ui/css": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-css-0.1.0-alpha.0.tgz",
+    "@231ui/web": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-web-0.1.0-alpha.0.tgz"
+  }
+}
+```
+
+pnpm uses the same map under `"pnpm": { "overrides": { … } }`.
+
+| Package         | What it is                                                    |
+| --------------- | ------------------------------------------------------------- |
+| `@231ui/css`    | Stylesheets (includes the tokens)                             |
+| `@231ui/web`    | The custom elements                                           |
+| `@231ui/core`   | Validation and formatting functions, for browsers and Node.js |
+| `@231ui/data`   | Datasets with provenance                                      |
+| `@231ui/tokens` | Design tokens as CSS, JSON and JavaScript                     |
+
+## After the npm release <StatusBadge status="planned" />
+
+When the project publishes to npm (roadmap Milestone 8), installation becomes `npm install @231ui/css @231ui/web` and a version-pinned CDN URL will be documented here. Until then, these commands do not install 231UI.

@@ -1,0 +1,44 @@
+---
+title: Counties
+description: Look up and validate Liberia's 15 counties by ISO 3166-2 code, name or alias with @231ui/core.
+status: experimental
+---
+
+import { getCounties, getCounty, isCountyCode, parseCountyCode } from '@231ui/core';
+import CodeBlock from '../../../components/CodeBlock.astro';
+import { calls } from '../../../lib/calls';
+
+Counties are identified by their ISO 3166-2 code, such as `LR-MO`. Forms submit and store the code; names are for display.
+
+<CodeBlock
+  lang="js"
+  label="County functions, JavaScript code"
+  code={calls(
+    "import { getCounties, getCounty, isCountyCode, parseCountyCode } from '@231ui/core';",
+    [
+      ['getCounties().length', getCounties().length],
+      ["getCounty('montserrado county')", getCounty('montserrado county')],
+      ["getCounty('Rivercess')?.code", getCounty('Rivercess')?.code],
+      ["isCountyCode('LR-MO')", isCountyCode('LR-MO')],
+      ["parseCountyCode('Montserrado')", parseCountyCode('Montserrado')],
+    ],
+  )}
+/>
+
+## getCounties()
+
+All 15 counties in alphabetical order by English name. Each `County` has `code`, `id`, `name` and `aliases`.
+
+## getCounty(query)
+
+Lenient lookup by code (`LR-MO`), id (`montserrado`), name (`Montserrado`, `Montserrado County`) or a known alias. Case and spacing are ignored. Returns `undefined` when nothing matches. Use it for search and imports, not for validating form submissions.
+
+## isCountyCode(value)
+
+`true` only for exactly one of the 15 codes.
+
+## parseCountyCode(value)
+
+Strict validation of a submitted value: `{ ok: true, value: County }`, or an error with code `EMPTY` or `UNKNOWN_COUNTY`. Use this on the server.
+
+The full list is on [Data and sources](/docs/data/#counties). Districts are not available yet: no licensed dataset exists (see the [data sourcing plan](/docs/data/sourcing-plan/)).

@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { EXAMPLES } from '../../lib/examples';
+import { VERSION } from '../../lib/project';
+
+const presets = EXAMPLES.filter((example) => example.lang === 'html');
+const assets = `/assets/231ui/${VERSION}`;
+---
+
+<BaseLayout
+  title="Playground"
+  description="Edit 231UI markup and see the result live. Nothing you type is stored or sent."
+>
+  <main class="site-page" id="main" tabindex="-1">
+    <h1>Playground</h1>
+    <p id="playground-help" class="site-section__lead">
+      Edit the HTML and the preview updates. 231UI classes and elements work; scripts you type do
+      not run. Nothing you type is stored or sent: share links keep the code after the{' '}
+      <code>#</code>, which browsers never send to a server.
+    </p>
+    <div class="site-playground" data-site-js-only data-playground data-assets={assets} hidden>
+      <div>
+        <div class="site-playground__controls">
+          <div class="lr-field">
+            <label class="lr-label" for="playground-preset">
+              Start from an example
+            </label>
+            <select class="lr-select" id="playground-preset" data-playground-preset>
+              {presets.map((preset) => (
+                <option value={preset.id}>{preset.id}</option>
+              ))}
+            </select>
+          </div>
+          <button class="lr-button lr-button--secondary" type="button" data-playground-reset>
+            Reset
+          </button>
+        </div>
+        <div class="lr-field">
+          <label class="lr-label" for="playground-code">
+            HTML
+          </label>
+          <textarea
+            class="lr-textarea site-playground__editor"
+            id="playground-code"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            aria-describedby="playground-help"
+            data-playground-code
+          ></textarea>
+        </div>
+        <div class="site-actions">
+          <button class="lr-button lr-button--secondary" type="button" data-playground-copy>
+            Copy code
+          </button>
+          <button class="lr-button lr-button--secondary" type="button" data-playground-share>
+            Copy share link
+          </button>
+        </div>
+      </div>
+      <iframe
+        class="site-playground__frame"
+        title="Playground preview"
+        sandbox="allow-scripts allow-forms"
+        data-playground-frame
+      ></iframe>
+      <output
+        class="site-example__output site-playground__output"
+        data-playground-output
+        hidden
+      ></output>
+    </div>
+    <noscript>
+      <p>
+        The playground needs JavaScript. Every <a href="/docs/components/">component page</a> has
+        live examples with copyable code that work without it.
+      </p>
+    </noscript>
+  </main>
+</BaseLayout>
+
+<script>
+  import '../../scripts/playground.ts';
+</script>

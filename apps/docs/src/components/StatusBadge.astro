@@ -1,0 +1,15 @@
+---
+// Stability (conventions §6) and framework support labels.
+interface Props {
+  status: 'experimental' | 'tested' | 'untested' | 'planned';
+}
+const LABELS = {
+  experimental: 'Experimental',
+  tested: 'Tested',
+  untested: 'Untested',
+  planned: 'Planned',
+} as const;
+const { status } = Astro.props;
+---
+
+<span class={`site-badge site-badge--${status}`}>{LABELS[status]}</span>

@@ -1,0 +1,27 @@
+---
+// Colour swatch without inline styles (strict CSP): an SVG fill attribute.
+interface Props {
+  color: string;
+}
+const { color } = Astro.props;
+---
+
+<svg
+  class="site-swatch"
+  width="20"
+  height="20"
+  viewBox="0 0 20 20"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect
+    x="0.5"
+    y="0.5"
+    width="19"
+    height="19"
+    rx="4"
+    fill={color}
+    stroke="currentColor"
+    stroke-opacity="0.4"
+  ></rect>
+</svg>

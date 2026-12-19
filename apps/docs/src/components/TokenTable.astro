@@ -1,0 +1,105 @@
+---
+// Token tables generated from @231ui/tokens at build time (never copied).
+import tokens from '@231ui/tokens/tokens.json' with { type: 'json' };
+import Swatch from './Swatch.astro';
+
+interface Props {
+  kind: 'semantic-colors' | 'palette' | 'space' | 'typography' | 'shape' | 'motion';
+}
+
+const { kind } = Astro.props;
+const base: Record<string, string> = Object.fromEntries(
+  Object.entries(tokens.base).map(([name, value]) => [name, String(value)]),
+);
+const light: Record<string, string> = tokens.light;
+const dark: Record<string, string> = tokens.dark;
+
+const PREFIXES: Record<Exclude<Props['kind'], 'semantic-colors'>, readonly string[]> = {
+  palette: ['color-'],
+  space: ['space-'],
+  typography: ['font-'],
+  shape: ['radius-', 'border-width-', 'control-height-', 'focus-ring-', 'shadow-'],
+  motion: ['duration-', 'easing-'],
+};
+const CAPTIONS: Record<Props['kind'], string> = {
+  'semantic-colors': 'Semantic colour tokens, light and dark themes',
+  palette: 'Palette tokens (do not use in components)',
+  space: 'Spacing tokens (4 px grid)',
+  typography: 'Typography tokens',
+  shape: 'Shape, size and focus tokens',
+  motion: 'Motion tokens',
+};
+const caption = CAPTIONS[kind];
+const rows =
+  kind === 'semantic-colors'
+    ? []
+    : Object.entries(base).filter(([name]) =>
+        PREFIXES[kind].some((prefix) => name.startsWith(prefix)),
+      );
+---
+
+<div class="site-table" tabindex="0" role="region" aria-label={caption}>
+  <table>
+    <caption>{caption}</caption>
+    {kind === 'semantic-colors' ? (
+      <>
+        <thead>
+          <tr>
+            <th scope="col">Custom property</th>
+            <th scope="col">Light</th>
+            <th scope="col">Dark</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.keys(light).map((name) => (
+            <tr>
+              <td>
+                <code>--lr-{name}</code>
+              </td>
+              <td>
+                <span class="site-swatch-cell">
+                  <Swatch color={light[name] ?? ''} />
+                  <code>{light[name]}</code>
+                </span>
+              </td>
+              <td>
+                <span class="site-swatch-cell">
+                  <Swatch color={dark[name] ?? ''} />
+                  <code>{dark[name]}</code>
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </>
+    ) : (
+      <>
+        <thead>
+          <tr>
+            <th scope="col">Custom property</th>
+            <th scope="col">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([name, value]) => (
+            <tr>
+              <td>
+                <code>--lr-{name}</code>
+              </td>
+              <td>
+                {kind === 'palette' ? (
+                  <span class="site-swatch-cell">
+                    <Swatch color={value} />
+                    <code>{value}</code>
+                  </span>
+                ) : (
+                  <code>{value}</code>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </>
+    )}
+  </table>
+</div>

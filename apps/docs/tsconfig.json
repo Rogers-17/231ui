@@ -1,0 +1,14 @@
+// React and Next.js snippets are shown as code, not compiled here; the same
+// patterns are type-checked and tested in starters/react-vite and starters/nextjs.
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "types": ["node"],
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "allowJs": true,
+    "checkJs": true
+  },
+  "include": [".astro/types.d.ts", "src", "scripts", "test", "astro.config.mjs"],
+  "exclude": ["dist", "src/examples"]
+}

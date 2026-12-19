@@ -1,0 +1,44 @@
+---
+title: Vue
+description: Use 231UI custom elements in Vue 3. Untested; standard custom element setup.
+status: untested
+---
+
+import Callout from '../../../components/Callout.astro';
+
+<Callout kind="warning" title="Untested">
+  No Vue project is tested yet. The setup below is Vue's standard support for custom elements. If
+  you use it, please report what works and what does not.
+</Callout>
+
+## Setup (Vite)
+
+Tell Vue's template compiler that `lr-` tags are custom elements, not Vue components:
+
+```ts
+// vite.config.ts
+import vue from '@vitejs/plugin-vue';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  plugins: [
+    vue({
+      template: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('lr-') } },
+    }),
+  ],
+});
+```
+
+Load the CSS and register the elements once:
+
+```ts
+// src/main.ts
+import '@231ui/css/231ui.min.css';
+import '@231ui/web';
+```
+
+## Notes
+
+- Write the markup as in the HTML examples. Use `v-model` on the inner `<input>` or `<select>`, not on the `lr-` element.
+- Listen for validity with `@lr-validate="onValidate"`; `event.detail` is `{ valid, code }`.
+- With Nuxt (server rendering), register the elements on the client only, for example in a client plugin, and render the error element yourself as in the [Next.js guide](/docs/frameworks/nextjs/).

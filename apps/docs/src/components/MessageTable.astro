@@ -1,0 +1,52 @@
+---
+// Error codes and default messages, read from @231ui/web's message catalogue
+// at build time so the docs cannot drift from the elements.
+import {
+  COUNTY_MESSAGES,
+  MONEY_MESSAGES,
+  PHONE_MESSAGES,
+} from '../../../../packages/web/src/messages/en';
+
+interface Props {
+  catalogue: 'phone' | 'county' | 'money';
+  /** Show the data-msg-* attribute column (element pages). */
+  attributes?: boolean;
+}
+
+const CATALOGUES = {
+  phone: PHONE_MESSAGES,
+  county: COUNTY_MESSAGES,
+  money: MONEY_MESSAGES,
+} as const;
+const { catalogue, attributes = true } = Astro.props;
+const entries = Object.entries(CATALOGUES[catalogue]);
+const caption = 'Error codes and default messages';
+---
+
+<div class="site-table" tabindex="0" role="region" aria-label={caption}>
+  <table>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Code</th>
+        {attributes && <th scope="col">Attribute to override</th>}
+        <th scope="col">Default message</th>
+      </tr>
+    </thead>
+    <tbody>
+      {entries.map(([code, message]) => (
+        <tr>
+          <td>
+            <code>{code}</code>
+          </td>
+          {attributes && (
+            <td>
+              <code>data-msg-{code.toLowerCase().replace(/_/g, '-')}</code>
+            </td>
+          )}
+          <td>{message}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

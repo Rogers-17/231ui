@@ -1,0 +1,40 @@
+---
+title: Data and sources
+description: The Liberian reference data in 231UI, where it comes from, how it was verified and what is missing.
+---
+
+import Callout from '../../components/Callout.astro';
+import DatasetTable from '../../components/DatasetTable.astro';
+
+Every dataset in `@231ui/data` records its sources, retrieval dates, verification status, license notes and known gaps. The tables below are generated from the package at build time. The same data ships as JSON in the preview folder (`cdn/data/`).
+
+<Callout kind="warning" title="Not an official source">
+  231UI is not affiliated with the Government of Liberia, the LTA or LISGIS. The data is compiled
+  from public sources listed below; verify anything critical with the publishing authority.
+</Callout>
+
+## Provenance
+
+<DatasetTable kind="provenance" />
+
+## Phone numbering
+
+Active and withdrawn number blocks from the LTA's national numbering plan communications, published by the ITU. A number is valid when its first digits match an **active** block. `allocatedTo` is the allocation holder, not the subscriber's network.
+
+<DatasetTable kind="number-blocks" />
+
+## Counties
+
+<DatasetTable kind="counties" />
+
+## Currencies
+
+<DatasetTable kind="currencies" />
+
+## What is not available
+
+- **Districts:** administrative, statistical and electoral districts are different lists, and no licensed source is available yet. DistrictSelect is blocked; 231UI will not ship placeholder districts.
+- **Communities, towns and addresses:** no sourced dataset. Address fields are free text.
+- **Mobile money providers:** a number's prefix does not identify a person's provider, so 231UI does not infer one.
+
+The [data sourcing plan](/docs/data/sourcing-plan/) tracks sources, open requests and blocked datasets. Exported constants: `numberBlocks`, `counties`, `currencies`, their `…Provenance` objects, `LIBERIA_COUNTRY_CODE` (`'231'`) and `LIBERIA_NSN_LENGTH` (`9`).

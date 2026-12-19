@@ -1,0 +1,40 @@
+---
+// Highlighted, focusable, copyable code. Same markup as fenced code blocks in
+// Markdown (src/lib/markdown-plugins.mjs). The Copy button copies the text of
+// <code>, which is exactly `code`.
+import { codeLabel, highlightToHtml, languageName } from '../lib/highlight.mjs';
+
+interface Props {
+  code: string;
+  lang: string;
+  /** Accessible name of the code region, e.g. "Phone input, HTML code". */
+  label?: string;
+}
+
+const { code, lang } = Astro.props;
+const label = Astro.props.label ?? codeLabel(lang);
+const html = await highlightToHtml(code, lang);
+---
+
+<div class="site-code" data-code>
+  <div class="site-code__bar" data-pagefind-ignore>
+    <span class="site-code__lang" aria-hidden="true">
+      {languageName(lang)}
+    </span>
+    <button
+      type="button"
+      class="lr-button lr-button--secondary site-code__copy"
+      data-copy
+      aria-label={`Copy ${label}`}
+      hidden
+    >
+      Copy
+    </button>
+  </div>
+  <pre
+    class="site-code__pre"
+    tabindex="0"
+    role="group"
+    aria-label={label}
+  ><code set:html={html} /></pre>
+</div>

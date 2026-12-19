@@ -1,0 +1,39 @@
+---
+// A live 231UI example with its exact source (ADR-0010 D3).
+import CodeBlock from './CodeBlock.astro';
+import { getExample } from '../lib/examples';
+
+interface Props {
+  /** Path under src/examples without extension, e.g. "phone-input/basic". */
+  file: string;
+  /** Short name, used in captions and accessible names. */
+  title: string;
+  /** Optional React / Next.js variant: path under src/examples without extension. */
+  react?: string;
+}
+
+const { file, title, react } = Astro.props;
+const html = getExample(file).source;
+const tsx = react ? getExample(react, 'tsx').source : null;
+---
+
+<figure class="site-example" data-example={file}>
+  <figcaption class="site-example__title" data-pagefind-ignore>
+    {title}
+  </figcaption>
+  <div class="site-example__preview" data-site-preview>
+    <Fragment set:html={html} />
+  </div>
+  <output class="site-example__output" data-site-output hidden></output>
+  <CodeBlock code={html} lang="html" label={`${title}, HTML code`} />
+  {tsx && (
+    <details class="site-example__variant">
+      <summary class="site-example__variant-summary">React / Next.js</summary>
+      <CodeBlock code={tsx} lang="tsx" label={`${title}, React code`} />
+    </details>
+  )}
+</figure>
+
+<script>
+  import '@231ui/web';
+</script>

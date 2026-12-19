@@ -1,0 +1,41 @@
+---
+import { REPO_URL, VERSION } from '../lib/project';
+---
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__weight">
+      This page:{' '}
+      <span class="site-num" data-page-weight>
+        measured at build
+      </span>{' '}
+      (gzip, HTML + CSS + JavaScript).
+    </p>
+    <ul class="site-footer__links">
+      <li>
+        <a href="/changelog/">Changelog</a>
+      </li>
+      <li>
+        <a href="/contributing/">Contributing</a>
+      </li>
+      <li>
+        <a href="/security/">Security</a>
+      </li>
+      <li>
+        <a href="/roadmap/">Roadmap</a>
+      </li>
+      {REPO_URL && (
+        <li>
+          <a href={REPO_URL} rel="noopener">
+            Source code
+          </a>
+        </li>
+      )}
+    </ul>
+    <p class="site-footer__legal">
+      231UI <span class="site-num">{VERSION}</span>, developer preview. MIT License. Not affiliated
+      with the Government of Liberia. Data sources and their limits are listed on the{' '}
+      <a href="/docs/data/">data page</a>.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,23 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: readonly MarkdownHeading[];
+}
+const items = Astro.props.headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{items.length > 1 && (
+  <nav class="site-toc" aria-label="On this page">
+    <p class="site-toc__heading">On this page</p>
+    <ul class="site-toc__list">
+      {items.map((heading) => (
+        <li class={`site-toc__item site-toc__item--${heading.depth}`}>
+          <a class="site-toc__link" href={`#${heading.slug}`}>
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

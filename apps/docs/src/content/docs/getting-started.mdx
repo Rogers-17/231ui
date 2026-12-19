@@ -1,0 +1,67 @@
+---
+title: Getting started
+description: Build an accessible Liberian registration form with one stylesheet and one script, without a build step.
+---
+
+import Callout from '../../components/Callout.astro';
+import Example from '../../components/Example.astro';
+
+231UI is plain CSS on native HTML elements, plus three custom elements that add Liberian validation to the inputs you write. Your page works before JavaScript loads, and without it.
+
+## 1. Get the files
+
+Until the first npm release, 231UI ships as a versioned **preview folder** with checksums. [Installation](/docs/installation/) explains where to get it and how to verify it. Copy it into your project:
+
+```text
+vendor/231ui/0.1.0-alpha.0/
+  cdn/css/231ui.min.css
+  cdn/js/231ui.global.min.js
+  ...
+```
+
+## 2. Add one stylesheet and one script
+
+```html
+<link rel="stylesheet" href="/vendor/231ui/0.1.0-alpha.0/cdn/css/231ui.min.css" />
+<script defer src="/vendor/231ui/0.1.0-alpha.0/cdn/js/231ui.global.min.js"></script>
+```
+
+The stylesheet is about 3 KB compressed and the script about 6 KB. No fonts, icons or images are downloaded.
+
+## 3. Write the form
+
+Use native controls with 231UI classes. Wrap the Liberian fields in `<lr-phone-input>`, `<lr-county-select>` and `<lr-currency-input>`. Try it: leave the phone empty, or type `0770 12`, and press **Register**.
+
+<Example file="getting-started/registration" title="Registration form" />
+
+What happens:
+
+- Errors appear when you leave a field or submit, never while you type, and clear as soon as the value is valid.
+- Focus moves to the first invalid field on a blocked submit.
+- The phone field also submits `phone_e164` (`+231770123456`) and the amount field `fee_decimal` (`1500.00`), so your server receives normalized values.
+- Without JavaScript, the form still renders and submits the values as typed.
+
+## 4. Validate again on the server
+
+Browser validation is a convenience for people filling in the form. Your server must check every value again. In Node.js, use `@231ui/core`:
+
+```js
+import { normalizePhone, parseCountyCode, parseMoney } from '@231ui/core';
+
+const phone = normalizePhone(form.get('phone')); // '+231770123456' or null
+const county = parseCountyCode(form.get('county')); // { ok: true, value: { code: 'LR-MO', … } }
+const fee = parseMoney(form.get('fee'), form.get('currency')); // { ok: true, value: { currency: 'LRD', minor: 150000n } }
+```
+
+Other languages can use the JSON datasets in the preview folder (`cdn/data/`) to apply the same rules.
+
+<Callout kind="warning" title="Validation is syntactic">
+  A valid phone number follows Liberia's numbering plan. It does not mean that the number is in
+  service, or tell you which network or mobile money provider the person uses.
+</Callout>
+
+## Next steps
+
+- Using React or Next.js? Follow the [framework guides](/docs/frameworks/react/).
+- Browse the [components](/docs/components/) and the [core utilities](/docs/core/phone/).
+- Change colours and spacing with [design tokens](/docs/theming/).

@@ -1,0 +1,61 @@
+---
+title: Currency input
+description: '<lr-currency-input> parses Liberian dollar and US dollar amounts exactly, without rounding or conversion.'
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import MessageTable from '../../../components/MessageTable.astro';
+
+<Example file="currency-input/select" title="Currency input with a currency select" />
+
+Automated checks pass. The manual screen reader pass has not happened yet, so the element is **experimental**.
+
+## Usage
+
+`<lr-currency-input>` enhances an amount `<input>` with exact LRD and USD parsing. Amounts are held as integer minor units (`bigint`), never floating point.
+
+<Callout kind="info" title="No currency conversion">
+  231UI never ships exchange rates and never converts between LRD and USD. Changing the currency
+  select re-validates the amount; it does not convert it.
+</Callout>
+
+## With a fixed currency
+
+<Example file="currency-input/fixed" title="Currency input with a fixed currency" />
+
+## Input rules
+
+- `.` is the decimal separator; `,` groups thousands in threes (`1,500.50`). Leading and trailing spaces are ignored; spaces inside the number are not allowed.
+- More than two decimals is an error. Amounts are **never rounded**.
+- Negative amounts are rejected unless `allow-negative` is set.
+
+## Attributes
+
+| Attribute         | Values                      | Effect                                                         |
+| ----------------- | --------------------------- | -------------------------------------------------------------- |
+| `currency`        | `LRD`, `USD`                | Used when there is no currency `<select>` inside the element.  |
+| `required`        | boolean                     | Copied to the input. Empty is an error (`EMPTY`).              |
+| `disabled`        | boolean                     | Copied to the input.                                           |
+| `allow-negative`  | boolean                     | Accepts `-5.00`.                                               |
+| `format`          | `none` (default), `grouped` | On blur, rewrites a valid amount as `1,500.00`.                |
+| `normalized-name` | field name                  | Adds a hidden input with the plain decimal string (`1500.00`). |
+| `data-msg-<code>` | text                        | Overrides one error message.                                   |
+
+The input gets `inputmode="decimal"` and `autocomplete="off"` unless you set them. Without a currency, the element warns in the console and reports `UNSUPPORTED_CURRENCY`.
+
+## Properties and events
+
+- `value`, `errorCode`, `messages`, `checkValidity()`, `reportValidity()`: as for the [phone input](/docs/components/phone-input/#properties-and-events).
+- `money` → `Money | null`: `{ currency, minor }` with `minor` as a `bigint`. Serialize with `toDecimalString()` from `@231ui/core`, never `JSON.stringify`.
+- `currency` → `'LRD' | 'USD' | null`. Setting it sets the `currency` attribute.
+- `lr-validate` (bubbles) with `{ valid, code }` when the validity state changes.
+
+## Error codes
+
+<MessageTable catalogue="money" />
+
+## What the server receives
+
+`amount` as typed (or grouped, with `format="grouped"`), `currency` from the select, and `amount_decimal` (for example `1500.00`) when `normalized-name` is set and the amount is valid. Re-validate on the server with [`parseMoney()`](/docs/core/money/).

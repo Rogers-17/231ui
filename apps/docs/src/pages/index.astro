@@ -1,0 +1,149 @@
+---
+import CodeBlock from '../components/CodeBlock.astro';
+import Example from '../components/Example.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { VERSION } from '../lib/project';
+import { SIZES } from '../lib/sizes';
+
+const install = `<link rel="stylesheet" href="/vendor/231ui/${VERSION}/cdn/css/231ui.min.css" />
+<script defer src="/vendor/231ui/${VERSION}/cdn/js/231ui.global.min.js"></script>`;
+
+const FRAMEWORKS = [
+  { name: 'HTML and server-rendered sites', href: '/docs/frameworks/html/', status: 'tested' },
+  { name: 'React', href: '/docs/frameworks/react/', status: 'tested' },
+  { name: 'Next.js', href: '/docs/frameworks/nextjs/', status: 'tested' },
+  { name: 'Vue', href: '/docs/frameworks/vue/', status: 'untested' },
+  { name: 'Angular', href: '/docs/frameworks/angular/', status: 'untested' },
+  { name: 'Svelte', href: '/docs/frameworks/svelte/', status: 'untested' },
+] as const;
+---
+
+<BaseLayout>
+  <main class="site-landing" id="main" tabindex="-1" data-pagefind-body>
+    <section class="site-section site-hero" aria-labelledby="hero-title">
+      <div>
+        <h1 class="site-hero__title" id="hero-title">
+          Forms that understand Liberia
+        </h1>
+        <p class="site-hero__text">
+          231UI is an open-source set of accessible HTML components and validation utilities for
+          Liberian phone numbers, counties, and Liberian and US dollar amounts. No framework, no
+          build step, and your forms keep working without JavaScript.
+        </p>
+        <div class="site-actions">
+          <a class="lr-button lr-button--lg" href="/docs/getting-started/">
+            Get started
+          </a>
+          <a class="lr-button lr-button--secondary lr-button--lg" href="/docs/components/">
+            Browse components
+          </a>
+        </div>
+      </div>
+      <div class="site-hero__demo">
+        <Example file="landing/hero" title="Try it: a Liberian phone number field" />
+      </div>
+    </section>
+
+    <section class="site-section" aria-labelledby="principles-title">
+      <h2 class="site-section__title" id="principles-title">
+        Built for the conditions people actually have
+      </h2>
+      <ul class="site-cards">
+        <li class="site-card">
+          <h3 class="site-card__title">Works without JavaScript</h3>
+          <p class="site-card__text">
+            Components enhance native inputs and selects. Before the script loads, or if it never
+            does, the form still renders and submits.
+          </p>
+        </li>
+        <li class="site-card">
+          <h3 class="site-card__title">Sourced Liberian data</h3>
+          <p class="site-card__text">
+            Phone ranges from the LTA's numbering plan notices, counties by ISO code. Every dataset
+            lists its sources, dates and known gaps. Nothing is invented.
+          </p>
+          <p class="site-card__meta">
+            <a href="/docs/data/">Data and sources</a>
+          </p>
+        </li>
+        <li class="site-card">
+          <h3 class="site-card__title">Light on data</h3>
+          <p class="site-card__text">
+            Stylesheet <span class="site-num">{SIZES.css} KB</span>, elements{' '}
+            <span class="site-num">{SIZES.elements} KB</span> (gzip). No fonts, icons or images.
+            Every page of this site shows its own weight at the bottom.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="site-section" aria-labelledby="install-title">
+      <h2 class="site-section__title" id="install-title">
+        Two lines of HTML
+      </h2>
+      <p class="site-section__lead">
+        Self-host the verified preview folder and add one stylesheet and one script. npm packages
+        and a CDN follow the first public release.
+      </p>
+      <div class="site-steps">
+        <CodeBlock code={install} lang="html" label="Install, HTML code" />
+        <p>
+          <a href="/docs/installation/">Installation options</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="site-section" aria-labelledby="frameworks-title">
+      <h2 class="site-section__title" id="frameworks-title">
+        Use it with your stack
+      </h2>
+      <p class="site-section__lead">
+        The components are standard custom elements. "Tested" means a starter project is installed,
+        built and tested in a browser on every change.
+      </p>
+      <div class="site-table" tabindex="0" role="region" aria-label="Framework support">
+        <table>
+          <caption>Framework support</caption>
+          <thead>
+            <tr>
+              <th scope="col">Framework</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {FRAMEWORKS.map((framework) => (
+              <tr>
+                <td>
+                  <a href={framework.href}>{framework.name}</a>
+                </td>
+                <td>
+                  <StatusBadge status={framework.status} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="site-section" aria-labelledby="status-title">
+      <h2 class="site-section__title" id="status-title">
+        Where the project is
+      </h2>
+      <p class="site-section__lead">
+        This is a developer preview. Three Liberia components and four CSS components exist today,
+        all marked experimental until a manual screen reader pass. General components such as cards,
+        dialogs and tables are next.
+      </p>
+      <div class="site-actions">
+        <a class="lr-button lr-button--secondary" href="/roadmap/">
+          Read the roadmap
+        </a>
+        <a class="lr-button lr-button--ghost" href="/contributing/">
+          Contribute
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

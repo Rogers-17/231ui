@@ -1,0 +1,21 @@
+<form>
+  <div class="lr-field">
+    <label class="lr-label" for="field-name">Full name</label>
+    <input class="lr-input" id="field-name" name="name" autocomplete="name" required />
+  </div>
+  <div class="lr-field">
+    <label class="lr-label" for="field-email">
+      Email <span class="lr-label__optional">(optional)</span>
+    </label>
+    <p class="lr-hint" id="field-email-hint">We only use it to send your receipt.</p>
+    <input
+      class="lr-input"
+      id="field-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      aria-describedby="field-email-hint"
+    />
+  </div>
+  <button class="lr-button" type="submit">Save</button>
+</form>

@@ -1,0 +1,46 @@
+---
+title: Angular
+description: Use 231UI custom elements in Angular. Untested; standard custom element setup.
+status: untested
+---
+
+import Callout from '../../../components/Callout.astro';
+
+<Callout kind="warning" title="Untested">
+  No Angular project is tested yet. The setup below is Angular's standard support for custom
+  elements. If you use it, please report what works and what does not.
+</Callout>
+
+## Setup
+
+Add the stylesheet to `angular.json` (`styles`), or import it in `src/styles.css`:
+
+```css
+@import '@231ui/css/231ui.min.css';
+```
+
+Register the elements once, in `src/main.ts`:
+
+```ts
+import '@231ui/web';
+```
+
+Allow unknown elements in components that use them:
+
+```ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+
+@Component({
+  selector: 'app-phone-field',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  templateUrl: './phone-field.component.html',
+})
+export class PhoneFieldComponent {}
+```
+
+## Notes
+
+- Write the markup as in the HTML examples. Bind form controls (`formControlName`, `ngModel`) on the inner `<input>` or `<select>`.
+- Listen for validity with `(lr-validate)="onValidate($event)"`.
+- With server-side rendering, register the elements in the browser only (for example with `afterNextRender`).

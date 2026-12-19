@@ -1,0 +1,87 @@
+---
+title: Phone input
+description: '<lr-phone-input> validates Liberian phone numbers against the LTA numbering plan and submits them in E.164.'
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+import MessageTable from '../../../components/MessageTable.astro';
+
+<Example file="phone-input/basic" title="Phone input" react="phone-input/basic" />
+
+Automated checks pass in Chromium, Firefox and WebKit, with axe-core in both themes. The manual screen reader pass has not happened yet, so the element is **experimental**.
+
+## Usage
+
+`<lr-phone-input>` enhances the native `<input>` you write inside it, based on the LTA numbering plan in `@231ui/data`.
+
+- Sets `type="tel"`, `inputmode="tel"` and `autocomplete="tel"` on the input unless you set them.
+- Accepts `+231 770 123 456`, `00231…`, `0770 123 456` and `770123456`, with spaces, dots, dashes or brackets.
+- Validates against **active** LTA number blocks. Withdrawn and unallocated ranges are rejected unless `allow-unallocated` is set.
+- Shows errors on blur and on a submit attempt, never while typing, and clears them on the first valid input.
+
+Register the element with `import '@231ui/web/phone-input';` (this element only), `import '@231ui/web';` (all elements) or the classic script `231ui.global.min.js`.
+
+<Callout kind="warning" title="Allocation is not identity">
+  The element does not tell you the network, carrier or mobile money provider of a number. Number
+  ranges show who a block was allocated to, not who the subscriber uses today, and validation does
+  not check that a number is in service.
+</Callout>
+
+## Format on blur
+
+<Example file="phone-input/format" title="Phone input with national format" />
+
+## With a +231 prefix
+
+The prefix is decorative (`aria-hidden`); the hint says what to type. People may still type `0770…` or `+231…`.
+
+<Example file="phone-input/prefix" title="Phone input with prefix" />
+
+## Custom messages
+
+<Example file="phone-input/messages" title="Phone input with custom messages" />
+
+## Attributes
+
+| Attribute           | Values                                        | Effect                                                                        |
+| ------------------- | --------------------------------------------- | ----------------------------------------------------------------------------- |
+| `required`          | boolean                                       | Copied to the input. Empty is an error (`EMPTY`).                             |
+| `disabled`          | boolean                                       | Copied to the input; also disables the normalized field.                      |
+| `format`            | `none` (default), `international`, `national` | On blur, rewrites a valid value as `+231 770 123 456` or `0770 123 456`.      |
+| `normalized-name`   | field name                                    | Adds `<input type="hidden" name="…">` with the E.164 value (`+231770123456`). |
+| `allow-unallocated` | boolean                                       | Accepts any 9-digit national number. Length and characters are still checked. |
+| `data-msg-<code>`   | text                                          | Overrides the message for one error code, for example `data-msg-too-short`.   |
+
+## Properties and events
+
+| Member             | Type                  | Notes                                                    |
+| ------------------ | --------------------- | -------------------------------------------------------- |
+| `value`            | `string`              | The input's value. Setting it re-validates.              |
+| `phone`            | `PhoneNumber \| null` | Parsed number when valid. Store `phone.e164`.            |
+| `errorCode`        | `string \| null`      | Current error code.                                      |
+| `messages`         | `{ [code]: string }`  | Per-instance messages; wins over `data-msg-*`.           |
+| `checkValidity()`  | `boolean`             | Checks without showing anything.                         |
+| `reportValidity()` | `boolean`             | Shows the inline error and focuses the input if invalid. |
+
+Events: `input` and `change` from the native input bubble unchanged. `lr-validate` bubbles when the validity state changes, with `event.detail` = `{ valid: boolean, code: string | null }`.
+
+## Error codes
+
+<MessageTable catalogue="phone" />
+
+## What the server receives
+
+| Field        | Without JavaScript | With JavaScript                                      |
+| ------------ | ------------------ | ---------------------------------------------------- |
+| `phone`      | As typed           | As typed (or reformatted, if `format` is set)        |
+| `phone_e164` | Not sent           | `+231770123456` when valid (needs `normalized-name`) |
+
+Always re-validate on the server with [`normalizePhone()`](/docs/core/phone/) or the JSON numbering plan.
+
+## Accessibility
+
+- Keep a visible `<label for>`. The element warns in the console if the input has no accessible name.
+- The error is linked through `aria-describedby` while visible, and `aria-invalid="true"` is set.
+- On a blocked submit, focus moves to the first invalid control in the form.

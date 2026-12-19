@@ -1,0 +1,23 @@
+---
+title: Select
+description: Native select menus styled with .lr-select, with a visible arrow in both themes and forced colours.
+status: experimental
+---
+
+import Example from '../../../components/Example.astro';
+
+<Example file="select/basic" title="Select" />
+
+CSS only. `.lr-select` styles the native `<select>`, so it keeps the platform's accessible, touch-friendly menu.
+
+## Classes
+
+| Class or attribute                  | Effect                                                        |
+| ----------------------------------- | ------------------------------------------------------------- |
+| `lr-select`                         | 44 px tall native select with a custom arrow.                 |
+| `aria-invalid="true"`               | Error border. Connect the error text with `aria-describedby`. |
+| `multiple` or `size` greater than 1 | Keeps the native list rendering.                              |
+
+In forced-colours (high contrast) mode the select falls back to the operating system's own control.
+
+For counties, use the [county select](/docs/components/county-select/).

@@ -1,0 +1,5 @@
+# Cloudflare Pages project settings for the docs site (ADR-0010).
+# No account IDs or tokens here: the deploy workflow reads them from secrets.
+# Rename the project before the first approved deploy.
+name = "231ui-docs"
+pages_build_output_dir = "dist"

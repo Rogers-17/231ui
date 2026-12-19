@@ -1,0 +1,30 @@
+---
+import { DOCS_NAV, isCurrent } from '../lib/nav';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<nav class="site-sidebar" aria-label={label}>
+  {DOCS_NAV.map((section) => (
+    <div class="site-sidebar__section">
+      <p class="site-sidebar__heading">{section.label}</p>
+      <ul class="site-sidebar__list">
+        {section.items.map((item) => (
+          <li>
+            <a
+              class="site-sidebar__link"
+              href={item.href}
+              aria-current={isCurrent(item.href, pathname) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</nav>

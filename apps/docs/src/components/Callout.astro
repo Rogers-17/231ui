@@ -1,0 +1,17 @@
+---
+// Site-local callout (Milestone 5 candidate: Alert). Text conveys the meaning;
+// colour only reinforces it.
+interface Props {
+  kind?: 'info' | 'warning' | 'success' | 'danger';
+  title?: string;
+}
+const { kind = 'info', title } = Astro.props;
+const PREFIX = { info: 'Note', warning: 'Warning', success: 'Tip', danger: 'Important' } as const;
+---
+
+<div class={`site-callout site-callout--${kind}`} role="note">
+  <p class="site-callout__title">{title ?? PREFIX[kind]}</p>
+  <div class="site-callout__body">
+    <slot />
+  </div>
+</div>

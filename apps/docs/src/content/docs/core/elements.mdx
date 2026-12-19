@@ -1,0 +1,47 @@
+---
+title: Elements API
+description: JavaScript exports of @231ui/web, for registering the custom elements and reading their messages.
+status: experimental
+---
+
+`@231ui/web` registers the custom elements. Most pages only need the classic script or `import '@231ui/web'`.
+
+## Entry points
+
+| Import                                            | Effect                                                         |
+| ------------------------------------------------- | -------------------------------------------------------------- |
+| `@231ui/web`                                      | Registers all three elements, and re-exports everything below. |
+| `@231ui/web/phone-input`                          | Registers `<lr-phone-input>` only.                             |
+| `@231ui/web/county-select`                        | Registers `<lr-county-select>` only.                           |
+| `@231ui/web/currency-input`                       | Registers `<lr-currency-input>` only.                          |
+| `@231ui/web/classes`                              | The classes and constants, without registering anything.       |
+| `@231ui/web/react`                                | JSX types for React 19 (types only).                           |
+| `@231ui/web/browser`, `@231ui/web/browser/global` | Prebuilt browser bundles (ES module and classic script).       |
+
+Registration is idempotent: importing twice, or loading the script twice, does not throw.
+
+## Exports
+
+| Export                                                       | Kind      | Notes                                                                                         |
+| ------------------------------------------------------------ | --------- | --------------------------------------------------------------------------------------------- |
+| `defineElements()`                                           | function  | Registers all three elements under their default tag names.                                   |
+| `LrPhoneInput`, `LrCountySelect`, `LrCurrencyInput`          | classes   | The element classes.                                                                          |
+| `LrFormElement`                                              | class     | Shared base class of the three elements. Not for direct use.                                  |
+| `PHONE_INPUT_TAG`, `COUNTY_SELECT_TAG`, `CURRENCY_INPUT_TAG` | constants | `'lr-phone-input'`, `'lr-county-select'`, `'lr-currency-input'`.                              |
+| `PHONE_MESSAGES`, `COUNTY_MESSAGES`, `MONEY_MESSAGES`        | objects   | Default English messages by error code. Override per element with `messages` or `data-msg-*`. |
+| `ValidateEventDetail`                                        | type      | `{ valid: boolean; code: string \| null }`, the `lr-validate` event detail.                   |
+| `MessageOverrides`                                           | type      | Partial map from error code to message.                                                       |
+
+## Translating messages
+
+Messages are English defaults. Set the `messages` property to translate or reword them for one element, or use `data-msg-<code>` attributes in HTML:
+
+```js
+const phone = document.querySelector('lr-phone-input');
+phone.messages = {
+  EMPTY: 'Please enter your phone number.',
+  TOO_SHORT: 'This number is missing digits.',
+};
+```
+
+The error codes are stable public API; message wording may change between releases.

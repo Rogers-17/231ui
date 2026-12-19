@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+
+const entries = await getCollection('docs', (entry) => entry.id.startsWith('components/'));
+const byId = new Map(entries.map((entry) => [entry.id.replace('components/', ''), entry]));
+
+const GROUPS = [
+  {
+    title: 'Liberia components',
+    text: 'Custom elements that add Liberian validation to native controls.',
+    ids: ['phone-input', 'county-select', 'currency-input'],
+  },
+  {
+    title: 'CSS components',
+    text: 'Classes for native HTML elements. No JavaScript.',
+    ids: ['button', 'field', 'select', 'input-group'],
+  },
+] as const;
+
+// Mirrors docs/roadmap.md Milestones 5 and 6. Planned items never get component pages.
+const PLANNED_GENERAL = [
+  'Checkbox',
+  'Radio',
+  'Card',
+  'Badge',
+  'Alert',
+  'Navbar',
+  'Sidebar',
+  'Table',
+  'Skeleton',
+  'Pagination',
+  'Dialog',
+  'Dropdown',
+  'Tabs',
+  'Toast',
+];
+const PLANNED_LIBERIA = [
+  'Address input',
+  'Currency display',
+  'Mobile money input',
+  'Mobile money select',
+  'Payment status',
+  'Receipt',
+  'Offline banner',
+  'WhatsApp button',
+];
+---
+
+<DocsLayout
+  title="Components"
+  description="Every 231UI component, with its status. All components are experimental until a manual screen reader pass."
+  toc={false}
+>
+  {GROUPS.map((group) => (
+    <section aria-labelledby={`group-${group.ids[0]}`}>
+      <h2 id={`group-${group.ids[0]}`}>{group.title}</h2>
+      <p>{group.text}</p>
+      <ul class="site-cards">
+        {group.ids.map((id) => {
+          const entry = byId.get(id);
+          if (!entry) throw new Error(`Missing component page: ${id}`);
+          return (
+            <li class="site-card">
+              <h3 class="site-card__title">
+                <a class="site-card__link" href={`/docs/components/${id}/`}>
+                  {entry.data.title}
+                </a>
+              </h3>
+              <p class="site-card__text">{entry.data.description}</p>
+              <p class="site-card__meta">
+                <StatusBadge status={entry.data.status ?? 'experimental'} />
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+  <section aria-labelledby="group-planned">
+    <h2 id="group-planned">Planned</h2>
+    <p>
+      These are on the <a href="/roadmap/">roadmap</a> and do not exist yet. Nothing here is
+      available to install.
+    </p>
+    <h3>General components (Milestone 5)</h3>
+    <p>{PLANNED_GENERAL.join(', ')}.</p>
+    <h3>Liberia components (Milestone 6)</h3>
+    <p>{PLANNED_LIBERIA.join(', ')}.</p>
+    <p>
+      District select is <strong>blocked</strong>: no licensed district dataset is available, and
+      231UI will not ship placeholder data.
+    </p>
+  </section>
+</DocsLayout>

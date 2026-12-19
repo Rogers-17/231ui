@@ -1,0 +1,51 @@
+---
+title: County select
+description: "<lr-county-select> lists Liberia's 15 counties and submits ISO 3166-2 codes such as LR-MO."
+status: experimental
+---
+
+import Example from '../../../components/Example.astro';
+import MessageTable from '../../../components/MessageTable.astro';
+
+<Example file="county-select/enhance" title="County select" />
+
+Automated checks pass. The manual screen reader pass has not happened yet, so the element is **experimental**.
+
+## Enhance mode (recommended)
+
+Render the options on the server, as above, so the field works before and without JavaScript. Use the ISO code as the option value: forms submit and store `LR-MO`, never a display name.
+
+If the select has no county options, the element adds all 15 in dataset order. Options you render are kept as they are. The select gets `autocomplete="address-level1"` unless you set it.
+
+## Render mode
+
+With no child `<select>`, the element renders a label and a select. Render mode needs JavaScript; without it, nothing is shown. Prefer enhance mode for public forms.
+
+<Example file="county-select/render" title="County select, render mode" />
+
+## Attributes
+
+| Attribute         | Mode   | Effect                                                     |
+| ----------------- | ------ | ---------------------------------------------------------- |
+| `required`        | both   | Copied to the select. No selection is an error (`EMPTY`).  |
+| `disabled`        | both   | Copied to the select.                                      |
+| `name`            | render | The select's `name`.                                       |
+| `label`           | render | Label text. Default `County`.                              |
+| `placeholder`     | render | Text of the empty first option. Default `Select a county`. |
+| `data-msg-<code>` | both   | Overrides one error message.                               |
+
+## Properties and events
+
+- `value`, `errorCode`, `messages`, `checkValidity()`, `reportValidity()`: as for the [phone input](/docs/components/phone-input/#properties-and-events).
+- `county` → `County | null`: the selected county record. Store `county.code`.
+- `lr-validate` (bubbles) with `{ valid, code }` when the validity state changes.
+
+## Error codes
+
+<MessageTable catalogue="county" />
+
+`UNKNOWN_COUNTY` appears only if the page contains an option whose value is not one of the 15 codes.
+
+## Data
+
+Counties come from `@231ui/data` (status **verified-secondary**; see [Data and sources](/docs/data/)). Districts are not available: DistrictSelect is blocked until a licensed dataset exists.

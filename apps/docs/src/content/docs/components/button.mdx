@@ -1,0 +1,44 @@
+---
+title: Button
+description: Buttons and button-styled links with .lr-button, in four variants and three sizes.
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="button/variants" title="Button variants" />
+
+CSS only. Works on `<button>` and `<a>`.
+
+## Sizes and links
+
+<Example file="button/sizes" title="Button sizes" />
+
+## Disabled buttons
+
+A `disabled` button cannot be focused, so people using a keyboard or screen reader may not find out why. Prefer `aria-disabled="true"` with an explanation, and ignore clicks in your code while it is set.
+
+<Example file="button/disabled" title="Disabled buttons" />
+
+## Classes
+
+| Class                            | Effect                                                         |
+| -------------------------------- | -------------------------------------------------------------- |
+| `lr-button`                      | Primary button: filled with `--lr-color-primary`.              |
+| `lr-button--secondary`           | Outlined.                                                      |
+| `lr-button--ghost`               | Text only, for low-emphasis actions.                           |
+| `lr-button--danger`              | Destructive actions. Always pair with a clear text label.      |
+| `lr-button--sm`, `lr-button--lg` | Small (36 px) and large (52 px) heights. The default is 44 px. |
+| `lr-button--block`               | Full width.                                                    |
+
+<Callout kind="warning" title="Known issue">
+  `.lr-button` sets `display`, which overrides the `hidden` attribute. Until this is fixed (roadmap Milestone 5), wrap
+  the button or add `[hidden] { display: none }` scoped to your container.
+</Callout>
+
+## Accessibility
+
+- Use `<button>` for actions and `<a>` for navigation, whatever they look like.
+- The focus ring meets 3:1 contrast in both themes and stays visible in forced-colours mode.
+- Keep button text short and specific: "Save price", not "Submit".

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Search" description="Search the 231UI documentation.">
+  <main class="site-page" id="main" tabindex="-1">
+    <div class="site-prose">
+      <h1>Search</h1>
+      <form class="site-search__form" role="search" data-site-search-form>
+        <div class="lr-field site-search__field">
+          <label class="lr-label" for="site-search">
+            Search the documentation
+          </label>
+          <input
+            class="lr-input"
+            type="search"
+            id="site-search"
+            name="q"
+            autocomplete="off"
+            spellcheck="false"
+            data-site-search-input
+          />
+        </div>
+        <button class="lr-button" type="submit">
+          Search
+        </button>
+      </form>
+      <p role="status" aria-live="polite" data-site-search-status></p>
+      <ol class="site-search__results" data-site-search-results></ol>
+      <noscript>
+        <p>
+          Search needs JavaScript. Without it, browse <a href="/docs/components/">all components</a>
+          , the
+          <a href="/docs/getting-started/">getting started guide</a> or the{' '}
+          <a href="/docs/decisions/">decisions</a>.
+        </p>
+      </noscript>
+    </div>
+  </main>
+</BaseLayout>
+
+<script>
+  import '../scripts/search.ts';
+</script>

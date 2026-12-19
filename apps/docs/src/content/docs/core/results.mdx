@@ -1,0 +1,44 @@
+---
+title: Results and types
+description: How @231ui/core reports invalid input with Result values and stable error codes, and the types it exports.
+status: experimental
+---
+
+import { parseCountyCode } from '@231ui/core';
+import CodeBlock from '../../../components/CodeBlock.astro';
+import { calls } from '../../../lib/calls';
+
+231UI never throws for bad user input. Parsing functions return a `Result`; check `ok` before reading `value`.
+
+```ts
+type Result<T, E> = { ok: true; value: T } | { ok: false; error: E };
+
+interface ValidationError<Code extends string> {
+  code: Code; // stable across releases: switch on it, translate it
+  message: string; // English, for developers: do not show it to end users verbatim
+}
+```
+
+<CodeBlock
+  lang="js"
+  label="Result handling, JavaScript code"
+  code={calls("import { parseCountyCode } from '@231ui/core';", [
+    ["parseCountyCode('LR-XX')", parseCountyCode('LR-XX')],
+  ])}
+/>
+
+Programmer errors, such as passing a number to `parseMoney` or an unsupported currency to `createMoney`, throw a `TypeError` or `RangeError` instead.
+
+`ok(value)` and `fail(code, message)` build `Result` values, for wrappers that want to report errors the same way.
+
+## Exported types
+
+| Type                                                                                                           | Documented on                      |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `Result`, `ValidationError`                                                                                    | This page                          |
+| `PhoneNumber`, `PhoneParseOptions`, `PhoneFormatStyle`, `PhoneError`, `PhoneErrorCode`                         | [Phone numbers](/docs/core/phone/) |
+| `CountyError`, `CountyErrorCode`, `County`                                                                     | [Counties](/docs/core/counties/)   |
+| `Money`, `MoneyError`, `MoneyErrorCode`, `ParseMoneyOptions`, `FormatMoneyOptions`, `Currency`, `CurrencyCode` | [Money](/docs/core/money/)         |
+| `NumberBlock`, `NumberUsage`, `DatasetProvenance`                                                              | [Data and sources](/docs/data/)    |
+
+`@231ui/core` also re-exports `phoneNumberingProvenance`, `countiesProvenance` and `currenciesProvenance` from `@231ui/data`, so one import is enough.

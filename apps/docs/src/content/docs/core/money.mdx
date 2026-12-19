@@ -1,0 +1,84 @@
+---
+title: Money
+description: Parse, format and serialize Liberian dollar and US dollar amounts exactly, with bigint minor units.
+status: experimental
+---
+
+import { createMoney, formatMoney, getCurrencies, parseMoney, toDecimalString } from '@231ui/core';
+import Callout from '../../../components/Callout.astro';
+import CodeBlock from '../../../components/CodeBlock.astro';
+import MessageTable from '../../../components/MessageTable.astro';
+import { calls } from '../../../lib/calls';
+
+export const fee = parseMoney('1,500.50', 'LRD');
+
+`Money` is `{ currency: 'LRD' | 'USD', minor: bigint }`: an exact integer number of cents. 231UI never uses floating point for money, never rounds user input and never converts between currencies.
+
+<CodeBlock
+  lang="js"
+  label="Money functions, JavaScript code"
+  code={calls(
+    "import { createMoney, formatMoney, parseMoney, toDecimalString } from '@231ui/core';",
+    [
+      ["const fee = parseMoney('1,500.50', 'LRD')", fee],
+      ['formatMoney(fee.value)', fee.ok ? formatMoney(fee.value) : null],
+      [
+        "formatMoney(fee.value, { display: 'code' })",
+        fee.ok ? formatMoney(fee.value, { display: 'code' }) : null,
+      ],
+      ['toDecimalString(fee.value)', fee.ok ? toDecimalString(fee.value) : null],
+      ["formatMoney(createMoney(2500n, 'USD'))", formatMoney(createMoney(2500n, 'USD'))],
+      ["parseMoney('10.999', 'USD')", parseMoney('10.999', 'USD')],
+    ],
+  )}
+/>
+
+## parseMoney(input, currency, options?)
+
+Parses text typed by a person or received from an API.
+
+- `.` is the decimal separator; `,` groups thousands in threes. Other grouping is rejected.
+- More decimals than the currency allows is an error (`TOO_MANY_DECIMALS`). Amounts are **never rounded**.
+- Negative amounts need `options.allowNegative: true`.
+- JavaScript numbers are rejected: `1500` is ambiguous (dollars or cents?) and floating point is unsafe for money.
+
+<MessageTable catalogue="money" attributes={false} />
+
+## createMoney(minor, currency)
+
+Creates `Money` from integer minor units you already trust (`150050n` is L$1,500.50). Throws a `RangeError` or `TypeError` for unsupported currencies, non-integers and unsafe integers: that is a programmer error, not bad input.
+
+## formatMoney(money, options?)
+
+Display text with an unambiguous currency marker, never a bare `$`.
+
+| `display`          | Result                                             |
+| ------------------ | -------------------------------------------------- |
+| `symbol` (default) | `L$1,500.50`, `US$25.00`                           |
+| `code`             | `LRD 1,500.50`                                     |
+| `none`             | `1,500.50` (when the currency is shown separately) |
+
+`options.locale` changes digit grouping (default `en`).
+
+## formatCurrency(amount, currency?, options?)
+
+Convenience wrapper: formats a decimal string in major units (`'1500'`) or a `Money`. Throws a `RangeError` for an invalid string.
+
+## toDecimalString(money)
+
+The plain decimal string with exactly the currency's minor digits, for JSON and databases: `'1500.50'`. Never `JSON.stringify` a `bigint`.
+
+## Currencies
+
+`getCurrencies()`, `getCurrency(code)` and `isCurrencyCode(value)` read the currency dataset:
+
+<CodeBlock
+  lang="js"
+  label="Currencies, JavaScript code"
+  code={calls('', [['getCurrencies()', getCurrencies()]])}
+/>
+
+<Callout kind="info" title="No exchange rates">
+  231UI does not ship exchange rates and will never convert implicitly. A future conversion helper
+  would take a rate, its source and its timestamp from you, and display all three.
+</Callout>

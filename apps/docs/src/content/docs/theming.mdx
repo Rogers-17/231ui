@@ -1,0 +1,93 @@
+---
+title: Theming and tokens
+description: Customize 231UI with CSS custom properties, use light, dark or automatic themes, and support right-to-left layouts.
+---
+
+import Callout from '../../components/Callout.astro';
+import TokenTable from '../../components/TokenTable.astro';
+
+All styling comes from design tokens: CSS custom properties prefixed `--lr-`. The tables below are generated from `@231ui/tokens` at build time.
+
+## Themes
+
+Light is the default. Dark mode is opt-in, on `<html>` or any container:
+
+```html
+<html lang="en" data-lr-theme="auto">
+  <!-- follows the operating system -->
+  <section data-lr-theme="dark">…</section>
+  <!-- always dark -->
+</html>
+```
+
+| Value             | Effect                          |
+| ----------------- | ------------------------------- |
+| (none) or `light` | Light colours.                  |
+| `dark`            | Dark colours.                   |
+| `auto`            | Follows `prefers-color-scheme`. |
+
+231UI never switches to dark automatically: a page that does not opt in stays light, so existing designs do not change unexpectedly.
+
+## Customizing
+
+Override **semantic** tokens, never component internals. For example, a brand colour:
+
+```css
+:root,
+[data-lr-theme='light'] {
+  --lr-color-primary: #0b5a43;
+  --lr-color-primary-hover: #084634;
+  --lr-color-primary-active: #06382a;
+  --lr-color-focus: #0b5a43;
+}
+```
+
+<Callout kind="warning" title="Check contrast">
+  Text needs 4.5:1 against its background (7:1 for body text), and control borders and focus rings
+  3:1, in every theme you support. 231UI's own tokens are tested against these targets; your
+  overrides are not.
+</Callout>
+
+## Semantic colours
+
+Use these in your own CSS. They change with the theme.
+
+<TokenTable kind="semantic-colors" />
+
+## Spacing
+
+<TokenTable kind="space" />
+
+## Typography
+
+231UI uses the system font stack: no web fonts are downloaded.
+
+<TokenTable kind="typography" />
+
+## Shape, sizes and focus
+
+<TokenTable kind="shape" />
+
+## Motion
+
+Transitions are short and turn off with `prefers-reduced-motion: reduce`.
+
+<TokenTable kind="motion" />
+
+## Palette
+
+Palette tokens feed the semantic tokens. Components never use them directly; neither should you, or your page will not adapt to dark mode.
+
+<TokenTable kind="palette" />
+
+## Utilities
+
+`lr-visually-hidden` hides content visually while keeping it available to screen readers, for example the label of a currency select inside an input group.
+
+## Right-to-left
+
+Components use logical properties (`margin-inline-start`, `inset-inline`), so `dir="rtl"` on `<html>` or a container mirrors layouts, input groups and select arrows. Text content is English today.
+
+## Forced colours
+
+In Windows high-contrast mode, borders, focus rings and selects use system colours and stay visible. Errors are always written as text, so meaning never depends on colour.

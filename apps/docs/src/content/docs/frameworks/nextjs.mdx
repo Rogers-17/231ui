@@ -1,0 +1,68 @@
+---
+title: Next.js
+description: Use 231UI with the Next.js App Router and Server Actions, without hydration mismatches.
+status: tested
+---
+
+**Tested on every change**: `starters/nextjs/` (Next.js 16.5, App Router) is installed from the preview tarballs, built for production (`next build`, `next start`) and tested in a browser for validation, submission, accessibility and hydration warnings.
+
+## Setup
+
+Import the CSS in your root layout:
+
+```tsx
+// app/layout.tsx
+import '@231ui/css/231ui.min.css';
+import { Load231UIElements } from './load-231ui-elements';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" data-lr-theme="auto">
+      <body>
+        {children}
+        <Load231UIElements />
+      </body>
+    </html>
+  );
+}
+```
+
+Register the elements **after hydration**, in a small client component:
+
+```tsx
+// app/load-231ui-elements.tsx
+'use client';
+import { useEffect } from 'react';
+
+export function Load231UIElements(): null {
+  useEffect(() => {
+    void import('@231ui/web');
+  }, []);
+  return null;
+}
+```
+
+Add the JSX types once: `import type {} from '@231ui/web/react';` in a `.d.ts` file.
+
+## Rules for server-rendered forms
+
+- Give every control an explicit `id`; do not rely on generated ids.
+- Render the error element yourself: `<p className="lr-error" data-lr-error="" hidden />`.
+- Do not use `normalized-name` in server-rendered forms. Normalize in your Server Action instead:
+
+```ts
+'use server';
+import { normalizePhone, parseCountyCode } from '@231ui/core';
+
+export async function register(_state: unknown, form: FormData) {
+  const phone = normalizePhone(String(form.get('phone') ?? ''));
+  const county = parseCountyCode(String(form.get('county') ?? ''));
+  if (!phone || !county.ok) return { status: 'error' as const };
+  // Store phone (E.164) and county.value.code.
+  return { status: 'saved' as const };
+}
+```
+
+These rules are deliberately conservative. Loading the elements earlier happened to work in a test, but that depends on module load order, which can change between Next.js versions.
+
+Next.js collects anonymous telemetry by default; turn it off with `npx next telemetry disable` if your client's policy requires it.

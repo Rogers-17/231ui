@@ -1,0 +1,65 @@
+---
+import type { MarkdownHeading } from 'astro';
+import SidebarNav from '../components/SidebarNav.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import Toc from '../components/Toc.astro';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  headings?: readonly MarkdownHeading[];
+  status?: 'experimental' | 'tested' | 'untested' | undefined;
+  toc?: boolean;
+  /** Repository Markdown brings its own <h1>; site pages get one from the title. */
+  renderTitle?: boolean;
+  /** Link to the source file (only when DOCS_REPO_URL is set). */
+  source?: string | null;
+}
+
+const {
+  title,
+  description,
+  headings = [],
+  status,
+  toc = true,
+  renderTitle = true,
+  source = null,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description} bodyClass="site-body--docs">
+  <div class="site-docs">
+    <details class="site-docsmenu">
+      <summary class="site-docsmenu__summary">Docs menu</summary>
+      <SidebarNav label="Documentation menu" />
+    </details>
+    <aside class="site-docs__sidebar">
+      <SidebarNav label="Documentation" />
+    </aside>
+    <main class="site-docs__main" id="main" tabindex="-1" data-pagefind-body>
+      <article class="site-prose">
+        {renderTitle && (
+          <header class="site-pagehead">
+            <h1 class="site-pagehead__title">{title}</h1>
+            {status && <StatusBadge status={status} />}
+            <p class="site-pagehead__lead">{description}</p>
+          </header>
+        )}
+        <slot />
+      </article>
+      {source && (
+        <p class="site-source">
+          <a href={source} rel="noopener">
+            View this page's source
+          </a>
+        </p>
+      )}
+    </main>
+    {toc && (
+      <div class="site-docs__toc">
+        <Toc headings={headings} />
+      </div>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,93 @@
+---
+import Logo from './Logo.astro';
+import { HEADER_NAV, isInSection } from '../lib/nav';
+import { REPO_URL, VERSION } from '../lib/project';
+
+const pathname = Astro.url.pathname;
+const links = HEADER_NAV.map((item) => ({ ...item, current: isInSection(item.href, pathname) }));
+---
+
+<header class="site-header">
+  <p class="site-notice">
+    Developer preview <span class="site-num">{VERSION}</span>. APIs may change.
+  </p>
+  <div class="site-header__inner">
+    <a class="site-brand" href="/" aria-label="231UI home">
+      <Logo />
+      <span class="site-brand__name" aria-hidden="true">
+        231UI
+      </span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Main">
+      <ul class="site-header__list">
+        {links.map((link) => (
+          <li>
+            <a
+              class="site-header__link"
+              href={link.href}
+              aria-current={link.current ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__tools">
+      <a class="site-header__link site-header__search" href="/search/">
+        Search{' '}
+        <kbd class="site-kbd" aria-hidden="true">
+          /
+        </kbd>
+      </a>
+      <div class="site-theme" data-site-theme hidden>
+        <label class="site-theme__label" for="site-theme-select">
+          Theme
+        </label>
+        <select class="lr-select site-theme__select" id="site-theme-select">
+          <option value="auto">Auto</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+      {REPO_URL && (
+        <a class="site-header__link" href={REPO_URL} rel="noopener">
+          GitHub
+        </a>
+      )}
+    </div>
+
+    <details class="site-menu">
+      <summary class="site-menu__summary">Menu</summary>
+      <nav class="site-menu__panel" aria-label="Main menu">
+        <ul class="site-menu__list">
+          {links.map((link) => (
+            <li>
+              <a
+                class="site-menu__link"
+                href={link.href}
+                aria-current={link.current ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a class="site-menu__link" href="/search/">
+              Search
+            </a>
+          </li>
+          {REPO_URL && (
+            <li>
+              <a class="site-menu__link" href={REPO_URL} rel="noopener">
+                GitHub
+              </a>
+            </li>
+          )}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

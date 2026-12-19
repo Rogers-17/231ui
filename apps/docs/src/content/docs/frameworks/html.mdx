@@ -1,0 +1,48 @@
+---
+title: HTML and server-rendered sites
+description: Use 231UI in plain HTML, PHP, Django, Rails, Laravel or any server-rendered site, with no build step.
+status: tested
+---
+
+import Example from '../../../components/Example.astro';
+
+**Tested on every change**: the repository's HTML examples and the HTML starter run in Chromium, Firefox and WebKit, on a mobile viewport and with JavaScript disabled, with axe-core in light and dark themes.
+
+## Setup
+
+```html
+<!doctype html>
+<html lang="en" data-lr-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/vendor/231ui/0.1.0-alpha.0/cdn/css/231ui.min.css" />
+    <script defer src="/vendor/231ui/0.1.0-alpha.0/cdn/js/231ui.global.min.js"></script>
+  </head>
+  <body>
+    …
+  </body>
+</html>
+```
+
+- `data-lr-theme="auto"` follows the operating system's light or dark setting. Use `light` or `dark` to fix it, or leave it out for light only.
+- Add `base.min.css` only if 231UI owns the whole page: it sets the page font, colours and box sizing.
+
+## Render the options on the server
+
+Render county options in your template, so the field works before and without JavaScript. Use the `code` as the option value and store it:
+
+<Example file="county-select/enhance" title="County select, server-rendered options" />
+
+Your template can loop over `cdn/data/counties.json` instead of hard-coding the list.
+
+## Read the values on the server
+
+| Field                                 | Example value             | Re-validate with                                      |
+| ------------------------------------- | ------------------------- | ----------------------------------------------------- |
+| `phone`                               | `0770 123 456` (as typed) | `normalizePhone()` or `cdn/data/phone-numbering.json` |
+| `phone_e164` (with `normalized-name`) | `+231770123456`           | Treat as untrusted, validate like `phone`             |
+| `county`                              | `LR-MO`                   | `parseCountyCode()` or `cdn/data/counties.json`       |
+| `amount`, `currency`                  | `1,500.00`, `LRD`         | `parseMoney()`                                        |
+
+Starter: `starters/html/` in the repository.

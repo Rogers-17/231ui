@@ -1,0 +1,48 @@
+---
+title: Field and input
+description: Labels, hints, errors, text inputs, textareas and fieldsets with .lr-field and .lr-input.
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="field/input" title="Text fields" />
+
+CSS only. A field stacks a label, an optional hint, the control and an error.
+
+## Error state
+
+Set `aria-invalid="true"` on the control and connect the error text with `aria-describedby`. The error must say what to do; colour only reinforces it. The 231UI elements do this for you.
+
+<Example file="field/error" title="Field with an error" />
+
+## Textarea
+
+<Example file="field/textarea" title="Textarea" />
+
+## Fieldset
+
+Group related fields with a native `<fieldset>` and `<legend>`.
+
+<Example file="field/fieldset" title="Fieldset" />
+
+## Classes
+
+| Class                          | Element                  | Effect                                                                              |
+| ------------------------------ | ------------------------ | ----------------------------------------------------------------------------------- |
+| `lr-field`                     | wrapper                  | Stacks label, hint, control and error with consistent spacing.                      |
+| `lr-label`                     | `<label>`                | Field label. Always visible; placeholders are never labels.                         |
+| `lr-label__optional`           | `<span>` in a label      | The "(optional)" marker. Prefer marking optional fields over marking required ones. |
+| `lr-hint`                      | `<p>`                    | Help text. Connect it with `aria-describedby`.                                      |
+| `lr-error`                     | `<p>`                    | Error text. Connect it with `aria-describedby`.                                     |
+| `lr-input`                     | `<input>`                | Text-like inputs, 44 px tall, 16 px text (no zoom on iOS).                          |
+| `lr-input--numeric`            | `<input>`                | Tabular digits for amounts, phone numbers and codes.                                |
+| `lr-input--sm`, `lr-input--lg` | `<input>`                | Smaller and larger heights. Keep 44 px for touch screens.                           |
+| `lr-textarea`                  | `<textarea>`             | Multi-line text, at least 6 rem tall.                                               |
+| `lr-fieldset`, `lr-legend`     | `<fieldset>`, `<legend>` | Grouped fields.                                                                     |
+
+<Callout kind="warning" title="Known issue">
+  `.lr-field` sets `display`, which overrides the `hidden` attribute. Until this is fixed (roadmap Milestone 5), wrap
+  the field or add `[hidden] { display: none }` scoped to your container.
+</Callout>

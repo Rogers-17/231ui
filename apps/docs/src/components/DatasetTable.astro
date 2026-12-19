@@ -1,0 +1,163 @@
+---
+// Dataset tables generated from @231ui/data at build time (never copied).
+import {
+  counties,
+  countiesProvenance,
+  currencies,
+  currenciesProvenance,
+  numberBlocks,
+  phoneNumberingProvenance,
+  type DatasetProvenance,
+} from '@231ui/data';
+
+interface Props {
+  kind: 'number-blocks' | 'counties' | 'currencies' | 'provenance';
+}
+
+const { kind } = Astro.props;
+const PROVENANCE: readonly DatasetProvenance[] = [
+  phoneNumberingProvenance,
+  countiesProvenance,
+  currenciesProvenance,
+];
+const USAGE = { mobile: 'Mobile', fixed: 'Fixed', 'kiosk-services': 'Kiosk services' } as const;
+const STATUS = {
+  'verified-primary': 'Verified (primary source)',
+  'verified-secondary': 'Verified (secondary source)',
+  fixture: 'Fixture (tests only)',
+} as const;
+const CAPTIONS = {
+  'number-blocks': `Liberian number blocks (${numberBlocks.length})`,
+  counties: `Counties (${counties.length})`,
+  currencies: `Currencies (${currencies.length})`,
+  provenance: 'Dataset provenance',
+} as const;
+const caption = CAPTIONS[kind];
+---
+
+<div class="site-table" tabindex="0" role="region" aria-label={caption}>
+  <table>
+    <caption>{caption}</caption>
+    {kind === 'number-blocks' && (
+      <>
+        <thead>
+          <tr>
+            <th scope="col">Starts with</th>
+            <th scope="col">Usage</th>
+            <th scope="col">Allocated to (LTA allocation holder)</th>
+            <th scope="col">Status</th>
+            <th scope="col">Source communication</th>
+          </tr>
+        </thead>
+        <tbody>
+          {numberBlocks.map((block) => (
+            <tr>
+              <td>
+                <code>{block.leadingDigits}</code>
+              </td>
+              <td>{USAGE[block.usage]}</td>
+              <td>{block.allocatedTo}</td>
+              <td>{block.status === 'active' ? 'Active' : 'Withdrawn'}</td>
+              <td>{block.communication}</td>
+            </tr>
+          ))}
+        </tbody>
+      </>
+    )}
+    {kind === 'counties' && (
+      <>
+        <thead>
+          <tr>
+            <th scope="col">Code (submit this)</th>
+            <th scope="col">Name</th>
+            <th scope="col">Id</th>
+            <th scope="col">Also accepted by getCounty()</th>
+          </tr>
+        </thead>
+        <tbody>
+          {counties.map((county) => (
+            <tr>
+              <td>
+                <code>{county.code}</code>
+              </td>
+              <td>{county.name}</td>
+              <td>
+                <code>{county.id}</code>
+              </td>
+              <td>{county.aliases.length > 0 ? county.aliases.join(', ') : '–'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </>
+    )}
+    {kind === 'currencies' && (
+      <>
+        <thead>
+          <tr>
+            <th scope="col">Code</th>
+            <th scope="col">Name</th>
+            <th scope="col">Symbol</th>
+            <th scope="col">ISO numeric</th>
+            <th scope="col">Minor units</th>
+          </tr>
+        </thead>
+        <tbody>
+          {currencies.map((currency) => (
+            <tr>
+              <td>
+                <code>{currency.code}</code>
+              </td>
+              <td>{currency.name}</td>
+              <td>{currency.symbol}</td>
+              <td>{currency.numeric}</td>
+              <td>{currency.minorUnits}</td>
+            </tr>
+          ))}
+        </tbody>
+      </>
+    )}
+    {kind === 'provenance' && (
+      <>
+        <thead>
+          <tr>
+            <th scope="col">Dataset</th>
+            <th scope="col">Version</th>
+            <th scope="col">Status</th>
+            <th scope="col">Sources</th>
+            <th scope="col">Known gaps</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PROVENANCE.map((dataset) => (
+            <tr>
+              <td>
+                <code>{dataset.id}</code>
+              </td>
+              <td class="site-num">{dataset.version}</td>
+              <td>{STATUS[dataset.status]}</td>
+              <td>
+                <ul class="site-cell-list">
+                  {dataset.sources.map((source) => (
+                    <li>
+                      <a href={source.url} rel="noopener">
+                        {source.title}
+                      </a>
+                      , {source.publisher} ({source.kind}, retrieved {source.retrieved})
+                    </li>
+                  ))}
+                </ul>
+              </td>
+              <td>
+                <ul class="site-cell-list">
+                  {dataset.knownGaps.map((gap) => (
+                    <li>{gap}</li>
+                  ))}
+                </ul>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </>
+    )}
+  </table>
+</div>

@@ -1,0 +1,38 @@
+---
+title: Svelte
+description: Use 231UI custom elements in Svelte and SvelteKit. Untested; standard custom element setup.
+status: untested
+---
+
+import Callout from '../../../components/Callout.astro';
+
+<Callout kind="warning" title="Untested">
+  No Svelte project is tested yet. Svelte supports custom elements without configuration. If you use
+  it, please report what works and what does not.
+</Callout>
+
+## Setup
+
+Load the CSS and register the elements in the browser. In SvelteKit, do it in the root layout:
+
+```svelte
+<!-- src/routes/+layout.svelte -->
+<script>
+  import '@231ui/css/231ui.min.css';
+  import { onMount } from 'svelte';
+
+  let { children } = $props();
+
+  onMount(() => {
+    import('@231ui/web');
+  });
+</script>
+
+{@render children()}
+```
+
+## Notes
+
+- Write the markup as in the HTML examples. Use `bind:value` on the inner `<input>` or `<select>`.
+- Listen for validity with `onlr-validate={handler}` (Svelte 5) or `on:lr-validate` (Svelte 4).
+- Render the error element yourself (`<p class="lr-error" data-lr-error hidden></p>`) so the server-rendered markup does not change after loading.

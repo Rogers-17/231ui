@@ -1,0 +1,57 @@
+---
+import '@231ui/css/231ui.css';
+import '@231ui/css/base.css';
+import '../styles/site.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { INDEXABLE, SITE_DESCRIPTION, SITE_NAME } from '../lib/project';
+
+interface Props {
+  /** Page title without the site name; omit on the landing page. */
+  title?: string;
+  description?: string;
+  /** Extra class on <body>. */
+  bodyClass?: string;
+}
+
+const { title, description = SITE_DESCRIPTION, bodyClass } = Astro.props;
+const fullTitle = title
+  ? `${title} · ${SITE_NAME}`
+  : `${SITE_NAME}: UI components for Liberian web apps`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en" data-lr-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!INDEXABLE && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline src="/theme.js"></script>
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="site-skip" href="#main">
+      Skip to content
+    </a>
+    <Header />
+    <slot />
+    <Footer />
+    <div class="lr-visually-hidden" role="status" aria-live="polite" id="site-status"></div>
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

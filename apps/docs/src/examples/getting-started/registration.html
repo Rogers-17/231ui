@@ -1,0 +1,48 @@
+<form>
+  <div class="lr-field">
+    <label class="lr-label" for="start-name">Full name</label>
+    <input class="lr-input" id="start-name" name="name" autocomplete="name" required />
+  </div>
+
+  <lr-phone-input class="lr-field" required normalized-name="phone_e164">
+    <label class="lr-label" for="start-phone">Phone number</label>
+    <p class="lr-hint" id="start-phone-hint">For example 0770 123 456.</p>
+    <input class="lr-input" id="start-phone" name="phone" aria-describedby="start-phone-hint" />
+  </lr-phone-input>
+
+  <lr-county-select class="lr-field" required>
+    <label class="lr-label" for="start-county">County</label>
+    <select class="lr-select" id="start-county" name="county">
+      <option value="">Select a county</option>
+      <option value="LR-BM">Bomi</option>
+      <option value="LR-BG">Bong</option>
+      <option value="LR-GP">Gbarpolu</option>
+      <option value="LR-GB">Grand Bassa</option>
+      <option value="LR-CM">Grand Cape Mount</option>
+      <option value="LR-GG">Grand Gedeh</option>
+      <option value="LR-GK">Grand Kru</option>
+      <option value="LR-LO">Lofa</option>
+      <option value="LR-MG">Margibi</option>
+      <option value="LR-MY">Maryland</option>
+      <option value="LR-MO">Montserrado</option>
+      <option value="LR-NI">Nimba</option>
+      <option value="LR-RI">River Cess</option>
+      <option value="LR-RG">River Gee</option>
+      <option value="LR-SI">Sinoe</option>
+    </select>
+  </lr-county-select>
+
+  <lr-currency-input class="lr-field" required normalized-name="fee_decimal">
+    <label class="lr-label" for="start-fee">Registration fee</label>
+    <label class="lr-visually-hidden" for="start-currency">Currency</label>
+    <div class="lr-input-group">
+      <select class="lr-select" id="start-currency" name="currency">
+        <option value="LRD">LRD</option>
+        <option value="USD">USD</option>
+      </select>
+      <input class="lr-input lr-input--numeric" id="start-fee" name="fee" />
+    </div>
+  </lr-currency-input>
+
+  <button class="lr-button" type="submit">Register</button>
+</form>
