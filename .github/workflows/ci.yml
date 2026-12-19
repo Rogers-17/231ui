@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -69,3 +70,54 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+  starters:
+    name: Starters (packed tarballs, clean install)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm release:pack
+      - run: pnpm exec playwright install --with-deps chromium
+      # Installs the tarballs into copies of starters/ outside the checkout,
+      # with npm and pnpm, then builds and smoke-tests each one.
+      - run: pnpm test:starters
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: starters-report
+          path: test-results/starters/
+          retention-days: 7
+
+  artifacts:
+    # Versioned build artifacts for installing 231UI before the npm release
+    # (docs/guides/client-integration.md). Stored with this workflow run only:
+    # nothing is published or deployed.
+    name: Release artifacts
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: [check, starters]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm release:pack
+      - id: version
+        run: echo "version=$(node -p "require('./packages/core/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 231ui-${{ steps.version.outputs.version }}-${{ github.sha }}
+          path: artifacts/${{ steps.version.outputs.version }}/
+          retention-days: 30
+          if-no-files-found: error
