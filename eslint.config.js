@@ -4,7 +4,14 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/coverage/**', '**/node_modules/**'],
+    ignores: [
+      '**/dist/**',
+      '**/coverage/**',
+      '**/node_modules/**',
+      '**/.next/**',
+      'artifacts/**',
+      'test-results/**',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,
@@ -20,7 +27,13 @@ export default tseslint.config(
     },
   },
   {
-    files: ['scripts/**', 'packages/*/scripts/**', 'packages/*/build/**', 'examples/**'],
+    files: [
+      'scripts/**',
+      'packages/*/scripts/**',
+      'packages/*/build/**',
+      'examples/**',
+      'starters/**',
+    ],
     rules: { 'no-console': 'off' },
   },
 );

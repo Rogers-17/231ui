@@ -1,6 +1,9 @@
 # Dependencies and build output
 node_modules/
 dist/
+artifacts/
+.next/
+next-env.d.ts
 coverage/
 test-results/
 playwright-report/

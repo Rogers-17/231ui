@@ -1,6 +1,6 @@
 {
   "name": "@231ui/css",
-  "version": "0.0.0",
+  "version": "0.1.0-alpha.0",
   "private": true,
   "description": "231UI standalone stylesheet: plain CSS for semantic HTML. No JavaScript, framework or build step required.",
   "license": "MIT",
