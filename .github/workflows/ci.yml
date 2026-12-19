@@ -64,7 +64,7 @@ jobs:
       - run: pnpm build
       - run: pnpm test:e2e:install
       - run: pnpm test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
@@ -88,7 +88,7 @@ jobs:
       # Installs the tarballs into copies of starters/ outside the checkout,
       # with npm and pnpm, then builds and smoke-tests each one.
       - run: pnpm test:starters
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: starters-report
@@ -115,7 +115,7 @@ jobs:
       - run: pnpm release:pack
       - id: version
         run: echo "version=$(node -p "require('./packages/core/package.json').version")" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: 231ui-${{ steps.version.outputs.version }}-${{ github.sha }}
           path: artifacts/${{ steps.version.outputs.version }}/
