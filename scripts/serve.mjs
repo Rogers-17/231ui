@@ -3,7 +3,10 @@
 // localhost only.
 //   node scripts/serve.mjs [port] [root]
 // No directory listings; paths outside the served root are refused.
-import { createReadStream, statSync } from 'node:fs';
+// If the root contains a Cloudflare Pages `_headers` file (the docs site), its
+// headers are applied and `404.html` is served for missing pages, so local
+// previews and tests run with the production Content Security Policy.
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +23,41 @@ const TYPES = {
   '.map': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
+
+/** Parses Cloudflare's `_headers` format: a path pattern, then indented `Name: value` lines. */
+function loadHeaderRules(file) {
+  if (!existsSync(file)) return [];
+  const rules = [];
+  for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
+    if (line.trim() === '' || line.trim().startsWith('#')) continue;
+    if (!/^\s/.test(line)) {
+      const pattern = line
+        .trim()
+        .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
+        .replace(/\*/g, '.*');
+      rules.push({ match: new RegExp(`^${pattern}$`), headers: {} });
+      continue;
+    }
+    const header = /^\s+([A-Za-z-]+):\s*(.*)$/.exec(line);
+    const rule = rules[rules.length - 1];
+    if (header && rule) rule.headers[header[1]] = header[2];
+  }
+  return rules;
+}
+
+const headerRules = loadHeaderRules(join(root, '_headers'));
+const notFoundPage =
+  headerRules.length > 0 && existsSync(join(root, '404.html')) ? join(root, '404.html') : null;
+
+function headersFor(pathname) {
+  const headers = {};
+  for (const rule of headerRules)
+    if (rule.match.test(pathname)) Object.assign(headers, rule.headers);
+  return headers;
+}
 
 function resolvePath(urlPath) {
   let decoded;
@@ -54,6 +91,11 @@ const server = createServer((request, response) => {
   // Directory URLs without a trailing slash would break relative links.
   const file = resolvePath(url.pathname);
   if (!file) {
+    if (notFoundPage) {
+      response.writeHead(404, { 'Content-Type': TYPES['.html'], ...headersFor(url.pathname) });
+      createReadStream(notFoundPage).pipe(response);
+      return;
+    }
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
     return;
   }
@@ -69,6 +111,7 @@ const server = createServer((request, response) => {
     'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
+    ...headersFor(url.pathname),
   });
   if (request.method === 'HEAD') response.end();
   else createReadStream(file).pipe(response);

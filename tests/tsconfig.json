@@ -5,5 +5,12 @@
     "module": "ESNext",
     "moduleResolution": "Bundler"
   },
-  "include": ["e2e", "starters", "../playwright.config.ts", "../playwright.starters.config.ts"]
+  "include": [
+    "e2e",
+    "starters",
+    "docs",
+    "../playwright.config.ts",
+    "../playwright.starters.config.ts",
+    "../playwright.docs.config.ts"
+  ]
 }

@@ -12,9 +12,15 @@ export default defineConfig({
     },
   },
   test: {
-    include: ['packages/*/test/**/*.test.ts', 'tests/**/*.test.ts'],
-    // Playwright specs (tests/e2e/*.spec.ts) run with `pnpm test:e2e`, not Vitest.
-    exclude: ['**/node_modules/**', '**/dist/**', 'tests/e2e/**'],
+    include: ['packages/*/test/**/*.test.ts', 'apps/*/test/**/*.test.ts', 'tests/**/*.test.ts'],
+    // Playwright specs (tests/e2e, tests/docs, tests/starters) do not run in Vitest.
+    exclude: [
+      '**/node_modules/**',
+      '**/dist/**',
+      'tests/e2e/**',
+      'tests/docs/**',
+      'tests/starters/**',
+    ],
     environment: 'node',
     coverage: {
       provider: 'v8',

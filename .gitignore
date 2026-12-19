@@ -3,6 +3,7 @@ node_modules/
 dist/
 artifacts/
 .next/
+.astro/
 next-env.d.ts
 coverage/
 test-results/
