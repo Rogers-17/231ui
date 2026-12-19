@@ -1,13 +1,14 @@
 // Minimal static file server for end-to-end tests and local example viewing.
-// Serves the repository root on http://127.0.0.1:4231 (localhost only).
-//   node scripts/serve.mjs [port]
-// No directory listings; paths outside the repository are refused.
+// Serves the repository root (or another directory) on http://127.0.0.1:4231,
+// localhost only.
+//   node scripts/serve.mjs [port] [root]
+// No directory listings; paths outside the served root are refused.
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const root = resolve(process.argv[3] ?? fileURLToPath(new URL('..', import.meta.url)));
 const port = Number(process.argv[2] ?? process.env.PORT ?? 4231);
 
 const TYPES = {

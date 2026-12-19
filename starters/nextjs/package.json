@@ -1,0 +1,33 @@
+{
+  "name": "231ui-starter-nextjs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@231ui/core": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-core-0.1.0-alpha.0.tgz",
+    "@231ui/css": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-css-0.1.0-alpha.0.tgz",
+    "@231ui/web": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-web-0.1.0-alpha.0.tgz",
+    "next": "~16.5.3",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "~19.3.0",
+    "@types/react-dom": "~19.3.0",
+    "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "@231ui/data": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-data-0.1.0-alpha.0.tgz",
+    "@231ui/core": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-core-0.1.0-alpha.0.tgz",
+    "@231ui/tokens": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-tokens-0.1.0-alpha.0.tgz",
+    "@231ui/css": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-css-0.1.0-alpha.0.tgz",
+    "@231ui/web": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-web-0.1.0-alpha.0.tgz"
+  }
+}

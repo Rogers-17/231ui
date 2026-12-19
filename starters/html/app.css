@@ -1,0 +1,51 @@
+/* Page layout only. Controls, colours and themes come from 231UI. */
+.skip-link {
+  position: absolute;
+  left: var(--lr-space-2);
+  top: -10rem;
+  padding: var(--lr-space-2) var(--lr-space-3);
+  background: var(--lr-color-surface);
+  color: var(--lr-color-fg);
+}
+
+.skip-link:focus {
+  top: var(--lr-space-2);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lr-space-3);
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: var(--lr-space-4) var(--lr-space-4) 0;
+}
+
+/* Workaround: .lr-button sets display and, in 0.1.0-alpha.0, does not yet
+   restore the hidden attribute (fix planned for the next CSS release). */
+.site-header [hidden] {
+  display: none;
+}
+
+.site-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+main {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: var(--lr-space-4) var(--lr-space-4) var(--lr-space-8);
+}
+
+output {
+  display: block;
+  padding: var(--lr-space-3);
+  border-radius: var(--lr-radius-md);
+  background: var(--lr-color-bg-subtle);
+  font-family: var(--lr-font-family-mono);
+  font-size: var(--lr-font-size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
