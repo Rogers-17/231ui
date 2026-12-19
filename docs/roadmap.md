@@ -1,12 +1,12 @@
 # Roadmap and implementation checklist
 
-Milestones are **gated**: a milestone starts only after the previous one passes `pnpm check`, has tests and documentation, and has no open blocking issues. Dates are targets, not commitments; correctness beats schedule (brief §10).
+**Reprioritized 2026-12-19:** 231UI is needed in a client project now. The order is: a usable developer preview, then the documentation website, general UI components, Liberia-specific components and launch tooling, leading to a public alpha `v0.1.0-alpha.1`.
+
+Milestones 3 to 7 may overlap when the project owner approves. Release milestones (8 and 9) stay **gated**: each starts only after the previous milestones pass `pnpm check`, `pnpm test:e2e` and `pnpm test:starters`, have tests and documentation, and have no open blocking issues. Dates are targets, not commitments; correctness beats schedule (brief §10).
 
 Legend: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked
 
 ## Milestone 1: Foundation ✅ (2026-12-18)
-
-Maps to brief week 1 plus the non-component half of week 2.
 
 - ✅ Architecture review of the brief ([review](architecture/review.md))
 - ✅ Architecture decision records 0001–0007 ([ADRs](adr/README.md))
@@ -27,51 +27,106 @@ Maps to brief week 1 plus the non-component half of week 2.
 Implemented 2026-12-18; closes after the manual screen reader pass.
 
 - ✅ `@231ui/web` package with a small internal base class (ADR-0001)
-- ✅ `<lr-phone-input>`: enhance mode, opt-in blur formatting, `lr-validate`, Constraint Validation API
-- ✅ `<lr-county-select>`: enhance mode; render mode generates the 15 options
-- ✅ `<lr-currency-input>`: currency select or attribute + amount, exact parsing, `money` getter
-- ✅ Form value contract recorded as [ADR-0008](adr/0008-form-value-contract.md)
-- ✅ Browser bundles `231ui.min.js` (ES module) and `231ui.global.min.js` (classic script) and per-element entry points; size budgets
+- ✅ `<lr-phone-input>`, `<lr-county-select>`, `<lr-currency-input>`
+- ✅ Form value contract ([ADR-0008](adr/0008-form-value-contract.md))
+- ✅ Browser bundles (ES module and classic script) and per-element entry points; size budgets
 - ✅ Playwright: Chromium, Firefox, WebKit; mobile viewport; slow network; no-JS run; 320 px reflow
 - ✅ axe-core automated checks in light and dark themes, default and error states
 - ⬜ Manual NVDA or TalkBack pass (needed before any element is labelled stable)
-- ✅ React 19 example app (Vite) consuming the custom elements; typed JSX declarations
+- ✅ React 19 example app (Vite) with typed JSX
 - ✅ Component docs pages (Markdown) with copyable code
 
-## Milestone 3: Localization and finance components ⬜
+## Milestone 3: Developer preview, client-ready 🟡
 
-- ⛔ DistrictSelect: blocked on a licensed district dataset ([plan](data/sourcing-plan.md#districts-blocking-districtselect))
-- ⬜ AddressInput (community, street, junction, landmark; all optional except as configured)
+Goal: install 231UI in a client project before the npm release. Decision: [ADR-0009](adr/0009-pre-release-distribution.md).
+
+- ✅ Lockstep version `0.1.0-alpha.0` for all five packages (`pnpm version:set`); still `"private": true`
+- ✅ Development Node floor raised to 22.23.4 (ADR-0009 amends ADR-0007)
+- ✅ `pnpm release:pack`: versioned artifact folder with tarballs, CDN files, JSON data, `SHA256SUMS`, manifest and npm/pnpm override snippets
+- ✅ Every `@231ui/*` dependency pinned to local tarballs in consumer projects (protects against scope squatting)
+- ✅ Starters: plain HTML, React 19 + Vite, Next.js 16 App Router (`starters/`)
+- ✅ `pnpm test:starters`: clean install outside the repository with npm and pnpm, build, Playwright and axe-core smoke tests, hydration check
+- ✅ `@231ui/web/react`: types-only JSX declarations
+- ✅ [Client integration guide](guides/client-integration.md): install, production, upgrade, rollback
+- ✅ CI: starter job; versioned artifacts uploaded on every push to `main`
+- ⬜ First artifact cut from a committed, clean tree, handed to the client project
+
+## Milestone 4: Documentation website ⬜
+
+- ⬜ ADR-0010: Astro 7 static site in `apps/docs`, no UI framework islands, Pagefind search, Cloudflare Pages
+- ⬜ Landing page, getting started, installation (HTML/CDN, npm, preview tarballs)
+- ⬜ Framework guides marked **tested** or **untested**: HTML, React, Next.js (tested by starters); Vue, Angular, Svelte (untested until a starter test exists)
+- ⬜ Component pages with live previews and copyable code from one source per example; API references
+- ⬜ Localization utilities, data provenance, design tokens and theme customization
+- ⬜ Light, dark and auto themes; mobile navigation; component search
+- ⬜ Interactive playground (sandboxed, local bundles, nothing stored or sent)
+- ⬜ Changelog and contribution pages generated from the repository files
+- ⬜ SEO (titles, descriptions, sitemap, canonical URLs) and accessibility (axe-core on every page template)
+- ⬜ Deployment configuration and a manually triggered deploy workflow (no deploy without approval)
+
+## Milestone 5: General UI components ⬜
+
+CSS first, on native elements; JavaScript only where an accessible pattern requires it. ADR-0011 decides bundle splitting and below-baseline fallbacks.
+
+- ⬜ CSS audit: restore `[hidden]` on `.lr-button`, `.lr-field` and `.lr-input-group` (known bug, AGENTS §12)
+- ⬜ CSS only: Checkbox, Radio, Textarea (audit), Card, Badge, Alert, Navbar, Sidebar, Table, Skeleton, Pagination; Button, Input, Select variants as needed
+- ⬜ Interactive: Dialog, Dropdown, Tabs, Toast (light DOM, documented no-JS and below-baseline behaviour)
+- ⬜ Size budget review with justification (CSS likely above 6 KB; forms bundle must stay within 10 KB)
+
+## Milestone 6: Liberia-specific components ⬜
+
+- ⬜ AddressInput (community, street, junction, landmark: free text; county from CountySelect)
 - ⬜ CurrencyDisplay
-- ⬜ MobileMoneySelect, MobileMoneyInput (phone-number accounts; no provider inference)
-- ⬜ PaymentStatus (pending / successful / failed / cancelled; application-supplied)
+- ⬜ MobileMoneyInput (phone-number accounts via `parsePhone`; no provider inference)
+- ⬜ MobileMoneySelect (providers supplied by the application until a verified CBL list exists)
+- ⬜ PaymentStatus (pending / successful / failed / cancelled; supplied by the application)
 - ⬜ Receipt: printable, dual-currency, explicit amounts, optional supplied FX metadata; print CSS tests
-
-## Milestone 4: Connectivity, sharing, distribution ⬜
-
-- ⬜ OfflineBanner (hints only; accessible live-region announcements)
+- ⬜ OfflineBanner (hints only; accessible announcements)
 - ⬜ WhatsAppButton (`wa.me` link, encoded message; no default payload)
-- ⬜ Registry manifest schema and validation (no scripts, path-safe)
-- ⬜ CLI: `init`, `add`, `list`, `--dry-run`, overwrite protection
-- ⬜ Documentation site (low-JS static generator; see ADR-0002)
-- ⬜ Vue example; Laravel/PHP server-rendered example using the JSON datasets
+- ⛔ DistrictSelect: blocked on a licensed district dataset ([plan](data/sourcing-plan.md#districts-blocking-districtselect))
 
-## Milestone 5: Hardening ⬜
+## Milestone 7: Launch preparation ⬜
 
-- ⬜ Full accessibility audit; browser matrix incl. low-end Android device testing
-- ⬜ Performance review on throttled 3G
-- ⬜ Pilot integrations, **only with explicit authorization** from each project owner
+Prepared only. Nothing is published or deployed in this milestone.
 
-## Milestone 6: v0.1.0 release ⬜
+- ⬜ ADR-0012: Changesets (fixed group, `alpha` pre mode); npm trusted publishing with provenance; manual approval gates
+- ⬜ Publish workflow (`workflow_dispatch`, protected environment, dry run by default)
+- ⬜ Automated documentation deployment (protected environment)
+- ⬜ Versioned CDN: docs-hosted `/cdn/<version>/` before npm; jsDelivr/unpkg after
+- ⬜ ADR-0013: registry manifest schema (no scripts, path-safe) and CLI (`init`, `add`, `list`, `--dry-run`, overwrite protection)
+- ⬜ Release checklist (`docs/release-checklist.md`)
 
-Release gates (brief §11), all required:
+## Milestone 8: Public alpha `v0.1.0-alpha.1` ⬜
 
-- ⬜ Project owner approves name, brand, license holder and scope
+All required:
+
+- ⬜ Project owner approves name, brand, license holder, scope and public claims, in writing
 - ⬜ npm scope `@231ui` and package names secured by the project owner
-- ⬜ Dataset licenses confirmed
-- ⬜ Trusted publishing with provenance configured; Changesets adopted
-- ⬜ `"private": true` removed from packages approved for release
-- ⬜ Versioned docs and CDN URLs (jsDelivr/unpkg serve npm releases; no infrastructure needed)
+- ⬜ `pnpm check`, `pnpm test:e2e`, `pnpm test:starters` green on the release commit
+- ⬜ APIs documented as experimental; known gaps listed
+- ⬜ `"private": true` removed only from packages approved for release
+- ⬜ Publish and deploy, only with explicit approval at that time
+
+## Milestone 9: Hardening and `v0.1.0` ⬜
+
+- ⬜ Manual screen reader pass; full accessibility audit
+- ⬜ Low-end Android device testing; performance review on throttled 3G
+- ⬜ Dataset licenses confirmed; counties and currencies confirmed against primary sources
+- ⬜ Pilot integrations, **only with explicit authorization** from each project owner
+- ⬜ Vue and server-rendered (Laravel/PHP) examples
+
+## Outstanding blockers
+
+| Blocker                                                                    | Blocks                                                             | Needed from                         |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------- |
+| Manual NVDA/TalkBack pass not done                                         | Labelling any component **stable** (the alpha ships experimental)  | Owner or a tester                   |
+| `@231ui` npm scope ownership unverified                                    | npm publishing; also why consumer overrides are mandatory          | Owner: create the npm org           |
+| Brand proposal not approved                                                | Public launch of the docs site with the brand                      | Owner                               |
+| Copyright holder, GitHub org/repo URL, security and conduct contacts       | `LICENSE`, package `repository` fields, docs footer, `SECURITY.md` | Owner                               |
+| Documentation domain not chosen                                            | Custom domain (default hosting subdomain until then)               | Owner (no purchase by contributors) |
+| Dataset licenses unconfirmed; counties and currencies `verified-secondary` | `v0.1.0`                                                           | Owner or data volunteers            |
+| Mobile money provider list not sourced from the CBL                        | A built-in provider list in MobileMoneySelect                      | Data volunteers                     |
+| No licensed district dataset                                               | DistrictSelect                                                     | Data volunteers                     |
 
 ## Decisions needed from the project owner
 
@@ -80,3 +135,5 @@ Release gates (brief §11), all required:
 3. Security and Code of Conduct contact addresses.
 4. Brand proposal approval.
 5. Whether maintainers may contact LTA, LISGIS and CBL on the project's behalf for data confirmation.
+6. Documentation domain and hosting account (Cloudflare Pages is planned; nothing is connected yet).
+7. Which general UI components the client project needs first (orders Milestone 5).
