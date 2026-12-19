@@ -1,6 +1,6 @@
 {
   "name": "@231ui/web",
-  "version": "0.0.0",
+  "version": "0.1.0-alpha.0",
   "private": true,
   "description": "231UI custom elements: accessible, framework-independent enhancements for native form controls.",
   "license": "MIT",
@@ -38,6 +38,10 @@
       "types": "./dist/define/currency-input.d.ts",
       "default": "./dist/define/currency-input.js"
     },
+    "./react": {
+      "@231ui/source": "./src/react.ts",
+      "types": "./dist/react.d.ts"
+    },
     "./browser": "./dist/browser/231ui.min.js",
     "./browser/global": "./dist/browser/231ui.global.min.js",
     "./package.json": "./package.json"
@@ -54,7 +58,16 @@
   "dependencies": {
     "@231ui/core": "workspace:*"
   },
+  "peerDependencies": {
+    "@types/react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@types/react": "~19.3.0",
     "esbuild": "^0.28.2"
   }
 }

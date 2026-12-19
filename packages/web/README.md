@@ -26,6 +26,17 @@ import '@231ui/web/phone-input'; // or one element
 import { LrPhoneInput } from '@231ui/web/classes'; // classes only, nothing registered
 ```
 
+## React and Next.js typings
+
+React 19 renders custom elements without a wrapper. For JSX types, add one file to your project (types only; nothing is added to your bundle, and React is an optional peer dependency):
+
+```ts
+// src/231ui.d.ts
+import type {} from '@231ui/web/react';
+```
+
+See the [client integration guide](../../docs/guides/client-integration.md) for React and Next.js patterns, including server rendering without hydration warnings.
+
 ## Documentation
 
 - [`<lr-phone-input>`](../../docs/components/phone-input.md)
