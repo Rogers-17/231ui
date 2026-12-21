@@ -60,13 +60,26 @@ test.describe('built site', () => {
     }
   });
 
-  test('ships a strict Content Security Policy for Cloudflare Pages', () => {
-    const headers = readFileSync(join(DIST, '_headers'), 'utf8');
-    const csp = /Content-Security-Policy: (.+)/.exec(headers)?.[1] ?? '';
+  test('ships a strict Content Security Policy', () => {
+    interface HeaderRule {
+      source: string;
+      headers: { key: string; value: string }[];
+    }
+    const config = JSON.parse(readFileSync(join(DIST, 'vercel.json'), 'utf8')) as {
+      headers: HeaderRule[];
+    };
+    const valueOf = (source: string, key: string): string =>
+      config.headers.find((rule) => rule.source === source)?.headers.find((h) => h.key === key)
+        ?.value ?? '';
+
+    expect(existsSync(join(DIST, '_headers'))).toBe(false);
+    const csp = valueOf('/(.*)', 'Content-Security-Policy');
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).not.toContain('unsafe-inline');
     expect(csp).not.toMatch(/'unsafe-eval'/);
+    for (const source of ['/_astro/(.*)', '/assets/231ui/(.*)'])
+      expect(valueOf(source, 'Cache-Control'), source).toBe('public, max-age=31536000, immutable');
   });
 
   test('gives every page one h1, a title, a description and a canonical URL', () => {

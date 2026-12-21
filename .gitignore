@@ -21,6 +21,7 @@ blob-report/
 *.pfx
 *.local
 secrets/
+.vercel/
 
 # Agent and assistant files (never commit)
 AGENTS.md

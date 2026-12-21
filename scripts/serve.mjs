@@ -3,8 +3,8 @@
 // localhost only.
 //   node scripts/serve.mjs [port] [root]
 // No directory listings; paths outside the served root are refused.
-// If the root contains a Cloudflare Pages `_headers` file (the docs site), its
-// headers are applied and `404.html` is served for missing pages, so local
+// If the root contains a `vercel.json` (the docs site, ADR-0010), its `headers`
+// rules are applied and `404.html` is served for missing pages, so local
 // previews and tests run with the production Content Security Policy.
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -27,30 +27,41 @@ const TYPES = {
   '.xml': 'application/xml; charset=utf-8',
 };
 
-/** Parses Cloudflare's `_headers` format: a path pattern, then indented `Name: value` lines. */
-function loadHeaderRules(file) {
-  if (!existsSync(file)) return [];
-  const rules = [];
-  for (const line of readFileSync(file, 'utf8').split(/\r?\n/)) {
-    if (line.trim() === '' || line.trim().startsWith('#')) continue;
-    if (!/^\s/.test(line)) {
-      const pattern = line
-        .trim()
-        .replace(/[.+?^${}()|[\]\\]/g, '\\$&')
-        .replace(/\*/g, '.*');
-      rules.push({ match: new RegExp(`^${pattern}$`), headers: {} });
-      continue;
-    }
-    const header = /^\s+([A-Za-z-]+):\s*(.*)$/.exec(line);
-    const rule = rules[rules.length - 1];
-    if (header && rule) rule.headers[header[1]] = header[2];
+const CONFIG_FILE = 'vercel.json';
+
+/**
+ * Turns a vercel.json `source` into a RegExp. Only the patterns the docs site
+ * uses are supported: an exact path, or a prefix ending in `/(.*)`. Anything
+ * else throws, so local tests never run under headers that differ from
+ * production.
+ */
+function sourceToRegExp(source) {
+  const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const plain = (text) => /^\/[\w./-]*$/.test(text);
+  if (typeof source === 'string' && source.endsWith('/(.*)')) {
+    const prefix = source.slice(0, -'(.*)'.length);
+    if (plain(prefix)) return new RegExp(`^${escape(prefix)}.*$`);
+  } else if (typeof source === 'string' && plain(source)) {
+    return new RegExp(`^${escape(source)}$`);
   }
-  return rules;
+  throw new Error(`Unsupported vercel.json source pattern: ${String(source)}`);
 }
 
-const headerRules = loadHeaderRules(join(root, '_headers'));
+/** Reads the `headers` rules of a vercel.json. Matching rules apply in order; a later rule wins on the same key. */
+function loadHeaderRules(file) {
+  if (!existsSync(file)) return [];
+  const config = JSON.parse(readFileSync(file, 'utf8'));
+  return (config.headers ?? []).map((rule) => ({
+    match: sourceToRegExp(rule.source),
+    headers: Object.fromEntries(rule.headers.map(({ key, value }) => [key, value])),
+  }));
+}
+
+const configPath = join(root, CONFIG_FILE);
+const hasConfig = existsSync(configPath);
+const headerRules = loadHeaderRules(configPath);
 const notFoundPage =
-  headerRules.length > 0 && existsSync(join(root, '404.html')) ? join(root, '404.html') : null;
+  hasConfig && existsSync(join(root, '404.html')) ? join(root, '404.html') : null;
 
 function headersFor(pathname) {
   const headers = {};
@@ -89,7 +100,9 @@ const server = createServer((request, response) => {
   }
   const url = new URL(request.url ?? '/', `http://${request.headers.host ?? 'localhost'}`);
   // Directory URLs without a trailing slash would break relative links.
-  const file = resolvePath(url.pathname);
+  // The deploy configuration is not a page. Vercel's docs do not say whether it
+  // is served, so it is hidden locally either way (it holds nothing secret).
+  const file = hasConfig && url.pathname === `/${CONFIG_FILE}` ? null : resolvePath(url.pathname);
   if (!file) {
     if (notFoundPage) {
       response.writeHead(404, { 'Content-Type': TYPES['.html'], ...headersFor(url.pathname) });
