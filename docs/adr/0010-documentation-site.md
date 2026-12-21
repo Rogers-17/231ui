@@ -1,7 +1,8 @@
 # 0010. Static documentation site with Astro, built with 231UI itself
 
-- Status: Accepted
+- Status: Accepted (hosting amended 2026-12-21)
 - Date: 2026-12-19
+- Amended: 2026-12-21. Hosting moved from Cloudflare Pages to Vercel at the project owner's request; response headers moved from `public/_headers` to `public/vercel.json`.
 - Amends: [0002](0002-repository-tooling.md) (the deferred docs site is now adopted)
 
 ## Context
@@ -44,7 +45,7 @@ Astro 7's default Markdown processor (Sätteri) does not run rehype plugins. The
 
 ### Strict Content Security Policy
 
-The site ships a strict CSP in `public/_headers`: `script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`, with no `'unsafe-inline'`. To keep it:
+The site ships a strict CSP in `public/vercel.json`: `script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`, with no `'unsafe-inline'`. To keep it:
 
 - No inline `<script>` or `<style>`, and no `style` attributes. Stylesheets are never inlined (`build.inlineStylesheets: 'never'`, `assetsInlineLimit: 0`).
 - Syntax highlighting uses Shiki at build time with a CSS-variables theme, mapped to `tok-*` classes instead of inline colours. Token colours are tested for 4.5:1 contrast in both themes.
@@ -69,7 +70,12 @@ The playground renders author HTML in an `<iframe sandbox="allow-scripts allow-f
 
 ### Hosting
 
-The output in `apps/docs/dist` is plain static files. `_headers` follows the Cloudflare Pages format, and `scripts/serve.mjs` applies it locally so tests run under the same headers. Cloudflare Pages is the intended host. Deploying is a manual, approval-gated workflow (`workflow_dispatch` with a protected environment), and nothing is deployed until the project owner approves it.
+The output in `apps/docs/dist` is plain static files. Vercel is the host, at `https://231ui.mohammednrogers.online` (amended 2026-12-21; Cloudflare Pages was the original choice).
+
+- `public/vercel.json` holds the response headers and the deployment settings: the "Other" framework preset, empty install and build commands (the site is uploaded already built), and `trailingSlash: true` to match Astro's `trailingSlash: 'always'`.
+- `scripts/serve.mjs` applies the same `headers` rules locally, so tests run under the production headers. It supports only exact paths and `/prefix/(.*)` sources and fails on anything else, so local and production headers cannot silently differ.
+- Deploying is a manual, approval-gated workflow (`workflow_dispatch` with the protected `docs-production` environment) that uploads `dist/` with a pinned Vercel CLI. The Vercel project is **not** connected to the Git repository, because Git integration would deploy on every push and bypass the approval gate.
+- Nothing is deployed until the project owner approves it. No Vercel analytics, toolbar or other injected script is enabled (the CSP and the no-telemetry rule forbid them).
 
 Until `DOCS_SITE_URL` is set for a real domain, every page is `noindex` and `robots.txt` disallows crawling.
 
