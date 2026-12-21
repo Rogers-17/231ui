@@ -1,6 +1,6 @@
 # 231UI brand guidelines (proposal)
 
-> **Status: PROPOSAL, not approved.** Everything here is a starting point for review by the project owner and community. Nothing should be treated as final branding, and no assets should be registered or printed, until approved.
+> **Status: REJECTED by the project owner on 2026-12-21** (too bland, no clear identity). Kept for reference until a new brand direction is approved. Do not use it for a public launch, and do not register or print any assets from it.
 
 ## 1. Name and positioning
 

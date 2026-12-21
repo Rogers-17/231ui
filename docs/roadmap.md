@@ -10,7 +10,7 @@ Legend: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked
 
 - ✅ Architecture review of the brief ([review](architecture/review.md))
 - ✅ Architecture decision records 0001–0007 ([ADRs](adr/README.md))
-- ✅ Brand guideline **proposal** and logo concepts ([brand](brand/guidelines.md)), awaiting approval
+- ✅ Brand guideline **proposal** and logo concepts ([brand](brand/guidelines.md)): **rejected by the project owner on 2026-12-21**; a new direction is pending
 - ✅ Component API conventions ([conventions](conventions/component-api.md))
 - ✅ Dataset sourcing plan ([data](data/sourcing-plan.md))
 - ✅ pnpm workspace, TypeScript, ESLint, Prettier, Vitest, GitHub Actions CI, Dependabot
@@ -53,7 +53,7 @@ Goal: install 231UI in a client project before the npm release. Decision: [ADR-0
 
 ## Milestone 4: Documentation website 🟡
 
-- ✅ ADR-0010: Astro 7 static site in `apps/docs`, no UI framework islands, Pagefind search, Cloudflare Pages
+- ✅ ADR-0010: Astro 7 static site in `apps/docs`, no UI framework islands, Pagefind search, Vercel hosting (amended 2026-12-21; was Cloudflare Pages)
 - ✅ Landing page, getting started, installation (HTML/CDN, npm, preview tarballs)
 - ✅ Framework guides marked **tested** or **untested**: HTML, React, Next.js (tested by starters); Vue, Angular, Svelte (untested until a starter test exists)
 - ✅ Component pages with live previews and copyable code from one source per example; API references
@@ -62,8 +62,8 @@ Goal: install 231UI in a client project before the npm release. Decision: [ADR-0
 - ✅ Interactive playground (sandboxed, local bundles, nothing stored or sent)
 - ✅ Changelog and contribution pages generated from the repository files
 - ✅ SEO (titles, descriptions, sitemap, canonical URLs) and accessibility (axe-core on every page template)
-- 🟡 Deployment configuration and a manually triggered deploy workflow (no deploy without approval)
-- ⬜ First deploy: needs the owner to approve the brand and landing copy, a domain and a Cloudflare account
+- ✅ Deployment configuration (Vercel, `apps/docs/public/vercel.json`) and a manually triggered deploy workflow (no deploy without approval)
+- ⬜ First deploy to `231ui.mohammednrogers.online`: needs a new brand approved in writing (the first proposal was rejected on 2026-12-21), approved landing copy, and the Vercel project, GitHub environment and DNS record set up by the owner
 
 ## Milestone 5: General UI components ⬜
 
@@ -118,23 +118,22 @@ All required:
 
 ## Outstanding blockers
 
-| Blocker                                                                    | Blocks                                                             | Needed from                         |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------- |
-| Manual NVDA/TalkBack pass not done                                         | Labelling any component **stable** (the alpha ships experimental)  | Owner or a tester                   |
-| `@231ui` npm scope ownership unverified                                    | npm publishing; also why consumer overrides are mandatory          | Owner: create the npm org           |
-| Brand proposal not approved                                                | Public launch of the docs site with the brand                      | Owner                               |
-| Copyright holder, GitHub org/repo URL, security and conduct contacts       | `LICENSE`, package `repository` fields, docs footer, `SECURITY.md` | Owner                               |
-| Documentation domain not chosen                                            | Custom domain (default hosting subdomain until then)               | Owner (no purchase by contributors) |
-| Dataset licenses unconfirmed; counties and currencies `verified-secondary` | `v0.1.0`                                                           | Owner or data volunteers            |
-| Mobile money provider list not sourced from the CBL                        | A built-in provider list in MobileMoneySelect                      | Data volunteers                     |
-| No licensed district dataset                                               | DistrictSelect                                                     | Data volunteers                     |
+| Blocker                                                                      | Blocks                                                             | Needed from               |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------- |
+| Manual NVDA/TalkBack pass not done                                           | Labelling any component **stable** (the alpha ships experimental)  | Owner or a tester         |
+| `@231ui` npm scope ownership unverified                                      | npm publishing; also why consumer overrides are mandatory          | Owner: create the npm org |
+| Brand proposal rejected (2026-12-21); new brand not yet designed or approved | Public launch of the docs site                                     | Owner                     |
+| Copyright holder, GitHub org/repo URL, security and conduct contacts         | `LICENSE`, package `repository` fields, docs footer, `SECURITY.md` | Owner                     |
+| Dataset licenses unconfirmed; counties and currencies `verified-secondary`   | `v0.1.0`                                                           | Owner or data volunteers  |
+| Mobile money provider list not sourced from the CBL                          | A built-in provider list in MobileMoneySelect                      | Data volunteers           |
+| No licensed district dataset                                                 | DistrictSelect                                                     | Data volunteers           |
 
 ## Decisions needed from the project owner
 
 1. Copyright holder line in `LICENSE` (currently "231UI contributors").
 2. GitHub organization and repository URL (not yet referenced anywhere, deliberately).
 3. Security and Code of Conduct contact addresses.
-4. Brand proposal approval.
+4. Approve a new brand direction (the first proposal was rejected on 2026-12-21).
 5. Whether maintainers may contact LTA, LISGIS and CBL on the project's behalf for data confirmation.
-6. Documentation domain and hosting account (Cloudflare Pages is planned; nothing is connected yet).
+6. Decided 2026-12-21: the docs site is hosted on Vercel at `231ui.mohammednrogers.online`. Still open: confirm that the Vercel plan and its terms fit 231UI's use, then create the Vercel project (not connected to Git) and the DNS record.
 7. Which general UI components the client project needs first (orders Milestone 5).
