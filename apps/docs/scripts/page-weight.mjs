@@ -1,6 +1,8 @@
 // Page weight of the built docs site (ADR-0010 D13): gzip size of each page's
-// HTML plus the stylesheets and scripts it loads for first render (including
-// static imports between script chunks). Search index files are excluded.
+// HTML plus the stylesheets, web fonts and scripts it loads for first render
+// (including static imports between script chunks). Fonts are counted in full
+// on every page, although browsers download them once and cache them.
+// Search index files are excluded.
 //
 //   node scripts/page-weight.mjs stamp   writes the weight into each footer
 //   node scripts/page-weight.mjs check   fails if a page is over budget
@@ -10,7 +12,9 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 const DIST = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
-const BUDGET_KB = { landing: 35, page: 50 };
+// Raised from 35/50 KB on 2026-12-22: the site now self-hosts Geist and
+// Geist Mono (Latin subset, about 51 KB together, cached after the first visit).
+const BUDGET_KB = { landing: 90, page: 100 };
 const PLACEHOLDER = /(<span class="site-num" data-page-weight>)[^<]*(<\/span>)/;
 
 /** @param {string} dir @returns {string[]} */
@@ -57,7 +61,15 @@ function assetsOf(html) {
   const files = new Set();
   for (const match of html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/g)) {
     const file = fileFor(match[1] ?? '');
-    if (file) files.add(file);
+    if (!file) continue;
+    files.add(file);
+    // Web fonts the stylesheet declares.
+    for (const font of readFileSync(file, 'utf8').matchAll(
+      /url\(["']?(\/[^"')]+\.woff2)["']?\)/g,
+    )) {
+      const fontFile = fileFor(font[1] ?? '');
+      if (fontFile) files.add(fontFile);
+    }
   }
   for (const match of html.matchAll(/<script\b([^>]*)\bsrc="([^"]+)"/g)) {
     const file = fileFor(match[2] ?? '');

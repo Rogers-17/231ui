@@ -12,11 +12,14 @@ const links = HEADER_NAV.map((item) => ({ ...item, current: isInSection(item.hre
     Developer preview <span class="site-num">{VERSION}</span>. APIs may change.
   </p>
   <div class="site-header__inner">
-    <a class="site-brand" href="/" aria-label="231UI home">
-      <Logo />
-      <span class="site-brand__name" aria-hidden="true">
-        231UI
+    <a class="site-brand" href="/">
+      <span class="site-brand__name">
+        <span class="site-brand__plus" aria-hidden="true">
+          +
+        </span>
+        231<span class="site-brand__ui">UI</span>
       </span>
+      <Logo />
     </a>
 
     <nav class="site-header__nav" aria-label="Main">

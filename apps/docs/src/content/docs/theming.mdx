@@ -48,6 +48,33 @@ Override **semantic** tokens, never component internals. For example, a brand co
   overrides are not.
 </Callout>
 
+### Use the earlier blue buttons
+
+Before `0.1.0-alpha.1`, primary buttons and focus rings were blue. The blue palette still ships, so
+you can restore it:
+
+```css
+:root,
+[data-lr-theme='light'] {
+  --lr-color-primary: var(--lr-color-blue-700);
+  --lr-color-primary-hover: var(--lr-color-blue-800);
+  --lr-color-primary-active: var(--lr-color-blue-900);
+  --lr-color-focus: var(--lr-color-blue-600);
+}
+
+[data-lr-theme='dark'] {
+  --lr-color-primary: var(--lr-color-blue-300);
+  --lr-color-primary-hover: var(--lr-color-blue-200);
+  --lr-color-primary-active: var(--lr-color-blue-100);
+  --lr-color-focus: var(--lr-color-blue-300);
+}
+```
+
+If you use `data-lr-theme="auto"`, repeat the dark rule inside
+`@media (prefers-color-scheme: dark) { [data-lr-theme='auto'] { … } }`. For white rather than sand
+page backgrounds, also set `--lr-color-bg: var(--lr-color-neutral-0)` and
+`--lr-color-bg-subtle: var(--lr-color-neutral-50)`.
+
 ## Semantic colours
 
 Use these in your own CSS. They change with the theme.

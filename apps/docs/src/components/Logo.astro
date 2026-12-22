@@ -1,33 +1,16 @@
 ---
-// Logo concept A ("Tile"), PROPOSAL (docs/brand/guidelines.md §3): not approved.
-// Decorative here: the brand link carries the accessible name "231UI home".
+// The "+231 Signal" signal bars (docs/brand/guidelines.md §7), PROPOSAL, not approved.
+// Decorative: in the header, the link's visible text "231UI" is its accessible name
+// (WCAG 2.5.3). Coloured with currentColor, so CSS sets it from semantic tokens and
+// forced-colours mode keeps it visible.
 interface Props {
-  size?: number;
+  class?: string;
 }
-const { size = 32 } = Astro.props;
+const { class: className = 'site-logo' } = Astro.props;
 ---
 
-<svg
-  class="site-logo"
-  width={size}
-  height={size}
-  viewBox="0 0 160 160"
-  aria-hidden="true"
-  focusable="false"
->
-  <rect width="160" height="160" rx="28" fill="#1A3D85"></rect>
-  <text
-    x="80"
-    y="98"
-    text-anchor="middle"
-    fill="#FFFFFF"
-    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
-    font-size="58"
-    font-weight="700"
-  >
-    231
-  </text>
-  <rect x="36" y="122" width="88" height="5" rx="2.5" fill="#EA8080"></rect>
-  <rect x="36" y="131" width="88" height="5" rx="2.5" fill="#FFFFFF"></rect>
-  <rect x="36" y="140" width="88" height="5" rx="2.5" fill="#EA8080"></rect>
+<svg class={className} viewBox="0 0 22 20" aria-hidden="true" focusable="false">
+  <rect class="site-signal__bar" x="0" y="13" width="5" height="7" fill="currentColor"></rect>
+  <rect class="site-signal__bar" x="8.5" y="6.7" width="5" height="13.3" fill="currentColor"></rect>
+  <rect class="site-signal__bar" x="17" y="0.4" width="5" height="19.6" fill="currentColor"></rect>
 </svg>
