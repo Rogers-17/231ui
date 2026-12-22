@@ -10,7 +10,8 @@ Legend: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked
 
 - ✅ Architecture review of the brief ([review](architecture/review.md))
 - ✅ Architecture decision records 0001–0007 ([ADRs](adr/README.md))
-- ✅ Brand guideline **proposal** and logo concepts ([brand](brand/guidelines.md)): **rejected by the project owner on 2026-12-21**; a new direction is pending
+- ✅ Brand guideline **proposal** and logo concepts: first proposal **rejected by the project owner on 2026-12-21**
+- ⬜ Brand proposal v2, "+231 Signal" ([brand](brand/guidelines.md)): drafted 2026-12-22, applied to the docs site and the default theme; **awaiting written approval**
 - ✅ Component API conventions ([conventions](conventions/component-api.md))
 - ✅ Dataset sourcing plan ([data](data/sourcing-plan.md))
 - ✅ pnpm workspace, TypeScript, ESLint, Prettier, Vitest, GitHub Actions CI, Dependabot
@@ -63,7 +64,7 @@ Goal: install 231UI in a client project before the npm release. Decision: [ADR-0
 - ✅ Changelog and contribution pages generated from the repository files
 - ✅ SEO (titles, descriptions, sitemap, canonical URLs) and accessibility (axe-core on every page template)
 - ✅ Deployment configuration for Vercel's Git integration (`apps/docs/vercel.json`, Root Directory `apps/docs`; pushes to `main` deploy to production)
-- ⬜ First deploy to `231ui.mohammednrogers.online`: needs a new brand approved in writing (the first proposal was rejected on 2026-12-21), approved landing copy, and the Vercel project, its `DOCS_SITE_URL` variable and the DNS record set up by the owner
+- ⬜ First deploy to `231ui.mohammednrogers.online`: needs the "+231 Signal" brand proposal approved in writing, approved landing copy, and the Vercel project, its `DOCS_SITE_URL` variable and the DNS record set up by the owner
 
 ## Milestone 5: General UI components ⬜
 
@@ -118,22 +119,22 @@ All required:
 
 ## Outstanding blockers
 
-| Blocker                                                                      | Blocks                                                             | Needed from               |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------- |
-| Manual NVDA/TalkBack pass not done                                           | Labelling any component **stable** (the alpha ships experimental)  | Owner or a tester         |
-| `@231ui` npm scope ownership unverified                                      | npm publishing; also why consumer overrides are mandatory          | Owner: create the npm org |
-| Brand proposal rejected (2026-12-21); new brand not yet designed or approved | Public launch of the docs site                                     | Owner                     |
-| Copyright holder, GitHub org/repo URL, security and conduct contacts         | `LICENSE`, package `repository` fields, docs footer, `SECURITY.md` | Owner                     |
-| Dataset licenses unconfirmed; counties and currencies `verified-secondary`   | `v0.1.0`                                                           | Owner or data volunteers  |
-| Mobile money provider list not sourced from the CBL                          | A built-in provider list in MobileMoneySelect                      | Data volunteers           |
-| No licensed district dataset                                                 | DistrictSelect                                                     | Data volunteers           |
+| Blocker                                                                    | Blocks                                                             | Needed from               |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------- |
+| Manual NVDA/TalkBack pass not done                                         | Labelling any component **stable** (the alpha ships experimental)  | Owner or a tester         |
+| `@231ui` npm scope ownership unverified                                    | npm publishing; also why consumer overrides are mandatory          | Owner: create the npm org |
+| Brand proposal v2 ("+231 Signal") drafted 2026-12-22, not yet approved     | Public launch of the docs site                                     | Owner                     |
+| Copyright holder, GitHub org/repo URL, security and conduct contacts       | `LICENSE`, package `repository` fields, docs footer, `SECURITY.md` | Owner                     |
+| Dataset licenses unconfirmed; counties and currencies `verified-secondary` | `v0.1.0`                                                           | Owner or data volunteers  |
+| Mobile money provider list not sourced from the CBL                        | A built-in provider list in MobileMoneySelect                      | Data volunteers           |
+| No licensed district dataset                                               | DistrictSelect                                                     | Data volunteers           |
 
 ## Decisions needed from the project owner
 
 1. Copyright holder line in `LICENSE` (currently "231UI contributors").
 2. GitHub organization and repository URL (not yet referenced anywhere, deliberately).
 3. Security and Code of Conduct contact addresses.
-4. Approve a new brand direction (the first proposal was rejected on 2026-12-21).
+4. Approve, in writing, the "+231 Signal" brand proposal v2 (2026-12-22) or ask for changes. The first proposal was rejected on 2026-12-21.
 5. Whether maintainers may contact LTA, LISGIS and CBL on the project's behalf for data confirmation.
 6. Decided 2026-12-21: the docs site is hosted on Vercel at `231ui.mohammednrogers.online`. Still open: confirm that the Vercel plan and its terms fit 231UI's use, then import the GitHub repository in Vercel (Root Directory `apps/docs`) and add the DNS record.
 7. Which general UI components the client project needs first (orders Milestone 5).

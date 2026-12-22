@@ -29,6 +29,9 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Changed
 
+- Default theme: primary buttons, focus rings, text and borders now use the new `ink` and `sand` palette instead of blue and neutral (light: ink on sand; dark: sand on ink). Pepper red stays the accent and danger colour; `info` stays blue. All pairs pass the contrast tests. To keep the earlier blue buttons, override `--lr-color-primary`, `--lr-color-primary-hover`, `--lr-color-primary-active` and `--lr-color-focus` (see the docs "Theming" page). The select arrow colour follows (`#6B717B`).
+- Documentation site restyled for the "+231 Signal" brand proposal: Geist and Geist Mono fonts (self-hosted, OFL 1.1; site only), +231 dial-code hero, signal-bar logo and favicon, numbered sections, inverse footer. Page budgets now count fonts: 90 KB landing, 100 KB other pages (ADR-0010 amended).
+- Brand guideline proposal v2, "+231 Signal", with a new logo system in `docs/brand/logo/` and a logo sheet; awaiting written approval. The earlier logo concepts file is removed.
 - Component reference pages moved from `docs/components/` to the documentation site; the old files point to the new pages.
 - `pnpm version:set` also updates artifact paths in the docs site.
 - Documentation site hosting moved from Cloudflare Pages to Vercel (ADR-0010 amended): deployed through Vercel's Git integration (pushes to `main` go to production). `apps/docs/vercel.json` holds the build settings and response headers. The manual deploy workflow is removed.
@@ -38,6 +41,15 @@ All notable changes to this project are documented here. The format is based on 
 - Repository development now requires Node.js 22.23.4 or newer (was 22.12), for the planned documentation site toolchain. Package consumers are unaffected.
 - `examples/react` uses the `@231ui/web/react` typings instead of a local declaration file.
 - `scripts/serve.mjs` accepts an optional root directory.
+
+### Fixed
+
+- Docs site: the header logo link's accessible name now matches its visible text (WCAG 2.5.3).
+- Docs site: long API names in headings no longer cause horizontal scrolling at 320 px.
+- Docs site: the playground preview frame loads the base stylesheet, so dark theme text has enough contrast.
+- Docs site: the search and playground "needs JavaScript" notes also show when the script fails to load, and hide once it runs.
+- Docs site: Markdown task-list checkboxes are named after their item text.
+- Docs tests: theme selector lookup is exact, and the copy-button test tolerates the Windows clipboard's line endings.
 
 ### Known issues
 

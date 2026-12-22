@@ -3,6 +3,7 @@
 - Status: Accepted (hosting amended 2026-12-21)
 - Date: 2026-12-19
 - Amended: 2026-12-21. Hosting moved from Cloudflare Pages to Vercel, deployed through Vercel's Git integration, at the project owner's request; response headers moved from `public/_headers` to `apps/docs/vercel.json`.
+- Amended: 2026-12-22. The site (not the library) uses the Geist and Geist Mono web fonts, self-hosted, for the "+231 Signal" brand proposal; page budgets now count fonts and rise to 90 KB (landing) and 100 KB (other pages).
 - Amends: [0002](0002-repository-tooling.md) (the deferred docs site is now adopted)
 
 ## Context
@@ -11,7 +12,7 @@ ADR-0002 deferred a docs site until there were components worth documenting inte
 
 The site has to follow the same rules as the library it documents:
 
-- low bandwidth: small pages, no web fonts, no framework runtime;
+- low bandwidth: small pages, no framework runtime, and no web fonts in the library (the site itself loads two self-hosted fonts; see "Fonts" below);
 - accessible (WCAG 2.2 AA) and usable at 320 px, with and without JavaScript;
 - framework independent: it must not require React or Tailwind CSS, and must show 231UI working without them;
 - private: no analytics, no third-party requests;
@@ -64,9 +65,13 @@ The playground renders author HTML in an `<iframe sandbox="allow-scripts allow-f
 
 ### Budgets and checks
 
-- Page weight (gzip of HTML, linked CSS and scripts, excluding the search index): landing page ≤ 35 KB, every other page ≤ 50 KB. `pnpm --filter @231ui-apps/docs check:weight` enforces it, and each page's footer shows its measured weight.
+- Page weight (gzip of HTML, linked CSS and scripts, plus the `.woff2` fonts the stylesheets reference; excluding the search index): landing page ≤ 90 KB, every other page ≤ 100 KB. Before fonts were added the limits were 35 KB and 50 KB; the fonts add about 52 KB and are cached after the first visit. `pnpm --filter @231ui-apps/docs check:weight` enforces it, and each page's footer shows its measured weight.
 - `pnpm test` includes content tests: every public export is documented, every component has a page with its status, navigation links resolve, examples are faithful, phone numbers are illustrative, and the site CSS follows ADR-0003.
 - `pnpm test:docs` runs Playwright and axe-core on every page in both themes, in Chromium, Firefox, WebKit, mobile and with JavaScript disabled. It also checks the built HTML for inline scripts and styles, one `h1` per page, canonical URLs and broken internal links.
+
+### Fonts
+
+The site is set in Geist and Geist Mono (SIL Open Font License 1.1, by Vercel), self-hosted from `apps/docs/public/fonts/` as Latin-subset variable `.woff2` files with `font-display: swap` and metric-matched local fallbacks, so text shows at once and barely shifts when the font arrives. No font is requested from a third party, and the CSP stays `font-src 'self'`. The library packages still ship no fonts: `@231ui/css` uses the system font stack, and the site overrides `--lr-font-family-sans` and `--lr-font-family-mono` for itself only.
 
 ### Hosting
 

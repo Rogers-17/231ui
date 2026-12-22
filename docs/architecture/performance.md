@@ -15,5 +15,5 @@ Rules:
 - Raising a budget requires a justification in the pull request description.
 - Budgets measure what a no-build user downloads. npm users who tree-shake get less.
 - Prefer smaller per-component entry points over raising budgets as components are added.
-- No web fonts, icon fonts or images in core packages.
+- No web fonts, icon fonts or images in core packages. (The documentation site loads two self-hosted fonts for itself; its page budgets are in ADR-0010.)
 - The web bundles include `@231ui/core` and the datasets, so a page needs only one script. The 10 KB budget leaves room for the Milestone 3 components; npm users importing one element (`@231ui/web/phone-input`) get less.

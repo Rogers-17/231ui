@@ -22,6 +22,10 @@ Tokens must feed plain CSS today, and later JavaScript and a React Native UI (br
   - `tokens.json` and `index.js` / `index.d.ts`: fully resolved values with typed token names.
 - **Accessibility is enforced in CI:** a test computes WCAG 2.2 contrast for every relevant foreground/background pair in both themes. That covers text at 4.5:1 or above (body text 7:1), and control boundaries and focus indicators at 3:1 or above.
 
+### Palette (amended 2026-12-22)
+
+The palette adds `ink` (cool near-blacks) and `sand` (warm off-whites) for the "+231 Signal" brand proposal. The default themes map `primary`, `focus`, `fg`, `bg` and borders to ink and sand instead of blue and neutral; `accent` and `danger` stay pepper red, and `info` stays blue. The blue and neutral scales remain in the palette, so a consumer can restore the earlier look by overriding semantic tokens (the docs "Theming" page shows how). Every pair is still checked by the contrast test.
+
 ## Consequences
 
 - Adding a semantic colour means adding it to both themes, or the build fails.
