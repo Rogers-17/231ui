@@ -31,8 +31,8 @@ All notable changes to this project are documented here. The format is based on 
 
 - Component reference pages moved from `docs/components/` to the documentation site; the old files point to the new pages.
 - `pnpm version:set` also updates artifact paths in the docs site.
-- Documentation site hosting moved from Cloudflare Pages to Vercel (ADR-0010 amended): response headers now live in `apps/docs/public/vercel.json`, and the manual, approval-gated deploy workflow uses a pinned Vercel CLI.
-- `scripts/serve.mjs` applies the `headers` rules of a `vercel.json` (exact paths and `/prefix/(.*)` only; other patterns fail) and serves `404.html` when the root has one.
+- Documentation site hosting moved from Cloudflare Pages to Vercel (ADR-0010 amended): deployed through Vercel's Git integration (pushes to `main` go to production). `apps/docs/vercel.json` holds the build settings and response headers. The manual deploy workflow is removed.
+- `scripts/serve.mjs` takes an optional config argument and applies the `headers` rules of a `vercel.json` (exact paths and `/prefix/(.*)` only; other patterns fail), serving the root's `404.html` for missing pages. It no longer crashes when files change while it runs.
 - Brand guideline proposal marked as rejected by the project owner; a new direction is pending.
 - Roadmap reprioritized around a client-ready developer preview, a documentation website and a public alpha `v0.1.0-alpha.1`; outstanding blockers listed.
 - Repository development now requires Node.js 22.23.4 or newer (was 22.12), for the planned documentation site toolchain. Package consumers are unaffected.

@@ -62,8 +62,8 @@ Goal: install 231UI in a client project before the npm release. Decision: [ADR-0
 - ✅ Interactive playground (sandboxed, local bundles, nothing stored or sent)
 - ✅ Changelog and contribution pages generated from the repository files
 - ✅ SEO (titles, descriptions, sitemap, canonical URLs) and accessibility (axe-core on every page template)
-- ✅ Deployment configuration (Vercel, `apps/docs/public/vercel.json`) and a manually triggered deploy workflow (no deploy without approval)
-- ⬜ First deploy to `231ui.mohammednrogers.online`: needs a new brand approved in writing (the first proposal was rejected on 2026-12-21), approved landing copy, and the Vercel project, GitHub environment and DNS record set up by the owner
+- ✅ Deployment configuration for Vercel's Git integration (`apps/docs/vercel.json`, Root Directory `apps/docs`; pushes to `main` deploy to production)
+- ⬜ First deploy to `231ui.mohammednrogers.online`: needs a new brand approved in writing (the first proposal was rejected on 2026-12-21), approved landing copy, and the Vercel project, its `DOCS_SITE_URL` variable and the DNS record set up by the owner
 
 ## Milestone 5: General UI components ⬜
 
@@ -135,5 +135,5 @@ All required:
 3. Security and Code of Conduct contact addresses.
 4. Approve a new brand direction (the first proposal was rejected on 2026-12-21).
 5. Whether maintainers may contact LTA, LISGIS and CBL on the project's behalf for data confirmation.
-6. Decided 2026-12-21: the docs site is hosted on Vercel at `231ui.mohammednrogers.online`. Still open: confirm that the Vercel plan and its terms fit 231UI's use, then create the Vercel project (not connected to Git) and the DNS record.
+6. Decided 2026-12-21: the docs site is hosted on Vercel at `231ui.mohammednrogers.online`. Still open: confirm that the Vercel plan and its terms fit 231UI's use, then import the GitHub repository in Vercel (Root Directory `apps/docs`) and add the DNS record.
 7. Which general UI components the client project needs first (orders Milestone 5).

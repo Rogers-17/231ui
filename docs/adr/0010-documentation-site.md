@@ -2,7 +2,7 @@
 
 - Status: Accepted (hosting amended 2026-12-21)
 - Date: 2026-12-19
-- Amended: 2026-12-21. Hosting moved from Cloudflare Pages to Vercel at the project owner's request; response headers moved from `public/_headers` to `public/vercel.json`.
+- Amended: 2026-12-21. Hosting moved from Cloudflare Pages to Vercel, deployed through Vercel's Git integration, at the project owner's request; response headers moved from `public/_headers` to `apps/docs/vercel.json`.
 - Amends: [0002](0002-repository-tooling.md) (the deferred docs site is now adopted)
 
 ## Context
@@ -45,7 +45,7 @@ Astro 7's default Markdown processor (Sätteri) does not run rehype plugins. The
 
 ### Strict Content Security Policy
 
-The site ships a strict CSP in `public/vercel.json`: `script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`, with no `'unsafe-inline'`. To keep it:
+The site ships a strict CSP in `apps/docs/vercel.json`: `script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`, with no `'unsafe-inline'`. To keep it:
 
 - No inline `<script>` or `<style>`, and no `style` attributes. Stylesheets are never inlined (`build.inlineStylesheets: 'never'`, `assetsInlineLimit: 0`).
 - Syntax highlighting uses Shiki at build time with a CSS-variables theme, mapped to `tok-*` classes instead of inline colours. Token colours are tested for 4.5:1 contrast in both themes.
@@ -72,10 +72,18 @@ The playground renders author HTML in an `<iframe sandbox="allow-scripts allow-f
 
 The output in `apps/docs/dist` is plain static files. Vercel is the host, at `https://231ui.mohammednrogers.online` (amended 2026-12-21; Cloudflare Pages was the original choice).
 
-- `public/vercel.json` holds the response headers and the deployment settings: the "Other" framework preset, empty install and build commands (the site is uploaded already built), and `trailingSlash: true` to match Astro's `trailingSlash: 'always'`.
-- `scripts/serve.mjs` applies the same `headers` rules locally, so tests run under the production headers. It supports only exact paths and `/prefix/(.*)` sources and fails on anything else, so local and production headers cannot silently differ.
-- Deploying is a manual, approval-gated workflow (`workflow_dispatch` with the protected `docs-production` environment) that uploads `dist/` with a pinned Vercel CLI. The Vercel project is **not** connected to the Git repository, because Git integration would deploy on every push and bypass the approval gate.
-- Nothing is deployed until the project owner approves it. No Vercel analytics, toolbar or other injected script is enabled (the CSP and the no-telemetry rule forbid them).
+- Vercel's Git integration builds the site from the GitHub repository. The Vercel project's Root Directory is `apps/docs`.
+- `apps/docs/vercel.json` holds the deployment settings and the response headers:
+  - the "Other" framework preset;
+  - install with `pnpm install --frozen-lockfile` at the repository root;
+  - build the docs and the workspace packages they depend on (`pnpm --filter "@231ui-apps/docs..." run build`), then the page-weight check, so a page over budget fails the deploy;
+  - output `dist`;
+  - `trailingSlash: true`, to match Astro's `trailingSlash: 'always'`.
+    The file sits beside the app, not in `public/`, so it is never part of the served output.
+- Pushes to `main` deploy to production. Other branches and pull requests get preview deployments. The project owner chose this over a manually approved workflow (2026-12-21), so what reaches `main` is what goes live. Vercel does not run the test suite before deploying; CI on GitHub does.
+- `DOCS_SITE_URL` is set in Vercel for **Production only**, so preview deployments stay `noindex`.
+- `scripts/serve.mjs` takes the same `vercel.json` as an argument and applies its `headers` rules locally, so tests run under the production headers. It supports only exact paths and `/prefix/(.*)` sources and fails on anything else, so local and production headers cannot silently differ.
+- No Vercel analytics, toolbar or other injected script is enabled (the CSP and the no-telemetry rule forbid them).
 
 Until `DOCS_SITE_URL` is set for a real domain, every page is `noindex` and `robots.txt` disallows crawling.
 
