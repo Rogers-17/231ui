@@ -164,3 +164,23 @@ function findFirst(node, tagName) {
   }
   return null;
 }
+
+/**
+ * Names the disabled checkboxes that Markdown task lists (`- [ ] item`) render,
+ * using the text of their list item, so they are not unlabelled form controls.
+ */
+export const taskListsPlugin = {
+  name: '231ui-task-lists',
+  element: {
+    filter: ['input'],
+    /** @param {Readonly<Element>} node @param {Context} ctx */
+    visit(node, ctx) {
+      if (node.properties?.type !== 'checkbox' || node.properties.ariaLabel) return;
+      const item = ctx.parent(node);
+      if (!item || item.type !== 'element' || item.tagName !== 'li') return;
+      const text = ctx.textContent(item).replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      return { ...node, properties: { ...node.properties, ariaLabel: text } };
+    },
+  },
+};

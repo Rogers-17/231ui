@@ -29,6 +29,7 @@ function documentFor(markup: string, assets: string): string {
     `<html lang="en" data-lr-theme="${escapeAttribute(theme)}">`,
     '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
     `<link rel="stylesheet" href="${assets}/231ui.min.css">`,
+    `<link rel="stylesheet" href="${assets}/base.min.css">`,
     `<script defer src="${assets}/231ui.global.min.js"></script>`,
     '<script defer src="/playground-preview.js"></script>',
     '</head><body class="lr-playground"><main>',
@@ -73,6 +74,8 @@ async function start(): Promise<void> {
     code.value = sourceOf(preset.value);
   }
   root.hidden = false;
+  for (const note of document.querySelectorAll<HTMLElement>('[data-site-no-js]'))
+    note.hidden = true;
   update();
 
   code.addEventListener('input', schedule);

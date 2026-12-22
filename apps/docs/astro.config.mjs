@@ -5,7 +5,12 @@ import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
-import { codeBlocksPlugin, repoLinksPlugin, tablesPlugin } from './src/lib/markdown-plugins.mjs';
+import {
+  codeBlocksPlugin,
+  repoLinksPlugin,
+  tablesPlugin,
+  taskListsPlugin,
+} from './src/lib/markdown-plugins.mjs';
 import { SITE_URL } from './src/lib/site-url.mjs';
 
 export default defineConfig({
@@ -17,7 +22,9 @@ export default defineConfig({
   devToolbar: { enabled: false },
   markdown: {
     syntaxHighlight: false,
-    processor: satteri({ hastPlugins: [repoLinksPlugin, codeBlocksPlugin, tablesPlugin] }),
+    processor: satteri({
+      hastPlugins: [repoLinksPlugin, codeBlocksPlugin, tablesPlugin, taskListsPlugin],
+    }),
   },
   integrations: [mdx(), sitemap()],
   vite: {

@@ -49,7 +49,11 @@ test.describe('examples', () => {
     await button.click();
     await expect(button).toHaveText('Copied');
     await expect(page.locator('#site-status')).toHaveText('Copied to clipboard');
-    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    // The Windows clipboard turns \n into \r\n; the site copies \n.
+    const copied = (await page.evaluate(() => navigator.clipboard.readText())).replace(
+      /\r\n/g,
+      '\n',
+    );
     expect(copied).toBe(readFileSync(join(EXAMPLES, 'phone-input/basic.html'), 'utf8'));
   });
 });
@@ -57,14 +61,14 @@ test.describe('examples', () => {
 test.describe('theme', () => {
   test('persists the chosen theme and returns to auto', async ({ page }) => {
     await page.goto('/docs/theming/');
-    const select = page.getByLabel('Theme');
+    const select = page.getByRole('combobox', { name: 'Theme', exact: true });
     if (isMobile(page)) await expect(select).toBeVisible();
     await select.selectOption('dark');
     await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'dark');
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'dark');
-    await expect(page.getByLabel('Theme')).toHaveValue('dark');
-    await page.getByLabel('Theme').selectOption('auto');
+    await expect(select).toHaveValue('dark');
+    await select.selectOption('auto');
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'auto');
     expect(await page.evaluate(() => localStorage.getItem('231ui-docs-theme'))).toBeNull();
@@ -175,6 +179,8 @@ test.describe('playground', () => {
 test.describe('layout', () => {
   test('no page scrolls horizontally at 320 px', async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'layout width checked once');
+    // Visits every page: allow three times the default timeout under parallel load.
+    test.slow();
     await page.setViewportSize({ width: 320, height: 800 });
     for (const path of PAGES) {
       await page.goto(path);
@@ -197,6 +203,8 @@ test.describe('layout', () => {
   });
 
   test('pages load without console errors or CSP violations', async ({ page }) => {
+    // Waits for network idle on five pages: allow three times the default timeout.
+    test.slow();
     const errors: string[] = [];
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());

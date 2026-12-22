@@ -88,6 +88,9 @@ async function run(term: string): Promise<void> {
 }
 
 if (form && input) {
+  // The script runs: hide the "needs JavaScript" message.
+  for (const note of document.querySelectorAll<HTMLElement>('[data-site-no-js]'))
+    note.hidden = true;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     window.clearTimeout(timer);

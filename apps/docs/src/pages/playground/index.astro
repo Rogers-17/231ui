@@ -70,12 +70,11 @@ const assets = `/assets/231ui/${VERSION}`;
         hidden
       ></output>
     </div>
-    <noscript>
-      <p>
-        The playground needs JavaScript. Every <a href="/docs/components/">component page</a> has
-        live examples with copyable code that work without it.
-      </p>
-    </noscript>
+    <!-- Visible until the playground script runs: also covers a script that fails to load. -->
+    <p data-site-no-js>
+      The playground needs JavaScript. Every <a href="/docs/components/">component page</a> has live
+      examples with copyable code that work without it.
+    </p>
   </main>
 </BaseLayout>
 

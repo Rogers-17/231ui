@@ -27,14 +27,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </form>
       <p role="status" aria-live="polite" data-site-search-status></p>
       <ol class="site-search__results" data-site-search-results></ol>
-      <noscript>
-        <p>
-          Search needs JavaScript. Without it, browse <a href="/docs/components/">all components</a>
-          , the
-          <a href="/docs/getting-started/">getting started guide</a> or the{' '}
-          <a href="/docs/decisions/">decisions</a>.
-        </p>
-      </noscript>
+      <!-- Visible until the search script runs: also covers a script that fails to load. -->
+      <p data-site-no-js>
+        Search needs JavaScript. Without it, browse <a href="/docs/components/">all components</a>,
+        the
+        <a href="/docs/getting-started/">getting started guide</a> or the{' '}
+        <a href="/docs/decisions/">decisions</a>.
+      </p>
     </div>
   </main>
 </BaseLayout>

@@ -7,6 +7,8 @@ import { REPO_ROOT } from '../../../../lib/routes.mjs';
 
 const FILES = {
   '231ui.min.css': { path: 'packages/css/dist/231ui.min.css', type: 'text/css; charset=utf-8' },
+  // Opt-in base styles: the preview page gets the theme's background and text colour.
+  'base.min.css': { path: 'packages/css/dist/base.min.css', type: 'text/css; charset=utf-8' },
   '231ui.global.min.js': {
     path: 'packages/web/dist/browser/231ui.global.min.js',
     type: 'text/javascript; charset=utf-8',
