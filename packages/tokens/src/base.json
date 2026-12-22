@@ -2,7 +2,7 @@
   "color": {
     "$type": "color",
     "blue": {
-      "$description": "Atlantic blue: primary brand hue.",
+      "$description": "Atlantic blue: information. (Primary brand hue until the +231 Signal identity.)",
       "50": { "$value": "#EEF3FC" },
       "100": { "$value": "#D9E4F7" },
       "200": { "$value": "#B3C8EF" },
@@ -16,7 +16,7 @@
       "950": { "$value": "#0B1830" }
     },
     "red": {
-      "$description": "Pepper Coast red: accent and danger hue.",
+      "$description": "Pepper red: the brand's signature accent, and danger.",
       "50": { "$value": "#FDF0F0" },
       "100": { "$value": "#FADADA" },
       "200": { "$value": "#F3B1B1" },
@@ -47,6 +47,28 @@
       "600": { "$value": "#9A5F00" },
       "700": { "$value": "#7A4700" },
       "900": { "$value": "#3D2600" }
+    },
+    "ink": {
+      "$description": "Ink: the brand's near-black. Text, primary actions and dark surfaces.",
+      "50": { "$value": "#F7F7F8" },
+      "100": { "$value": "#EEEFF1" },
+      "200": { "$value": "#DFE1E5" },
+      "300": { "$value": "#C5C9CF" },
+      "400": { "$value": "#9AA0A9" },
+      "500": { "$value": "#6B717B" },
+      "600": { "$value": "#4A4F58" },
+      "700": { "$value": "#33373F" },
+      "800": { "$value": "#22252C" },
+      "900": { "$value": "#15171C" },
+      "950": { "$value": "#0B0C0F" }
+    },
+    "sand": {
+      "$description": "Sand: warm paper. Page backgrounds and section bands.",
+      "50": { "$value": "#FBF8F3" },
+      "100": { "$value": "#F5EFE5" },
+      "200": { "$value": "#EADFCC" },
+      "300": { "$value": "#DCCBAE" },
+      "400": { "$value": "#C7AF88" }
     },
     "neutral": {
       "0": { "$value": "#FFFFFF" },

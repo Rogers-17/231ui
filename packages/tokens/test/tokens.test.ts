@@ -116,7 +116,7 @@ describe('token pipeline', () => {
 
   it('generates CSS with live var() references and every theme selector', () => {
     const css: string = buildCss(sources, '/* test */');
-    expect(css).toContain('--lr-color-primary: var(--lr-color-blue-700);');
+    expect(css).toContain('--lr-color-primary: var(--lr-color-ink-900);');
     expect(css).toContain('--lr-space-4: 1rem;');
     expect(css).toContain('[data-lr-theme="dark"]');
     expect(css).toContain('@media (prefers-color-scheme: dark)');
