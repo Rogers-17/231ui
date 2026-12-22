@@ -1,16 +1,26 @@
-# 231UI brand guidelines (proposal)
+# 231UI brand guidelines: "+231 Signal" (proposal)
 
-> **Status: REJECTED by the project owner on 2026-12-21** (too bland, no clear identity). Kept for reference until a new brand direction is approved. Do not use it for a public launch, and do not register or print any assets from it.
+> **Status: PROPOSAL, 2026-12-22. Not approved.** This replaces the first proposal, which the project owner rejected on 2026-12-21 as too bland, with no clear identity and a weak logo. Nothing here is final until the project owner approves it in writing, with a date, and the decision is logged. Until then, do not register, print or launch with these assets.
 
-## 1. Name and positioning
+## 1. The idea
 
-- **Name:** 231UI, written with uppercase `UI` and no space. In code and package names it is lowercase: `231ui`, `@231ui/core`.
-- **Meaning:** `+231` is Liberia's international calling code, so the name is instantly recognizable to Liberians without using national symbols.
+`+231` is the first thing every Liberian phone number shares. 231UI's identity is built on that dial code and on the **signal**: the bars on every phone, the thing that decides whether a page loads at all.
+
+- **Precise like a developer tool:** near-black ink, hairline rules, a monospace voice for labels, and nothing decorative that costs bytes.
+- **Warm like home:** sand-toned paper instead of clinical white, and one pepper-red accent that carries the energy.
+- **Honest about conditions:** the signal bars are a reminder that slow, expensive data is normal, not an edge case.
+
+The identity never uses the Liberian flag, the lone star, the coat of arms or the seal (see §4).
+
+## 2. Name and positioning
+
+- **Name:** 231UI, with uppercase `UI` and no space. In code and package names it's lowercase: `231ui`, `@231ui/core`.
+- **Meaning:** `+231` is Liberia's international calling code.
 - **Tagline:** _Built for Liberia. Designed for everyone._
 - **One-line description:** An open-source design system and toolkit for building fast, accessible Liberian web apps.
-- **Do not claim** to be "Liberia's first UI library" or imply government endorsement; neither is verified.
+- **Don't claim** to be "Liberia's first UI library" or imply government endorsement. Neither is verified.
 
-## 2. Voice
+## 3. Voice
 
 | We are                        | So we write                                                                                                  |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -19,98 +29,140 @@
 | **Respectful of constraints** | Assume slow, expensive data and older phones are normal, not edge cases.                                     |
 | **Local, not parochial**      | Use Liberian examples (counties, L$, +231) while keeping the system useful elsewhere.                        |
 
-UI copy guidelines:
+UI copy:
 
 - Errors say what to do: "Enter a 9-digit Liberian number", not "Invalid input".
 - Use sentence case for labels and buttons ("Register", "Phone number").
 - Show money with its currency every time: L$1,500.00, never $1,500.00.
 - Never put real people's phone numbers in examples. Use illustrative numbers such as `0770 123 456`.
 
-## 3. Logo concepts
+## 4. Logo system
 
-See [logo-concepts.svg](logo-concepts.svg). These are sketches rendered with system fonts; a final logo would be drawn as outlined paths.
+Files are in [`logo/`](logo/). The overview, with clear space and minimum sizes, is in [`logo-sheet.svg`](logo-sheet.svg). Every file is drawn as outlined paths from Geist, so it looks the same on machines without the font.
 
-- **Concept A, "Tile":** "231" in white on an Atlantic Blue rounded square, with three thin alternating stripes along the base. The stripes echo, without reproducing, the striped flag. Works as a favicon at 16 px with the stripes dropped.
-- **Concept B, "Wordmark":** "231" in Atlantic Blue, bold, followed by "UI" in Pepper Coast Red, with a short underline bar. For docs headers and READMEs.
+| Asset                                                                                 | Use                                         | Minimum size |
+| ------------------------------------------------------------------------------------- | ------------------------------------------- | ------------ |
+| **Symbol** ([light](logo/231ui-symbol.svg), [dark](logo/231ui-symbol-dark.svg))       | App icons, avatars, social cards            | 24 px        |
+| **Wordmark** ([light](logo/231ui-wordmark.svg), [dark](logo/231ui-wordmark-dark.svg)) | Docs header, README, slides                 | 96 px wide   |
+| **Favicon** ([svg](logo/231ui-favicon.svg))                                           | Browser tabs, 16 to 32 px                   | 16 px        |
+| **One colour** ([ink](logo/231ui-mono-ink.svg), [white](logo/231ui-mono-white.svg))   | Print, embossing, single-colour backgrounds | 96 px wide   |
 
-Usage rules:
+Anatomy:
 
-- Do **not** use the Liberian flag, coat of arms, seal or lone-star emblem as or within the logo. National symbols may carry legal restrictions on commercial use and would imply official status.
-- Minimum size: 16 px (Tile), 80 px wide (Wordmark). Keep clear space equal to the height of the "2" on all sides.
-- On dark backgrounds, use the Tile, or the Wordmark in Blue 300 and Red 300.
-- Do not stretch, rotate, recolour outside the palette, or add effects.
-
-## 4. Colour
-
-Palette names nod to Liberia's coast and landscape. All values live in [`@231ui/tokens`](../../packages/tokens/src/base.json).
-
-| Name                 | Role                           | Key value                            |
-| -------------------- | ------------------------------ | ------------------------------------ |
-| **Atlantic Blue**    | Primary: actions, links, focus | `#1A3D85` (blue-700)                 |
-| **Pepper Coast Red** | Accent and danger              | `#A82425` (red-600)                  |
-| **Palm Green**       | Success                        | `#176238` (green-700)                |
-| **Amber**            | Warning                        | `#7A4700` (amber-700)                |
-| **Neutral**          | Text, surfaces, borders        | `#1A1E25` (neutral-900) to `#FFFFFF` |
-
-Each hue has a scale (50–900/950) for tints and dark-mode use.
-
-### Semantic roles and measured contrast
-
-Components use semantic tokens, never raw palette values. Contrast is computed by the token test suite (WCAG 2.2); figures below are from that computation.
-
-| Pair                                          | Light  | Dark   | Requirement           |
-| --------------------------------------------- | ------ | ------ | --------------------- |
-| Body text on page (`fg` / `bg`)               | 16.7:1 | 17.7:1 | 4.5:1 (we target 7:1) |
-| Secondary text (`fg-muted` / `bg`)            | 6.9:1  | 7.3:1  | 4.5:1                 |
-| Button text (`on-primary` / `primary`)        | 10.2:1 | 7.6:1  | 4.5:1                 |
-| Links (`primary` / `bg`)                      | 10.2:1 | 7.6:1  | 4.5:1                 |
-| Error text (`danger` / `surface`)             | 7.1:1  | 6.3:1  | 4.5:1                 |
-| Success text (`success` / `surface`)          | 7.4:1  | 9.0:1  | 4.5:1                 |
-| Warning text (`warning` / `surface`)          | 7.7:1  | 10.2:1 | 4.5:1                 |
-| Control borders (`border-strong` / `surface`) | 4.5:1  | 3.7:1  | 3:1                   |
-| Focus ring (`focus` / `bg`)                   | 8.2:1  | 7.6:1  | 3:1                   |
+- **The plus.** A thin, typographic pepper-red "+" set inline before "231", so the mark always reads as a dial code. It is the signature: the one element that is always red.
+- **231.** Geist Bold with tight tracking (−0.045 em).
+- **UI.** Geist Medium in a softer ink, so "231" leads.
+- **Signal bars.** Three ascending bars, like a phone's signal meter.
+- **Symbol:** an ink tile (corner radius 22% of its side), with the signal bars top-right and "+231" along the bottom, like a phone's status bar.
+- **Favicon:** the tile with the signal bars and a small plus, because "231" is unreadable at 16 px.
+- **Never** show the red plus alone, thick or centred on a tile. It would read as a red cross, a protected emblem that also suggests medical services.
 
 Rules:
 
-- Never convey meaning with colour alone; pair it with text or an icon.
-- Red is reserved for errors and destructive actions in UI. Use it as decoration only in brand graphics.
-- `border` (light grey) is for decorative dividers only. Form controls use `border-strong`.
+- **Clear space:** at least the height of the plus on every side.
+- Don't use the Liberian flag, lone star, coat of arms or seal in or near the logo. National symbols may carry legal restrictions and would imply official status.
+- Don't recolour the plus in anything but pepper red, except in the one-colour versions.
+- Don't stretch, rotate, outline, add shadows, or set "231UI" in another typeface next to the mark.
+- On photos or busy backgrounds, use the symbol, not the wordmark.
 
-## 5. Typography
+## 5. Colour
 
-- **System fonts only:** `system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif`. Zero font downloads keep pages fast on 2G/3G and avoid layout shift. A brand typeface, if ever adopted, would be for the logo and marketing pages only.
-- **Scale** (rem): 0.75 · 0.875 · **1** · 1.125 · 1.25 · 1.5 · 1.875 · 2.25.
-- **Form controls are never below 1 rem (16 px)**, which prevents iOS zoom-on-focus.
-- **Weights:** 400 body, 500 emphasis, 600 labels and buttons, 700 headings.
-- **Line height:** 1.5 body, 1.25 headings and controls.
-- **Numbers:** tabular figures (`lr-input--numeric`) for phone numbers, amounts and codes.
+Three brand colours, plus functional colours for states. All values live in [`@231ui/tokens`](../../packages/tokens/src/base.json). Components use semantic tokens, never palette values.
 
-## 6. Space, size, radius, elevation
+| Name           | Role                                                   | Key values                                                     |
+| -------------- | ------------------------------------------------------ | -------------------------------------------------------------- |
+| **Ink**        | Text, primary buttons, dark surfaces, focus            | `#15171C` (ink-900), `#0B0C0F` (ink-950)                       |
+| **Sand**       | Page backgrounds and section bands; text in dark theme | `#FBF8F3` (sand-50), `#F5EFE5` (sand-100)                      |
+| **Pepper red** | The plus, accents, kickers; also danger in UI          | `#A82425` (red-600), `#C8302F` (red-500, graphics on ink only) |
+| Atlantic blue  | Information messages                                   | `#1A3D85` (blue-700)                                           |
+| Palm green     | Success                                                | `#176238` (green-700)                                          |
+| Amber          | Warning                                                | `#7A4700` (amber-700)                                          |
 
-- **Spacing:** 4 px grid (`--lr-space-1` = 0.25 rem … `--lr-space-16` = 4 rem).
-- **Touch targets:** default control height 44 px (`--lr-control-height-md`); 36 px small; 52 px large.
-- **Radius:** 4 px (sm), **6 px (md, default)**, 10 px (lg), pill (full). Friendly but not playful.
-- **Elevation:** two soft shadows only (`sm`, `md`). Prefer borders and background tints, which survive low-quality screens and forced-colours mode better.
+Proportions on any screen: mostly sand and ink, with **one** red moment per view. Red is loud on purpose. Used everywhere, it stops meaning anything.
 
-## 7. Iconography
+### Semantic roles and measured contrast
 
-- No icon font and no icon dependency in the core. Components that need an icon (such as the select arrow) inline a tiny SVG.
-- Recommended set for applications: [Lucide](https://lucide.dev) (ISC license). Import icons individually; never load a full sprite on slow connections. Verify the license in each release before bundling any icon.
-- Icons accompany text labels. Icon-only buttons need an accessible name.
+Computed from the tokens with the WCAG 2.2 formula. The token test suite fails the build if any pair drops below its requirement.
 
-## 8. Motion
+| Pair                                          | Light  | Dark   | Requirement           |
+| --------------------------------------------- | ------ | ------ | --------------------- |
+| Body text on page (`fg` / `bg`)               | 16.9:1 | 18.5:1 | 4.5:1 (we target 7:1) |
+| Secondary text (`fg-muted` / `bg`)            | 7.8:1  | 7.4:1  | 4.5:1                 |
+| Button text (`on-primary` / `primary`)        | 17.9:1 | 18.5:1 | 4.5:1                 |
+| Links (`primary` / `bg`)                      | 16.9:1 | 18.5:1 | 4.5:1                 |
+| Accent (`accent` / `bg`)                      | 6.7:1  | 7.4:1  | 4.5:1                 |
+| Error text (`danger` / `surface`)             | 7.1:1  | 6.7:1  | 4.5:1                 |
+| Success text (`success` / `surface`)          | 7.4:1  | 9.7:1  | 4.5:1                 |
+| Warning text (`warning` / `surface`)          | 7.7:1  | 10.9:1 | 4.5:1                 |
+| Info text (`info` / `surface`)                | 10.2:1 | 7.2:1  | 4.5:1                 |
+| Control borders (`border-strong` / `surface`) | 4.9:1  | 3.6:1  | 3:1                   |
+| Focus ring (`focus` / `bg`)                   | 16.9:1 | 18.5:1 | 3:1                   |
 
-- Short and functional: 120 ms for state changes, 200 ms for larger transitions, standard easing `cubic-bezier(0.2, 0, 0, 1)`.
+Rules:
+
+- Never convey meaning with colour alone. Pair it with text or an icon.
+- In product UI, red means error or destructive action. Brand red (the plus, kickers) appears only in brand graphics and the docs site's decorative accents, never on form controls.
+- Links are ink, so they are **always underlined**.
+- `border` (sand) is for decorative rules only. Form controls use `border-strong`.
+- To keep the previous blue look, override one token: `--lr-color-primary: var(--lr-color-blue-700)` (see the theming guide).
+
+## 6. Typography
+
+| Context                                | Typeface                                                                                      |
+| -------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Brand assets, docs site, slides        | **Geist** and **Geist Mono** by Vercel (SIL Open Font License 1.1), self-hosted, Latin subset |
+| The 231UI library (apps built with it) | **System fonts**: `system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", …`              |
+
+The library stays on system fonts because every app using 231UI would otherwise make its users download a font, on networks where every kilobyte costs money. Apps can opt in to Geist through the `--lr-font-family-sans` token.
+
+- **Display** (`+231`, landing headlines): Geist Bold, tracking −0.05 em, line height 1.0 to 1.1.
+- **Headings:** Geist SemiBold, tracking −0.03 em (H1) to −0.015 em (H3).
+- **Body:** Geist Regular at 16 px, line height 1.6, max 70 characters per line.
+- **Kickers and labels:** Geist Mono, 12 px, uppercase, tracking +0.08 em, often preceded by a short red bar (`01 — PRINCIPLES`).
+- **Code, numbers and dial codes:** Geist Mono, with tabular figures.
+- **Library scale** (rem): 0.75 · 0.875 · **1** · 1.125 · 1.25 · 1.5 · 1.875 · 2.25. Form controls are never below 1 rem (16 px), which prevents iOS zoom on focus.
+
+## 7. The signal motif
+
+Three ascending bars, in the ratio 1 : 1.9 : 2.8.
+
+- **Use** it as a divider under display type, a section marker, or a loading or strength indicator in brand graphics.
+- **Colour:** ink on sand, sand on ink. Red only in the logo's plus.
+- **Never** turn the bars horizontal in red, white and blue, or add a star. That reads as the flag.
+- In motion, the bars grow from left to right once (600 ms), and stay static under reduced motion.
+
+## 8. Layout and space
+
+- **Grid:** 4 px base (`--lr-space-1` = 0.25 rem … `--lr-space-16` = 4 rem).
+- **Sections** alternate sand-50 and sand-100 bands, with generous vertical padding (48 to 96 px).
+- **Rules over shadows:** hairline borders separate content. Shadows are reserved for floating things (menus, dialogs).
+- **Radius:** 4 px (sm), **6 px (md, default)**, 10 px (lg), pill (full). Tiles and logos use 22%.
+- **Touch targets:** 44 px by default (`--lr-control-height-md`).
+
+## 9. Motion
+
+- Short and functional: 120 ms for state changes, 200 ms for larger transitions, easing `cubic-bezier(0.2, 0, 0, 1)`.
+- One signature motion: the signal bars growing in.
 - All motion is removed under `prefers-reduced-motion: reduce`.
 
-## 9. Themes
+## 10. Iconography
 
-- Light is the default. Dark and OS-following themes are opt-in with `data-lr-theme="dark"` or `"auto"` (see [ADR-0003](../adr/0003-css-architecture-and-browser-baseline.md)).
-- Customize by overriding semantic custom properties, for example `--lr-color-primary`, after loading `231ui.css`.
+- No icon font and no icon dependency in the core. Components that need an icon inline a tiny SVG.
+- Recommended set for applications: [Lucide](https://lucide.dev) (ISC license), imported icon by icon.
+- Icons accompany text labels. Icon-only buttons need an accessible name.
 
-## 10. Open questions for approval
+## 11. Imagery
 
-1. Approve or replace the name usage, tagline and palette names.
-2. Choose a logo direction (A, B, both, or neither), then commission a final vector drawing.
-3. Confirm whether "231UI" needs trademark clearance before public launch.
-4. Decide whether to engage Liberian designers for a community review of the palette and logo.
+None by default. Type, the dial code and the signal motif carry the brand, at zero image bytes. If photography is ever used, it shows real Liberian places and people, with documented consent, never stock "Africa" imagery.
+
+## 12. Themes
+
+- Light (sand and ink) is the default. Dark (ink and sand) and OS-following themes are opt-in with `data-lr-theme="dark"` or `"auto"` ([ADR-0003](../adr/0003-css-architecture-and-browser-baseline.md)).
+- Customize by overriding semantic custom properties after loading `231ui.css`.
+
+## 13. Open questions for approval
+
+1. Approve the "+231 Signal" direction, palette and logo system, or request changes.
+2. Confirm the default library theme change (blue to ink primary). It affects every app using 231UI.
+3. Confirm whether "231UI" and the logo need trademark clearance before public launch.
+4. Decide whether to engage Liberian designers for a community review.
