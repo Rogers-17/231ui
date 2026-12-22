@@ -60,19 +60,25 @@ test.describe('built site', () => {
     }
   });
 
-  test('ships a strict Content Security Policy', () => {
+  test('ships a strict Content Security Policy in the Vercel config', () => {
     interface HeaderRule {
       source: string;
       headers: { key: string; value: string }[];
     }
-    const config = JSON.parse(readFileSync(join(DIST, 'vercel.json'), 'utf8')) as {
+    const config = JSON.parse(readFileSync(join(DIST, '..', 'vercel.json'), 'utf8')) as {
+      outputDirectory: string;
+      trailingSlash: boolean;
       headers: HeaderRule[];
     };
     const valueOf = (source: string, key: string): string =>
       config.headers.find((rule) => rule.source === source)?.headers.find((h) => h.key === key)
         ?.value ?? '';
 
+    // The config lives beside the app, not in the deployed output.
     expect(existsSync(join(DIST, '_headers'))).toBe(false);
+    expect(existsSync(join(DIST, 'vercel.json'))).toBe(false);
+    expect(config.outputDirectory).toBe('dist');
+    expect(config.trailingSlash, "matches Astro's trailingSlash: 'always'").toBe(true);
     const csp = valueOf('/(.*)', 'Content-Security-Policy');
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("frame-ancestors 'none'");

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 // Documentation site tests (ADR-0010) against the built site in apps/docs/dist,
-// served with the production headers from apps/docs/public/vercel.json (strict CSP).
+// served with the production headers from apps/docs/vercel.json (strict CSP).
 // Run `pnpm build` (or `pnpm --filter @231ui-apps/docs build`) first.
 const PORT = 4232;
 
@@ -42,7 +42,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `node scripts/serve.mjs ${PORT} apps/docs/dist`,
+    command: `node scripts/serve.mjs ${PORT} apps/docs/dist apps/docs/vercel.json`,
     url: `http://127.0.0.1:${PORT}/`,
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
