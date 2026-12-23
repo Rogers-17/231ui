@@ -1,16 +1,33 @@
 ---
-// The "+231 Signal" signal bars (docs/brand/guidelines.md §7), PROPOSAL, not approved.
-// Decorative: in the header, the link's visible text "231UI" is its accessible name
-// (WCAG 2.5.3). Coloured with currentColor, so CSS sets it from semantic tokens and
-// forced-colours mode keeps it visible.
+// The 231UI mark, "Caret" brand proposal v3 (docs/brand/guidelines.md), not approved:
+// an input field with a text caret. Decorative: the link around it carries the
+// visible name "231UI" (WCAG 2.5.3). The field uses currentColor and the caret
+// the accent, so forced-colours mode keeps both visible.
 interface Props {
   class?: string;
+  /** Blink the caret (header only; never under reduced motion, see site.css). */
+  blink?: boolean;
 }
-const { class: className = 'site-logo' } = Astro.props;
+const { class: className = 'site-logo', blink = false } = Astro.props;
 ---
 
-<svg class={className} viewBox="0 0 22 20" aria-hidden="true" focusable="false">
-  <rect class="site-signal__bar" x="0" y="13" width="5" height="7" fill="currentColor"></rect>
-  <rect class="site-signal__bar" x="8.5" y="6.7" width="5" height="13.3" fill="currentColor"></rect>
-  <rect class="site-signal__bar" x="17" y="0.4" width="5" height="19.6" fill="currentColor"></rect>
+<svg class={className} viewBox="0 0 30 22" aria-hidden="true" focusable="false">
+  <rect
+    x="1"
+    y="1"
+    width="28"
+    height="20"
+    rx="6"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+  ></rect>
+  <rect
+    class={blink ? 'site-logo__caret site-logo__caret--blink' : 'site-logo__caret'}
+    x="8.5"
+    y="5.5"
+    width="2.25"
+    height="11"
+    rx="1.1"
+  ></rect>
 </svg>

@@ -3,7 +3,7 @@
 - Status: Accepted (hosting amended 2026-12-21)
 - Date: 2026-12-19
 - Amended: 2026-12-21. Hosting moved from Cloudflare Pages to Vercel, deployed through Vercel's Git integration, at the project owner's request; response headers moved from `public/_headers` to `apps/docs/vercel.json`.
-- Amended: 2026-12-22. The site (not the library) uses the Geist and Geist Mono web fonts, self-hosted, for the "+231 Signal" brand proposal; page budgets now count fonts and rise to 90 KB (landing) and 100 KB (other pages).
+- Amended: 2026-12-22. The site (not the library) uses the Geist and Geist Mono web fonts, self-hosted, for the "Caret" brand proposal; page budgets now count fonts and rise to 90 KB (landing) and 100 KB (other pages). The site opens in the dark theme, and the landing page has a live decoder built on `@231ui/core` (see "Landing decoder"). The header is sticky; below 1024 px it collapses to a hamburger menu (a native `<details>`, so it works without JavaScript) that also holds the theme select.
 - Amends: [0002](0002-repository-tooling.md) (the deferred docs site is now adopted)
 
 ## Context
@@ -72,6 +72,10 @@ The playground renders author HTML in an `<iframe sandbox="allow-scripts allow-f
 ### Fonts
 
 The site is set in Geist and Geist Mono (SIL Open Font License 1.1, by Vercel), self-hosted from `apps/docs/public/fonts/` as Latin-subset variable `.woff2` files with `font-display: swap` and metric-matched local fallbacks, so text shows at once and barely shifts when the font arrives. No font is requested from a third party, and the CSP stays `font-src 'self'`. The library packages still ship no fonts: `@231ui/css` uses the system font stack, and the site overrides `--lr-font-family-sans` and `--lr-font-family-mono` for itself only.
+
+### Landing decoder
+
+The landing page's demo (`src/components/Decoder.astro`, `src/scripts/decoder.ts`) reads a phone number, an amount or a county with `@231ui/core` and labels each part. It is rendered at build time in its finished state, so it reads correctly without JavaScript. The script only draws what core returns: no validation logic lives in the site, the LTA allocation holder is never shown, and nothing typed is stored or sent. Its status line is a polite live region that updates once typing pauses; the digit slots and brackets are decorative. Reduced motion skips the self-typing intro.
 
 ### Hosting
 

@@ -12,6 +12,8 @@ test.describe('docs accessibility (axe-core)', () => {
   for (const theme of THEMES) {
     for (const path of PAGES) {
       test(`${path} (${theme})`, async ({ page }) => {
+        // Example pages run axe twice (before and after errors show): allow for that.
+        if (EXAMPLE_PAGES.includes(path)) test.slow();
         await useTheme(page, theme);
         await page.goto(path);
         await expect(page.locator('html')).toHaveAttribute('data-lr-theme', theme);

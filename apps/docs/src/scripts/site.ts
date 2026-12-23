@@ -1,4 +1,4 @@
-// Site behaviour (ADR-0010): theme select, copy buttons, the "/" search
+// Site behaviour (ADR-0010): theme select, menu, copy buttons, the "/" search
 // shortcut and the output of example forms. No dependencies; everything is an
 // enhancement of HTML that already works.
 
@@ -15,20 +15,46 @@ function announce(message: string): void {
 }
 
 function setupTheme(): void {
-  const wrapper = document.querySelector<HTMLElement>('[data-site-theme]');
-  const select = wrapper?.querySelector('select');
-  if (!wrapper || !select) return;
+  // One select sits in the header bar (wide screens), one in the menu sheet
+  // (narrow screens); they share the same value.
+  const wrappers = [...document.querySelectorAll<HTMLElement>('[data-site-theme]')];
+  const selects = wrappers.flatMap((wrapper) => {
+    const select = wrapper.querySelector('select');
+    return select ? [select] : [];
+  });
+  if (selects.length === 0) return;
   const current = document.documentElement.getAttribute('data-lr-theme');
-  select.value = current === 'light' || current === 'dark' ? current : 'auto';
-  wrapper.hidden = false;
-  select.addEventListener('change', () => {
-    const value = select.value === 'light' || select.value === 'dark' ? select.value : 'auto';
-    document.documentElement.setAttribute('data-lr-theme', value);
-    try {
-      if (value === 'auto') localStorage.removeItem(THEME_KEY);
-      else localStorage.setItem(THEME_KEY, value);
-    } catch {
-      // Storage blocked: the choice lasts for this page only.
+  const initial = current === 'light' || current === 'auto' ? current : 'dark';
+  for (const wrapper of wrappers) wrapper.hidden = false;
+  for (const select of selects) {
+    select.value = initial;
+    select.addEventListener('change', () => {
+      const value = select.value === 'light' || select.value === 'auto' ? select.value : 'dark';
+      for (const other of selects) other.value = value;
+      document.documentElement.setAttribute('data-lr-theme', value);
+      try {
+        // Dark is the site default, so it is not stored.
+        if (value === 'dark') localStorage.removeItem(THEME_KEY);
+        else localStorage.setItem(THEME_KEY, value);
+      } catch {
+        // Storage blocked: the choice lasts for this page only.
+      }
+    });
+  }
+}
+
+/** The menu is a native <details>; this adds Escape and click-outside to close it. */
+function setupMenu(): void {
+  const menu = document.querySelector<HTMLDetailsElement>('[data-site-menu]');
+  if (!menu) return;
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+  document.addEventListener('click', (event) => {
+    if (menu.open && event.target instanceof Node && !menu.contains(event.target)) {
+      menu.open = false;
     }
   });
 }
@@ -106,6 +132,7 @@ function setupExampleForms(): void {
 }
 
 setupTheme();
+setupMenu();
 setupCopy();
 setupSearchShortcut();
 setupExampleForms();

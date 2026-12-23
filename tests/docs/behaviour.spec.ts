@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { EXAMPLE_PAGES, EXAMPLES, PAGES, waitForElements } from './site';
 
 const isMobile = (page: Page): boolean => (page.viewportSize()?.width ?? 1280) < 768;
@@ -58,19 +58,30 @@ test.describe('examples', () => {
   });
 });
 
+/** The hamburger button: a <summary> whose name is visually hidden text. */
+const menuButton = (page: Page): Locator => page.locator('summary.site-menu__summary');
+
 test.describe('theme', () => {
-  test('persists the chosen theme and returns to auto', async ({ page }) => {
+  test('starts dark, persists the chosen theme and returns to dark', async ({ page }) => {
     await page.goto('/docs/theming/');
     const select = page.getByRole('combobox', { name: 'Theme', exact: true });
-    if (isMobile(page)) await expect(select).toBeVisible();
-    await select.selectOption('dark');
-    await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'dark');
-    await page.reload();
+    // On narrow screens the theme select lives in the hamburger menu.
+    const reveal = async (): Promise<void> => {
+      if (isMobile(page)) await menuButton(page).click();
+      await expect(select).toBeVisible();
+    };
+    await reveal();
     await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'dark');
     await expect(select).toHaveValue('dark');
-    await select.selectOption('auto');
+    await select.selectOption('light');
+    await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'light');
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'auto');
+    await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'light');
+    await reveal();
+    await expect(select).toHaveValue('light');
+    await select.selectOption('dark');
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'dark');
     expect(await page.evaluate(() => localStorage.getItem('231ui-docs-theme'))).toBeNull();
   });
 });
@@ -102,10 +113,18 @@ test.describe('navigation', () => {
     test.skip(!isMobile(page), 'mobile layout only');
     await page.goto('/docs/getting-started/');
     await expect(page.getByRole('navigation', { name: 'Main', exact: true })).toBeHidden();
-    await page.getByText('Menu', { exact: true }).click();
+    await expect(menuButton(page)).toHaveAccessibleName('Menu');
+    await menuButton(page).click();
     const menu = page.getByRole('navigation', { name: 'Main menu' });
     await expect(menu.getByRole('link', { name: 'Playground' })).toBeVisible();
-    await page.getByText('Menu', { exact: true }).click();
+    await menuButton(page).click();
+    await expect(menu).toBeHidden();
+    await menuButton(page).click();
+    await page.keyboard.press('Escape');
+    await expect(menu).toBeHidden();
+    await menuButton(page).click();
+    // A click outside the sheet (the page margin, bottom left) closes it.
+    await page.mouse.click(4, (page.viewportSize()?.height ?? 600) - 4);
     await expect(menu).toBeHidden();
     await page.getByText('Docs menu').click();
     await expect(
@@ -221,5 +240,62 @@ test.describe('layout', () => {
       await page.waitForLoadState('networkidle');
     }
     expect(errors).toEqual([]);
+  });
+});
+
+test.describe('landing decoder', () => {
+  test('reads a phone number, an amount and a county with @231ui/core', async ({ page }) => {
+    // Many steps, each waiting for the status line to settle after typing pauses.
+    test.slow();
+    await page.goto('/');
+    const phone = page.getByLabel('Type a Liberian phone number');
+    const phoneStatus = page.locator('#decoder-phone-status');
+    await expect(phoneStatus).toHaveText('Valid Liberian number');
+
+    await phone.fill('0110 123 456');
+    await expect(phoneStatus).toHaveText(/./);
+    await expect(phoneStatus).not.toHaveText('Valid Liberian number');
+    await expect(page.locator('[data-decoder-e164]')).toHaveText('phone=…');
+
+    await phone.fill('0770 12');
+    await expect(phoneStatus).toHaveText('4 digits to go');
+
+    await phone.fill('+231 770 123 456');
+    await expect(phoneStatus).toHaveText('Valid Liberian number');
+    await expect(page.locator('[data-decoder-e164]')).toHaveText('phone=+231770123456');
+    await expect(page.locator('[data-decoder-readout]')).not.toContainText(/Orange|Lonestar|MTN/);
+
+    const tabs = page.getByRole('tablist', { name: 'Demo' });
+    await tabs.getByRole('tab', { name: 'Amount' }).click();
+    const money = page.getByLabel('Type an amount');
+    await money.fill('1,250.5');
+    await expect(page.locator('#decoder-money-status')).toHaveText('Parsed exactly: L$1,250.50');
+    await expect(page.locator('[data-decoder-facts]')).toContainText('125050n');
+    await money.fill('12.345');
+    await expect(page.locator('#decoder-money-status')).not.toHaveText(/Parsed exactly/);
+    await expect(page.locator('[data-decoder-amount]')).not.toHaveText(/12\.35/);
+
+    await tabs.getByRole('tab', { name: 'County' }).click();
+    const county = page.getByLabel('Type a county');
+    await county.fill('gr');
+    await expect(page.locator('#decoder-county-status')).toHaveText('4 matches');
+    await county.fill('Montserrado');
+    await expect(page.locator('[data-decoder-county]')).toHaveText('county=LR-MO');
+  });
+
+  test('tabs follow the keyboard pattern', async ({ page }) => {
+    await page.goto('/');
+    const phoneTab = page.getByRole('tab', { name: 'Phone' });
+    await phoneTab.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('tab', { name: 'Amount' })).toBeFocused();
+    await expect(page.getByRole('tab', { name: 'Amount' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    await expect(page.locator('#decoder-money')).toBeVisible();
+    await expect(page.locator('#decoder-phone')).toBeHidden();
+    await page.keyboard.press('End');
+    await expect(page.getByRole('tab', { name: 'County' })).toBeFocused();
   });
 });

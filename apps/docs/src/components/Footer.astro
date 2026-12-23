@@ -1,49 +1,83 @@
 ---
+import Logo from './Logo.astro';
 import { REPO_URL, VERSION } from '../lib/project';
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <p class="site-footer__brand" aria-hidden="true">
-      <span class="site-footer__plus">+</span>231<span class="site-footer__ui">UI</span>
-    </p>
-    <p class="site-footer__weight">
-      This page:{' '}
-      <span class="site-num" data-page-weight>
-        measured at build
-      </span>{' '}
-      (gzip, HTML + CSS + JavaScript + fonts; fonts are cached after the first visit).
-    </p>
-    <ul class="site-footer__links">
-      <li>
-        <a href="/changelog/">Changelog</a>
-      </li>
-      <li>
-        <a href="/contributing/">Contributing</a>
-      </li>
-      <li>
-        <a href="/security/">Security</a>
-      </li>
-      <li>
-        <a href="/roadmap/">Roadmap</a>
-      </li>
-      {REPO_URL && (
-        <li>
-          <a href={REPO_URL} rel="noopener">
-            Source code
-          </a>
-        </li>
-      )}
-    </ul>
-    <p class="site-footer__legal">
-      231UI <span class="site-num">{VERSION}</span>, developer preview. MIT License. Not affiliated
-      with the Government of Liberia. Data sources and their limits are listed on the{' '}
-      <a href="/docs/data/">data page</a>.
-    </p>
-    <p class="site-footer__legal">
-      This site is set in Geist and Geist Mono by Vercel, self-hosted under the{' '}
-      <a href="/fonts/OFL.txt">SIL Open Font License 1.1</a>. The 231UI library itself uses system
-      fonts.
-    </p>
+    <div class="site-footer__about">
+      <a class="site-brand" href="/">
+        <Logo />
+        231UI
+      </a>
+      <p>Accessible form components for Liberian web apps.</p>
+      <p class="site-footer__weight">
+        This page:{' '}
+        <span class="site-num" data-page-weight>
+          measured at build
+        </span>{' '}
+        (gzip, HTML + CSS + JavaScript + fonts; fonts are cached after the first visit).
+      </p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Footer">
+      <div>
+        <h2 class="site-footer__heading">Docs</h2>
+        <ul class="site-footer__links">
+          <li>
+            <a href="/docs/getting-started/">Getting started</a>
+          </li>
+          <li>
+            <a href="/docs/components/">Components</a>
+          </li>
+          <li>
+            <a href="/playground/">Playground</a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Project</h2>
+        <ul class="site-footer__links">
+          <li>
+            <a href="/changelog/">Changelog</a>
+          </li>
+          <li>
+            <a href="/roadmap/">Roadmap</a>
+          </li>
+          <li>
+            <a href="/contributing/">Contributing</a>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Trust</h2>
+        <ul class="site-footer__links">
+          <li>
+            <a href="/security/">Security</a>
+          </li>
+          <li>
+            <a href="/docs/data/">Data sources</a>
+          </li>
+          {REPO_URL && (
+            <li>
+              <a href={REPO_URL} rel="noopener">
+                Source code
+              </a>
+            </li>
+          )}
+        </ul>
+      </div>
+    </nav>
+    <div class="site-footer__legal">
+      <p>
+        231UI <span class="site-num">{VERSION}</span>, developer preview. MIT License. Not
+        affiliated with the Government of Liberia. Data sources and their limits are listed on the{' '}
+        <a href="/docs/data/">data page</a>.
+      </p>
+      <p>
+        This site is set in Geist and Geist Mono by Vercel, self-hosted under the{' '}
+        <a href="/fonts/OFL.txt">SIL Open Font License 1.1</a>. The 231UI library itself uses system
+        fonts.
+      </p>
+    </div>
   </div>
 </footer>

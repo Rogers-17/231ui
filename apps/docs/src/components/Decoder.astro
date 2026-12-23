@@ -1,0 +1,231 @@
+---
+// The landing page's live demo (prompts/docs-redesign-decoder.md). Rendered at
+// build time in its finished state with @231ui/core, so it reads correctly
+// without JavaScript; src/scripts/decoder.ts makes it interactive. The visual
+// digit slots and brackets are decorative: the status line carries the meaning.
+// Allocation is not identity (AGENTS.md section 9): the block is described by
+// its digits, usage and status, never by the allocation holder.
+import { getCounties, parsePhone } from '@231ui/core';
+
+const SAMPLE = '0770 123 456';
+const parsed = parsePhone(SAMPLE);
+if (!parsed.ok) throw new Error(`Decoder sample ${SAMPLE} must be valid: ${parsed.error.code}`);
+const { nationalNumber, e164, block } = parsed.value;
+if (!block) throw new Error(`Decoder sample ${SAMPLE} must fall in an active LTA block`);
+const lead = nationalNumber.slice(0, 3).split('');
+const rest = nationalNumber.slice(3).split('');
+const counties = getCounties();
+---
+
+<section class="site-decoder" aria-labelledby="decoder-title" data-site-decoder>
+  <h2 class="lr-visually-hidden" id="decoder-title">
+    Live demo
+  </h2>
+  <div class="site-decoder__bar">
+    <div class="site-decoder__tabs" role="tablist" aria-label="Demo" data-site-js-only hidden>
+      <button
+        class="site-decoder__tab"
+        type="button"
+        role="tab"
+        id="decoder-tab-phone"
+        aria-controls="decoder-phone"
+        aria-selected="true"
+      >
+        Phone
+      </button>
+      <button
+        class="site-decoder__tab"
+        type="button"
+        role="tab"
+        id="decoder-tab-money"
+        aria-controls="decoder-money"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Amount
+      </button>
+      <button
+        class="site-decoder__tab"
+        type="button"
+        role="tab"
+        id="decoder-tab-county"
+        aria-controls="decoder-county"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        County
+      </button>
+    </div>
+    <p class="site-decoder__hint">Running @231ui/core in your browser</p>
+  </div>
+
+  <div
+    class="site-decoder__panel"
+    id="decoder-phone"
+    role="tabpanel"
+    aria-labelledby="decoder-tab-phone"
+  >
+    <div data-site-js-only hidden>
+      <label class="site-decoder__label" for="decoder-phone-input">
+        Type a Liberian phone number
+      </label>
+      <input
+        class="site-decoder__input"
+        id="decoder-phone-input"
+        type="text"
+        inputmode="tel"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="0770 123 456"
+        aria-describedby="decoder-phone-status"
+      />
+    </div>
+    <p class="site-decoder__static" data-site-no-js>
+      <span class="site-decoder__label">A Liberian phone number</span>
+      <span class="site-decoder__number">{SAMPLE}</span>
+    </p>
+    <div class="site-readout site-readout--ok" data-decoder-readout aria-hidden="true">
+      <div class="site-readout__seg">
+        <div class="site-readout__digits">
+          <span class="site-slot site-slot--fixed site-slot--filled">+231</span>
+        </div>
+        <div class="site-readout__bracket"></div>
+        <div class="site-readout__label">
+          <b>Liberia</b>country code
+        </div>
+      </div>
+      <div class="site-readout__seg">
+        <div class="site-readout__digits" data-decoder-lead>
+          {lead.map((digit) => (
+            <span class="site-slot site-slot--filled">{digit}</span>
+          ))}
+        </div>
+        <div class="site-readout__bracket" data-decoder-lead-bracket></div>
+        <div class="site-readout__label" data-decoder-lead-label>
+          <b>LTA block {block.leadingDigits}</b>
+          {block.usage}, active
+        </div>
+      </div>
+      <div class="site-readout__seg">
+        <div class="site-readout__digits" data-decoder-rest>
+          {rest.map((digit) => (
+            <span class="site-slot site-slot--filled">{digit}</span>
+          ))}
+        </div>
+        <div class="site-readout__bracket"></div>
+        <div class="site-readout__label">
+          <b>Subscriber</b>6 digits
+        </div>
+      </div>
+    </div>
+    <div class="site-decoder__result">
+      <span
+        class="site-decoder__status site-decoder__status--ok"
+        id="decoder-phone-status"
+        role="status"
+      >
+        Valid Liberian number
+      </span>
+      <span>
+        Your server receives{' '}
+        <code class="site-decoder__code" data-decoder-e164>
+          phone={e164}
+        </code>
+      </span>
+    </div>
+  </div>
+
+  <div
+    class="site-decoder__panel"
+    id="decoder-money"
+    role="tabpanel"
+    aria-labelledby="decoder-tab-money"
+    hidden
+  >
+    <div class="site-decoder__row">
+      <div class="site-decoder__grow">
+        <label class="site-decoder__label" for="decoder-money-input">
+          Type an amount
+        </label>
+        <input
+          class="site-decoder__input"
+          id="decoder-money-input"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="1,250.50"
+          aria-describedby="decoder-money-status"
+        />
+      </div>
+      <div class="site-decoder__toggle" role="group" aria-label="Currency">
+        <button
+          class="site-decoder__toggle-button"
+          type="button"
+          aria-pressed="true"
+          data-currency="LRD"
+        >
+          L$
+        </button>
+        <button
+          class="site-decoder__toggle-button"
+          type="button"
+          aria-pressed="false"
+          data-currency="USD"
+        >
+          US$
+        </button>
+      </div>
+    </div>
+    <div class="site-decoder__money" aria-hidden="true">
+      <p class="site-decoder__amount" data-decoder-amount>
+        L$0.00
+      </p>
+      <p class="site-decoder__facts" data-decoder-facts></p>
+    </div>
+    <div class="site-decoder__result">
+      <span class="site-decoder__status" id="decoder-money-status" role="status">
+        Exact to the cent. Extra decimals are rejected, never rounded.
+      </span>
+    </div>
+  </div>
+
+  <div
+    class="site-decoder__panel"
+    id="decoder-county"
+    role="tabpanel"
+    aria-labelledby="decoder-tab-county"
+    hidden
+  >
+    <label class="site-decoder__label" for="decoder-county-input">
+      Type a county
+    </label>
+    <input
+      class="site-decoder__input"
+      id="decoder-county-input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder="Montserrado"
+      aria-describedby="decoder-county-status"
+    />
+    <ul class="site-decoder__counties" aria-hidden="true">
+      {counties.map((county) => (
+        <li class="site-county" data-code={county.code} data-name={county.name.toLowerCase()}>
+          {county.name} <code class="site-county__code">{county.code}</code>
+        </li>
+      ))}
+    </ul>
+    <div class="site-decoder__result">
+      <span class="site-decoder__status" id="decoder-county-status" role="status">
+        15 counties, by ISO 3166-2 code
+      </span>
+      <span>
+        Your server receives{' '}
+        <code class="site-decoder__code" data-decoder-county>
+          county=…
+        </code>
+      </span>
+    </div>
+  </div>
+</section>
