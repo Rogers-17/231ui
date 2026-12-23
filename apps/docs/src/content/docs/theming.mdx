@@ -50,8 +50,9 @@ Override **semantic** tokens, never component internals. For example, a brand co
 
 ### Use the earlier blue buttons
 
-Before `0.1.0-alpha.1`, primary buttons and focus rings were blue. The blue palette still ships, so
-you can restore it:
+The default theme is black and white, with blue focus rings and accents. Before
+`0.1.0-alpha.1`, primary buttons and focus rings were blue. The blue palette still ships, so you
+can restore it:
 
 ```css
 :root,
@@ -71,9 +72,7 @@ you can restore it:
 ```
 
 If you use `data-lr-theme="auto"`, repeat the dark rule inside
-`@media (prefers-color-scheme: dark) { [data-lr-theme='auto'] { … } }`. For white rather than sand
-page backgrounds, also set `--lr-color-bg: var(--lr-color-neutral-0)` and
-`--lr-color-bg-subtle: var(--lr-color-neutral-50)`.
+`@media (prefers-color-scheme: dark) { [data-lr-theme='auto'] { … } }`.
 
 ## Semantic colours
 

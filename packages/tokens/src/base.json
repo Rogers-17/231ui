@@ -2,87 +2,225 @@
   "color": {
     "$type": "color",
     "blue": {
-      "$description": "Atlantic blue: information. (Primary brand hue until the +231 Signal identity.)",
-      "50": { "$value": "#EEF3FC" },
-      "100": { "$value": "#D9E4F7" },
-      "200": { "$value": "#B3C8EF" },
-      "300": { "$value": "#85A5E3" },
-      "400": { "$value": "#5580D3" },
-      "500": { "$value": "#2F5FBF" },
-      "600": { "$value": "#1F4AA3" },
-      "700": { "$value": "#1A3D85" },
-      "800": { "$value": "#16326B" },
-      "900": { "$value": "#122850" },
-      "950": { "$value": "#0B1830" }
+      "50": {
+        "$value": "#EEF3FC"
+      },
+      "100": {
+        "$value": "#D9E4F7"
+      },
+      "200": {
+        "$value": "#B3C8EF"
+      },
+      "300": {
+        "$value": "#85A5E3"
+      },
+      "400": {
+        "$value": "#5580D3"
+      },
+      "500": {
+        "$value": "#2F5FBF"
+      },
+      "600": {
+        "$value": "#1F4AA3"
+      },
+      "700": {
+        "$value": "#1A3D85"
+      },
+      "800": {
+        "$value": "#16326B"
+      },
+      "900": {
+        "$value": "#122850"
+      },
+      "950": {
+        "$value": "#0B1830"
+      },
+      "$description": "Atlantic blue: information. (Primary brand hue until the +231 Signal identity.)"
     },
     "red": {
-      "$description": "Pepper red: the brand's signature accent, and danger.",
-      "50": { "$value": "#FDF0F0" },
-      "100": { "$value": "#FADADA" },
-      "200": { "$value": "#F3B1B1" },
-      "300": { "$value": "#EA8080" },
-      "400": { "$value": "#DE5050" },
-      "500": { "$value": "#C8302F" },
-      "600": { "$value": "#A82425" },
-      "700": { "$value": "#8A1D1F" },
-      "800": { "$value": "#6E1819" },
-      "900": { "$value": "#4A1011" }
+      "50": {
+        "$value": "#FDF0F0"
+      },
+      "100": {
+        "$value": "#FADADA"
+      },
+      "200": {
+        "$value": "#F3B1B1"
+      },
+      "300": {
+        "$value": "#EA8080"
+      },
+      "400": {
+        "$value": "#DE5050"
+      },
+      "500": {
+        "$value": "#C8302F"
+      },
+      "600": {
+        "$value": "#A82425"
+      },
+      "700": {
+        "$value": "#8A1D1F"
+      },
+      "800": {
+        "$value": "#6E1819"
+      },
+      "900": {
+        "$value": "#4A1011"
+      },
+      "$description": "Pepper red: the brand's signature accent, and danger."
     },
     "green": {
-      "$description": "Palm green: success.",
-      "50": { "$value": "#EDF8F1" },
-      "100": { "$value": "#D3EEDD" },
-      "300": { "$value": "#7FCFA0" },
-      "500": { "$value": "#2E9A5C" },
-      "600": { "$value": "#1E7A46" },
-      "700": { "$value": "#176238" },
-      "900": { "$value": "#0C3320" }
+      "50": {
+        "$value": "#EDF8F1"
+      },
+      "100": {
+        "$value": "#D3EEDD"
+      },
+      "300": {
+        "$value": "#7FCFA0"
+      },
+      "500": {
+        "$value": "#2E9A5C"
+      },
+      "600": {
+        "$value": "#1E7A46"
+      },
+      "700": {
+        "$value": "#176238"
+      },
+      "900": {
+        "$value": "#0C3320"
+      },
+      "$description": "Palm green: success."
     },
     "amber": {
-      "$description": "Amber: warning.",
-      "50": { "$value": "#FFF7E6" },
-      "100": { "$value": "#FDEBC4" },
-      "300": { "$value": "#F5C26B" },
-      "500": { "$value": "#C98A1B" },
-      "600": { "$value": "#9A5F00" },
-      "700": { "$value": "#7A4700" },
-      "900": { "$value": "#3D2600" }
+      "50": {
+        "$value": "#FFF7E6"
+      },
+      "100": {
+        "$value": "#FDEBC4"
+      },
+      "300": {
+        "$value": "#F5C26B"
+      },
+      "500": {
+        "$value": "#C98A1B"
+      },
+      "600": {
+        "$value": "#9A5F00"
+      },
+      "700": {
+        "$value": "#7A4700"
+      },
+      "900": {
+        "$value": "#3D2600"
+      },
+      "$description": "Amber: warning."
     },
-    "ink": {
-      "$description": "Ink: the brand's near-black. Text, primary actions and dark surfaces.",
-      "50": { "$value": "#F7F7F8" },
-      "100": { "$value": "#EEEFF1" },
-      "200": { "$value": "#DFE1E5" },
-      "300": { "$value": "#C5C9CF" },
-      "400": { "$value": "#9AA0A9" },
-      "500": { "$value": "#6B717B" },
-      "600": { "$value": "#4A4F58" },
-      "700": { "$value": "#33373F" },
-      "800": { "$value": "#22252C" },
-      "900": { "$value": "#15171C" },
-      "950": { "$value": "#0B0C0F" }
+    "gray": {
+      "0": {
+        "$value": "#FFFFFF"
+      },
+      "50": {
+        "$value": "#FAFAFA"
+      },
+      "100": {
+        "$value": "#F2F2F2"
+      },
+      "200": {
+        "$value": "#E6E6E6"
+      },
+      "300": {
+        "$value": "#D1D1D1"
+      },
+      "400": {
+        "$value": "#A1A1A1"
+      },
+      "500": {
+        "$value": "#7D7D7D"
+      },
+      "600": {
+        "$value": "#5C5C5C"
+      },
+      "700": {
+        "$value": "#3D3D3D"
+      },
+      "800": {
+        "$value": "#262626"
+      },
+      "900": {
+        "$value": "#161616"
+      },
+      "950": {
+        "$value": "#0A0A0A"
+      },
+      "1000": {
+        "$value": "#000000"
+      },
+      "$description": "Gray: true neutral black-to-white scale for the default themes."
     },
-    "sand": {
-      "$description": "Sand: warm paper. Page backgrounds and section bands.",
-      "50": { "$value": "#FBF8F3" },
-      "100": { "$value": "#F5EFE5" },
-      "200": { "$value": "#EADFCC" },
-      "300": { "$value": "#DCCBAE" },
-      "400": { "$value": "#C7AF88" }
+    "sky": {
+      "50": {
+        "$value": "#EEF4FF"
+      },
+      "100": {
+        "$value": "#DCE8FF"
+      },
+      "300": {
+        "$value": "#8AB8FF"
+      },
+      "400": {
+        "$value": "#5B9DFF"
+      },
+      "500": {
+        "$value": "#2F7DF6"
+      },
+      "600": {
+        "$value": "#1059E0"
+      },
+      "700": {
+        "$value": "#0B47B8"
+      },
+      "$description": "Sky: vivid blue accent and focus."
     },
     "neutral": {
-      "0": { "$value": "#FFFFFF" },
-      "50": { "$value": "#F7F8FA" },
-      "100": { "$value": "#EEF0F3" },
-      "200": { "$value": "#DDE1E7" },
-      "300": { "$value": "#C2C8D1" },
-      "400": { "$value": "#9AA2AF" },
-      "500": { "$value": "#6F7886" },
-      "600": { "$value": "#535B68" },
-      "700": { "$value": "#3D4450" },
-      "800": { "$value": "#2A3039" },
-      "900": { "$value": "#1A1E25" },
-      "950": { "$value": "#0F1217" }
+      "0": {
+        "$value": "#FFFFFF"
+      },
+      "50": {
+        "$value": "#F7F8FA"
+      },
+      "100": {
+        "$value": "#EEF0F3"
+      },
+      "200": {
+        "$value": "#DDE1E7"
+      },
+      "300": {
+        "$value": "#C2C8D1"
+      },
+      "400": {
+        "$value": "#9AA2AF"
+      },
+      "500": {
+        "$value": "#6F7886"
+      },
+      "600": {
+        "$value": "#535B68"
+      },
+      "700": {
+        "$value": "#3D4450"
+      },
+      "800": {
+        "$value": "#2A3039"
+      },
+      "900": {
+        "$value": "#1A1E25"
+      },
+      "950": {
+        "$value": "#0F1217"
+      }
     }
   },
   "font": {
@@ -114,88 +252,172 @@
     },
     "size": {
       "$type": "dimension",
-      "xs": { "$value": "0.75rem" },
-      "sm": { "$value": "0.875rem" },
+      "xs": {
+        "$value": "0.75rem"
+      },
+      "sm": {
+        "$value": "0.875rem"
+      },
       "md": {
         "$value": "1rem",
         "$description": "Body and form-control text. Never smaller in inputs (prevents iOS zoom)."
       },
-      "lg": { "$value": "1.125rem" },
-      "xl": { "$value": "1.25rem" },
-      "2xl": { "$value": "1.5rem" },
-      "3xl": { "$value": "1.875rem" },
-      "4xl": { "$value": "2.25rem" }
+      "lg": {
+        "$value": "1.125rem"
+      },
+      "xl": {
+        "$value": "1.25rem"
+      },
+      "2xl": {
+        "$value": "1.5rem"
+      },
+      "3xl": {
+        "$value": "1.875rem"
+      },
+      "4xl": {
+        "$value": "2.25rem"
+      }
     },
     "weight": {
       "$type": "fontWeight",
-      "regular": { "$value": 400 },
-      "medium": { "$value": 500 },
-      "semibold": { "$value": 600 },
-      "bold": { "$value": 700 }
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
     },
     "line-height": {
       "$type": "number",
-      "tight": { "$value": 1.25 },
-      "normal": { "$value": 1.5 }
+      "tight": {
+        "$value": 1.25
+      },
+      "normal": {
+        "$value": 1.5
+      }
     }
   },
   "space": {
+    "0": {
+      "$value": "0"
+    },
+    "1": {
+      "$value": "0.25rem"
+    },
+    "2": {
+      "$value": "0.5rem"
+    },
+    "3": {
+      "$value": "0.75rem"
+    },
+    "4": {
+      "$value": "1rem"
+    },
+    "5": {
+      "$value": "1.25rem"
+    },
+    "6": {
+      "$value": "1.5rem"
+    },
+    "8": {
+      "$value": "2rem"
+    },
+    "10": {
+      "$value": "2.5rem"
+    },
+    "12": {
+      "$value": "3rem"
+    },
+    "16": {
+      "$value": "4rem"
+    },
     "$type": "dimension",
-    "$description": "4px base grid.",
-    "0": { "$value": "0" },
-    "1": { "$value": "0.25rem" },
-    "2": { "$value": "0.5rem" },
-    "3": { "$value": "0.75rem" },
-    "4": { "$value": "1rem" },
-    "5": { "$value": "1.25rem" },
-    "6": { "$value": "1.5rem" },
-    "8": { "$value": "2rem" },
-    "10": { "$value": "2.5rem" },
-    "12": { "$value": "3rem" },
-    "16": { "$value": "4rem" }
+    "$description": "4px base grid."
   },
   "radius": {
     "$type": "dimension",
-    "none": { "$value": "0" },
-    "sm": { "$value": "4px" },
-    "md": { "$value": "6px" },
-    "lg": { "$value": "10px" },
-    "full": { "$value": "9999px" }
+    "none": {
+      "$value": "0"
+    },
+    "sm": {
+      "$value": "4px"
+    },
+    "md": {
+      "$value": "6px"
+    },
+    "lg": {
+      "$value": "10px"
+    },
+    "full": {
+      "$value": "9999px"
+    }
   },
   "border": {
     "width": {
       "$type": "dimension",
-      "thin": { "$value": "1px" },
-      "thick": { "$value": "2px" }
+      "thin": {
+        "$value": "1px"
+      },
+      "thick": {
+        "$value": "2px"
+      }
     }
   },
   "control": {
     "height": {
       "$type": "dimension",
       "$description": "Form control and button heights. md meets the 44px touch-target guideline.",
-      "sm": { "$value": "2.25rem" },
-      "md": { "$value": "2.75rem" },
-      "lg": { "$value": "3.25rem" }
+      "sm": {
+        "$value": "2.25rem"
+      },
+      "md": {
+        "$value": "2.75rem"
+      },
+      "lg": {
+        "$value": "3.25rem"
+      }
     }
   },
   "focus": {
     "ring": {
-      "width": { "$type": "dimension", "$value": "3px" },
-      "offset": { "$type": "dimension", "$value": "2px" }
+      "width": {
+        "$type": "dimension",
+        "$value": "3px"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "2px"
+      }
     }
   },
   "duration": {
     "$type": "duration",
-    "fast": { "$value": "120ms" },
-    "normal": { "$value": "200ms" }
+    "fast": {
+      "$value": "120ms"
+    },
+    "normal": {
+      "$value": "200ms"
+    }
   },
   "easing": {
     "$type": "cubicBezier",
-    "standard": { "$value": "cubic-bezier(0.2, 0, 0, 1)" }
+    "standard": {
+      "$value": "cubic-bezier(0.2, 0, 0, 1)"
+    }
   },
   "shadow": {
     "$type": "shadow",
-    "sm": { "$value": "0 1px 2px rgb(15 18 23 / 0.08)" },
-    "md": { "$value": "0 4px 12px rgb(15 18 23 / 0.12)" }
+    "sm": {
+      "$value": "0 1px 2px rgb(15 18 23 / 0.08)"
+    },
+    "md": {
+      "$value": "0 4px 12px rgb(15 18 23 / 0.12)"
+    }
   }
 }

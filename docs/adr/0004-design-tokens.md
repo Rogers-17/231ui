@@ -24,7 +24,7 @@ Tokens must feed plain CSS today, and later JavaScript and a React Native UI (br
 
 ### Palette (amended 2026-12-22)
 
-The palette adds `ink` (cool near-blacks) and `sand` (warm off-whites) for the "+231 Signal" brand proposal. The default themes map `primary`, `focus`, `fg`, `bg` and borders to ink and sand instead of blue and neutral; `accent` and `danger` stay pepper red, and `info` stays blue. The blue and neutral scales remain in the palette, so a consumer can restore the earlier look by overriding semantic tokens (the docs "Theming" page shows how). Every pair is still checked by the contrast test.
+The palette adds `gray` (a true neutral, white to black) and `sky` (the blue accent) for the "Caret" brand proposal. The light theme maps text, borders and `primary` to gray on a white background, with a `sky-600` `accent` and focus ring. The dark theme uses a true-black background with near-white `primary` and a `sky-400` `accent` and `focus`. Status colours (`danger`, `success`, `warning`, `info`) are unchanged. The blue and neutral scales remain in the palette, so a consumer can restore the earlier look by overriding semantic tokens (the docs "Theming" page shows how). Every pair is still checked by the contrast test.
 
 ## Consequences
 

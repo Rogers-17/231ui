@@ -1,41 +1,94 @@
 {
   "color": {
     "$type": "color",
-    "bg": { "$value": "{color.sand.50}", "$description": "Page background." },
+    "bg": {
+      "$value": "{color.gray.0}",
+      "$description": "Page background."
+    },
     "bg-subtle": {
-      "$value": "{color.sand.100}",
+      "$value": "{color.gray.50}",
       "$description": "Alternate sections, table stripes."
     },
-    "bg-muted": { "$value": "{color.sand.200}", "$description": "Hover backgrounds, addons." },
-    "surface": { "$value": "{color.neutral.0}", "$description": "Cards and form controls." },
-    "fg": { "$value": "{color.ink.900}", "$description": "Body text." },
+    "bg-muted": {
+      "$value": "{color.gray.100}",
+      "$description": "Hover backgrounds, addons."
+    },
+    "surface": {
+      "$value": "{color.gray.0}",
+      "$description": "Cards and form controls."
+    },
+    "fg": {
+      "$value": "{color.gray.950}",
+      "$description": "Body text."
+    },
     "fg-muted": {
-      "$value": "{color.ink.600}",
+      "$value": "{color.gray.600}",
       "$description": "Hints and secondary text (meets 4.5:1)."
     },
-    "border": { "$value": "{color.sand.300}", "$description": "Decorative dividers only." },
+    "border": {
+      "$value": "{color.gray.200}",
+      "$description": "Decorative dividers only."
+    },
     "border-strong": {
-      "$value": "{color.ink.500}",
+      "$value": "{color.gray.500}",
       "$description": "Form-control boundaries (meets 3:1)."
     },
-    "primary": { "$value": "{color.ink.900}" },
-    "primary-hover": { "$value": "{color.ink.700}" },
-    "primary-active": { "$value": "{color.ink.950}" },
-    "on-primary": { "$value": "{color.neutral.0}" },
-    "accent": { "$value": "{color.red.600}" },
-    "on-accent": { "$value": "{color.neutral.0}" },
-    "focus": { "$value": "{color.ink.900}" },
-    "danger": { "$value": "{color.red.600}" },
-    "danger-hover": { "$value": "{color.red.700}" },
-    "danger-bg": { "$value": "{color.red.50}" },
-    "on-danger": { "$value": "{color.neutral.0}" },
-    "success": { "$value": "{color.green.700}" },
-    "success-bg": { "$value": "{color.green.50}" },
-    "warning": { "$value": "{color.amber.700}" },
-    "warning-bg": { "$value": "{color.amber.50}" },
-    "info": { "$value": "{color.blue.700}" },
-    "info-bg": { "$value": "{color.blue.50}" },
-    "disabled-bg": { "$value": "{color.ink.100}" },
-    "disabled-fg": { "$value": "{color.ink.500}" }
+    "primary": {
+      "$value": "{color.gray.950}"
+    },
+    "primary-hover": {
+      "$value": "{color.gray.800}"
+    },
+    "primary-active": {
+      "$value": "{color.gray.1000}"
+    },
+    "on-primary": {
+      "$value": "{color.gray.0}"
+    },
+    "accent": {
+      "$value": "{color.sky.600}"
+    },
+    "on-accent": {
+      "$value": "{color.gray.0}"
+    },
+    "focus": {
+      "$value": "{color.sky.600}"
+    },
+    "danger": {
+      "$value": "{color.red.600}"
+    },
+    "danger-hover": {
+      "$value": "{color.red.700}"
+    },
+    "danger-bg": {
+      "$value": "{color.red.50}"
+    },
+    "on-danger": {
+      "$value": "{color.gray.0}"
+    },
+    "success": {
+      "$value": "{color.green.700}"
+    },
+    "success-bg": {
+      "$value": "{color.green.50}"
+    },
+    "warning": {
+      "$value": "{color.amber.700}"
+    },
+    "warning-bg": {
+      "$value": "{color.amber.50}"
+    },
+    "info": {
+      "$value": "{color.blue.700}"
+    },
+    "info-bg": {
+      "$value": "{color.blue.50}"
+    },
+    "disabled-bg": {
+      "$value": "{color.gray.100}"
+    },
+    "disabled-fg": {
+      "$value": "{color.gray.500}"
+    }
   }
 }
