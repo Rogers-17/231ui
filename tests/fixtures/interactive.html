@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive components fixture</title>
+    <link rel="stylesheet" href="../../packages/css/dist/231ui.min.css" />
+    <link rel="stylesheet" href="fixture.css" />
+    <script type="module" src="../../packages/web/dist/browser/231ui.min.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Interactive components</h1>
+
+      <h2>Dialog</h2>
+      <p>
+        <button
+          class="lr-button lr-button--danger"
+          type="button"
+          data-lr-dialog-open="delete-order"
+          hidden
+        >
+          Delete order
+        </button>
+      </p>
+      <lr-dialog id="dialog-host">
+        <dialog class="lr-dialog" id="delete-order" aria-labelledby="delete-order-title" open>
+          <h2 class="lr-dialog__title" id="delete-order-title">Delete order 1042?</h2>
+          <p>The order and its receipt are removed. This cannot be undone.</p>
+          <div class="lr-dialog__actions">
+            <button
+              class="lr-button lr-button--secondary"
+              type="button"
+              value="cancel"
+              data-lr-dialog-close
+            >
+              Cancel
+            </button>
+            <button
+              class="lr-button lr-button--danger"
+              type="button"
+              value="delete"
+              data-lr-dialog-close
+            >
+              Delete
+            </button>
+          </div>
+        </dialog>
+      </lr-dialog>
+
+      <p>
+        <button
+          class="lr-button lr-button--secondary"
+          type="button"
+          data-lr-dialog-open="help"
+          hidden
+        >
+          Help
+        </button>
+      </p>
+      <lr-dialog light-dismiss>
+        <dialog class="lr-dialog" id="help" aria-labelledby="help-title" open>
+          <h2 class="lr-dialog__title" id="help-title">Help</h2>
+          <p>Click outside this dialog, or press Escape, to close it.</p>
+        </dialog>
+      </lr-dialog>
+
+      <h2>Dropdown</h2>
+      <lr-dropdown id="actions">
+        <details class="lr-dropdown">
+          <summary class="lr-button lr-button--secondary lr-dropdown__toggle">
+            Order actions
+          </summary>
+          <ul class="lr-dropdown__panel">
+            <li><a class="lr-dropdown__item" href="#edit">Edit order</a></li>
+            <li><button class="lr-dropdown__item" type="button">Duplicate order</button></li>
+          </ul>
+        </details>
+      </lr-dropdown>
+      <lr-dropdown id="more">
+        <details class="lr-dropdown">
+          <summary class="lr-button lr-button--secondary lr-dropdown__toggle">More</summary>
+          <ul class="lr-dropdown__panel">
+            <li><a class="lr-dropdown__item" href="#print">Print receipt</a></li>
+          </ul>
+        </details>
+      </lr-dropdown>
+
+      <h2>Tabs</h2>
+      <lr-tabs id="tabs" label="Order details">
+        <section class="lr-tabs__panel" id="items">
+          <h3 class="lr-tabs__heading">Items</h3>
+          <p>3 items, L$1,500.00.</p>
+        </section>
+        <section class="lr-tabs__panel" id="delivery">
+          <h3 class="lr-tabs__heading">Delivery</h3>
+          <p>Home delivery in Montserrado County.</p>
+        </section>
+        <section class="lr-tabs__panel" id="payment">
+          <h3 class="lr-tabs__heading">Payment</h3>
+          <p>Due on delivery.</p>
+        </section>
+      </lr-tabs>
+
+      <h2>Toast</h2>
+      <p>
+        <button class="lr-button" type="button" id="show-toast">Show toast</button>
+        <button class="lr-button lr-button--danger" type="button" id="show-error">
+          Show error
+        </button>
+      </p>
+      <p>
+        <button
+          class="lr-button lr-button--secondary"
+          type="button"
+          data-lr-toast="Receipt sent."
+          data-lr-toast-variant="info"
+        >
+          Send receipt
+        </button>
+      </p>
+      <lr-toast-region id="toasts"></lr-toast-region>
+    </main>
+    <script type="module">
+      document.getElementById('show-toast').addEventListener('click', () => {
+        document.getElementById('toasts').show('Order 1042 saved.', { variant: 'success' });
+      });
+      document.getElementById('show-error').addEventListener('click', () => {
+        document.getElementById('toasts').show('The order could not be saved. Try again.', {
+          variant: 'danger',
+          timeout: 0,
+        });
+      });
+    </script>
+  </body>
+</html>
