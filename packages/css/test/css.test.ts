@@ -59,6 +59,58 @@ describe('component stylesheets', () => {
   });
 });
 
+/** Plain rules as [selector, declarations], with @media/@supports preludes removed. */
+function rulesOf(css: string): Array<[string, string]> {
+  const flat = stripComments(css)
+    .replace(/@keyframes[^{]+\{(?:[^{}]*\{[^}]*\})*[^}]*\}/g, '')
+    .replace(/@[^{]+\{/g, '');
+  return [...flat.matchAll(/([^{};]+)\{([^{}]*)\}/g)].map((m) => [(m[1] ?? '').trim(), m[2] ?? '']);
+}
+
+describe('the hidden attribute', () => {
+  // Any author `display` value beats the browser's [hidden] { display: none },
+  // so every block or element class that sets one must restore it (AGENTS §12).
+  // Modifiers (--) are covered by their base class's rule, which is more specific.
+  it.each(sources.filter((s) => s.name !== 'base.css'))(
+    '$name keeps [hidden] working',
+    ({ css }) => {
+      const rules = rulesOf(css);
+      const restored = new Set<string>();
+      for (const [selector, body] of rules) {
+        if (!/display:\s*none/.test(body)) continue;
+        for (const part of selector.split(',')) {
+          const match = /^(\.lr-[a-z0-9_-]+)\[hidden\]$/.exec(part.trim());
+          if (match?.[1]) restored.add(match[1]);
+        }
+      }
+      for (const [selector, body] of rules) {
+        if (!/display:\s*(?!none)[a-z-]+/.test(body)) continue;
+        for (const part of selector.split(',')) {
+          const name = part.trim();
+          if (!/^\.lr-[a-z0-9_-]+$/.test(name) || name.includes('--')) continue;
+          expect(restored.has(name), `${name} sets display but has no ${name}[hidden] rule`).toBe(
+            true,
+          );
+        }
+      }
+    },
+  );
+});
+
+describe('textarea', () => {
+  it('grows vertically only and keeps the control height and 16 px text', () => {
+    const input = rulesOf(readFileSync(componentsDir + 'input.css', 'utf8'));
+    const textarea = input.find(([selector]) => selector === '.lr-textarea')?.[1] ?? '';
+    expect(textarea).toMatch(/resize:\s*vertical/);
+    const shared =
+      input.find(
+        ([selector]) => selector.includes('.lr-textarea') && selector.includes('.lr-input'),
+      )?.[1] ?? '';
+    expect(shared).toMatch(/font-size:\s*var\(--lr-font-size-md\)/);
+    expect(shared).toMatch(/min-height:\s*var\(--lr-control-height-md\)/);
+  });
+});
+
 describe('examples', () => {
   it('list exactly the 15 counties with ISO codes, matching @231ui/data', async () => {
     const { counties } = await import('../../data/src/index.js');

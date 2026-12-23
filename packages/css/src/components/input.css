@@ -85,3 +85,9 @@
     transition: none;
   }
 }
+
+/* The display value above would otherwise defeat the hidden attribute. */
+.lr-input[hidden],
+.lr-textarea[hidden] {
+  display: none;
+}

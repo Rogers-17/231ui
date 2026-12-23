@@ -77,3 +77,8 @@
     transition: none;
   }
 }
+
+/* The display value above would otherwise defeat the hidden attribute. */
+.lr-select[hidden] {
+  display: none;
+}

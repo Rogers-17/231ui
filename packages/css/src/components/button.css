@@ -113,3 +113,8 @@
     transition: none;
   }
 }
+
+/* The display value above would otherwise defeat the hidden attribute. */
+.lr-button[hidden] {
+  display: none;
+}

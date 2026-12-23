@@ -47,11 +47,6 @@
   line-height: var(--lr-font-line-height-normal);
 }
 
-/* `display: flex` above would otherwise defeat the hidden attribute. */
-.lr-error[hidden] {
-  display: none;
-}
-
 .lr-fieldset {
   min-width: 0;
   margin: 0 0 var(--lr-space-5);
@@ -72,4 +67,11 @@
   font-size: var(--lr-font-size-lg);
   font-weight: var(--lr-font-weight-semibold);
   line-height: var(--lr-font-line-height-tight);
+}
+
+/* The display value above would otherwise defeat the hidden attribute. */
+.lr-field[hidden],
+.lr-label[hidden],
+.lr-error[hidden] {
+  display: none;
 }
