@@ -1,0 +1,41 @@
+---
+title: Toast
+description: '<lr-toast-region> shows short, temporary messages that are announced, pausable and dismissible.'
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="toast/basic" title="Toasts" />
+
+Place one empty `<lr-toast-region>` in the page. Show a toast in one of three ways:
+
+- a button with `data-lr-toast="message"` (and optionally `data-lr-toast-variant`, `data-lr-toast-timeout`), as above;
+- `document.querySelector('lr-toast-region').show(message, options)` from any script;
+- `toast(message, options)` from `@231ui/web`, which adds a region if the page has none.
+
+```js
+import { toast } from '@231ui/web';
+
+toast('Order 1042 saved.', { variant: 'success' });
+toast('The order could not be saved. Try again.', { variant: 'danger', timeout: 0 });
+```
+
+## Behaviour
+
+- Messages are text only: they are set with `textContent`, never as HTML.
+- They are announced to screen readers politely, or at once for `danger`. Toasts never take focus.
+- Each closes after `timeout` milliseconds (default 6000), paused while it is hovered or focused. `timeout: 0` keeps it until closed.
+- Each has a close button. Change its name with `data-msg-close` on the region, or the `messages` property: `{ CLOSE: 'Close message' }`.
+
+Without JavaScript nothing is shown, so never put the only copy of important information in a toast. For messages rendered by the server, use an [alert](/docs/components/alert/).
+
+## Options
+
+| Option    | Values                                         | Default  |
+| --------- | ---------------------------------------------- | -------- |
+| `variant` | `'info'`, `'success'`, `'warning'`, `'danger'` | `'info'` |
+| `timeout` | milliseconds; `0` means no timeout             | `6000`   |
+
+`show()` and `toast()` return `{ close() }`.

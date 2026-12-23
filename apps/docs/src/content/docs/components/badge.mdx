@@ -1,0 +1,25 @@
+---
+title: Badge
+description: Short status labels with .lr-badge, in neutral, info, success, warning and danger variants.
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="badge/variants" title="Badge variants" />
+
+CSS only. A badge is text: the word says the status, and the colour and border repeat it. Never use a colour dot or an empty badge on its own.
+
+## Classes
+
+| Class                                                  | Effect                                  |
+| ------------------------------------------------------ | --------------------------------------- |
+| `lr-badge`                                             | Neutral badge.                          |
+| `lr-badge--info`, `--success`, `--warning`, `--danger` | Status colours, with a matching border. |
+
+## Accessibility
+
+- Keep badge text short and specific: "Paid", "Awaiting payment".
+- A badge is not interactive. To filter by status, use buttons or links styled with `lr-button`.
+- Text meets 4.5:1 contrast on every badge background in both themes.

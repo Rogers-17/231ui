@@ -27,8 +27,9 @@ test.describe('docs accessibility (axe-core)', () => {
         expect(before.violations).toEqual([]);
 
         if (!EXAMPLE_PAGES.includes(path)) return;
-        // Show errors: submit every example form that has required fields while empty.
-        const submits = page.locator('[data-site-preview] form button[type="submit"]');
+        // Show errors: submit every visible example form while empty. Forms in
+        // closed dialogs are skipped.
+        const submits = page.locator('[data-site-preview] form button[type="submit"]:visible');
         for (let index = 0; index < (await submits.count()); index += 1) {
           await submits.nth(index).click();
         }

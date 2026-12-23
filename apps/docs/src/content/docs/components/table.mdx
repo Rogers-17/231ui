@@ -1,0 +1,30 @@
+---
+title: Table
+description: Native tables with .lr-table, with striped and compact variants and a scrolling wrapper for narrow screens.
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="table/basic" title="Table in a scrolling wrapper" />
+
+CSS only. Wide tables scroll inside `lr-table-wrap`, never the whole page, so a 320 px screen still fits. The wrapper is a labelled region with `tabindex="0"`, so keyboard users can scroll it with the arrow keys.
+
+## Classes
+
+| Class                                    | Element           | Effect                                              |
+| ---------------------------------------- | ----------------- | --------------------------------------------------- |
+| `lr-table-wrap`                          | `<div>`           | Bordered, horizontally scrolling container.         |
+| `lr-table`                               | `<table>`         | Full-width table with row borders.                  |
+| `lr-table--striped`, `lr-table--compact` | with `lr-table`   | Alternate row shading; tighter cells.               |
+| `lr-table__caption`                      | `<caption>`       | Caption above the table.                            |
+| `lr-table__head`, `lr-table__row`        | `<thead>`, `<tr>` | Header background; rows (needed for striping).      |
+| `lr-table__header`, `lr-table__cell`     | `<th>`, `<td>`    | Header and data cells.                              |
+| `lr-table__cell--numeric`                | `<th>`, `<td>`    | Right-aligned tabular digits for amounts and codes. |
+
+## Accessibility
+
+- Give every header cell `scope="col"` or `scope="row"`.
+- Give the table a `<caption>`, and the wrapper an `aria-label` that matches it.
+- Keep tables for tabular data. For a list of items with actions, use [cards](/docs/components/card/).

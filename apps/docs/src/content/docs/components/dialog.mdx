@@ -1,0 +1,48 @@
+---
+title: Dialog
+description: '<lr-dialog> opens a native <dialog> as a modal, and leaves it readable in the page without JavaScript.'
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="dialog/confirm" title="Confirmation dialog" />
+
+`<lr-dialog>` wraps a `<dialog class="lr-dialog" open>` with an `id`. Openers are buttons with `data-lr-dialog-open="<dialog id>"` and the `hidden` attribute, anywhere in the page.
+
+## How it works
+
+| Situation                                                              | What people get                                                        |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| JavaScript and `showModal()` (Chrome, Edge, Firefox 98+, Safari 15.4+) | The dialog starts closed. The opener shows and opens it as a modal.    |
+| No JavaScript, or Firefox 78–97 and Safari 14–15.3                     | The dialog is a normal section of the page, open. Openers stay hidden. |
+
+So write dialog content that also makes sense in the page. Actions inside should be real links or form submissions, like the form below. `data-lr-dialog-close` buttons only work once the element has upgraded.
+
+<Example file="dialog/form" title="Dialog with a form and light dismiss" />
+
+## Behaviour
+
+- Focus moves into the dialog when it opens and returns to the opener when it closes. The page behind is inert (native `showModal()`).
+- Escape closes it. With `light-dismiss`, a click on the backdrop closes it too.
+- A `data-lr-dialog-close` button closes it, with the button's `value` as `returnValue`.
+
+## API
+
+| Name                 | Kind      | Description                                                          |
+| -------------------- | --------- | -------------------------------------------------------------------- |
+| `light-dismiss`      | attribute | Close on a backdrop click. Property: `lightDismiss`.                 |
+| `show()`             | method    | Opens the dialog.                                                    |
+| `close(returnValue)` | method    | Closes it.                                                           |
+| `open`               | property  | Whether it is open (read only).                                      |
+| `lr-open`            | event     | After it opens.                                                      |
+| `lr-close`           | event     | After it closes. `detail.returnValue` is the closing button's value. |
+
+`<lr-dialog>` is in the `@231ui/web` bundle, or alone with `import '@231ui/web/dialog'`.
+
+## Accessibility
+
+- Name the dialog: `aria-labelledby` pointing at its `lr-dialog__title`.
+- Keep the opener's text and the dialog title close, such as "Delete draft" and "Delete this draft?".
+- Do not open dialogs on page load or without a person asking.

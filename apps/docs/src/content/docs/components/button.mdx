@@ -32,11 +32,6 @@ A `disabled` button cannot be focused, so people using a keyboard or screen read
 | `lr-button--sm`, `lr-button--lg` | Small (36 px) and large (52 px) heights. The default is 44 px. |
 | `lr-button--block`               | Full width.                                                    |
 
-<Callout kind="warning" title="Known issue">
-  `.lr-button` sets `display`, which overrides the `hidden` attribute. Until this is fixed (roadmap Milestone 5), wrap
-  the button or add `[hidden] { display: none }` scoped to your container.
-</Callout>
-
 ## Accessibility
 
 - Use `<button>` for actions and `<a>` for navigation, whatever they look like.

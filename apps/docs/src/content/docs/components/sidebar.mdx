@@ -1,0 +1,27 @@
+---
+title: Sidebar
+description: Section navigation as a vertical list of links with .lr-sidebar, collapsible on narrow screens without JavaScript.
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="sidebar/basic" title="Sidebar" />
+
+CSS only. The current page has a leading bar, a background and bold text, so it is marked with more than colour.
+
+## On narrow screens
+
+Wrap the sidebar in `<details class="lr-sidebar-menu">` to collapse it. It works without JavaScript.
+
+<Example file="sidebar/collapsible" title="Collapsible sidebar" />
+
+## Classes
+
+| Class                                        | Element                  | Effect                                        |
+| -------------------------------------------- | ------------------------ | --------------------------------------------- |
+| `lr-sidebar`                                 | `<nav aria-label>`       | Vertical navigation.                          |
+| `lr-sidebar__section`, `lr-sidebar__heading` | `<div>`, `<p>`           | Groups of links with a label.                 |
+| `lr-sidebar__list`, `lr-sidebar__link`       | `<ul>`, `<a>`            | Links, 44 px tall. Use `aria-current="page"`. |
+| `lr-sidebar-menu`, `lr-sidebar-menu__toggle` | `<details>`, `<summary>` | Collapsible wrapper.                          |

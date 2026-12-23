@@ -13,29 +13,28 @@ const GROUPS = [
     ids: ['phone-input', 'county-select', 'currency-input'],
   },
   {
-    title: 'CSS components',
-    text: 'Classes for native HTML elements. No JavaScript.',
-    ids: ['button', 'field', 'select', 'input-group'],
+    title: 'Form controls',
+    text: 'Classes for native form elements. No JavaScript.',
+    ids: ['button', 'field', 'select', 'input-group', 'choice'],
+  },
+  {
+    title: 'Content',
+    text: 'Classes for showing information. No JavaScript.',
+    ids: ['card', 'badge', 'alert', 'table', 'skeleton'],
+  },
+  {
+    title: 'Navigation',
+    text: 'Classes for moving around a site. Mobile menus use native <details>: no JavaScript.',
+    ids: ['navbar', 'sidebar', 'pagination'],
+  },
+  {
+    title: 'Interactive components',
+    text: 'Custom elements that enhance native HTML. The content stays readable without JavaScript.',
+    ids: ['dialog', 'dropdown', 'tabs', 'toast'],
   },
 ] as const;
 
-// Mirrors docs/roadmap.md Milestones 5 and 6. Planned items never get component pages.
-const PLANNED_GENERAL = [
-  'Checkbox',
-  'Radio',
-  'Card',
-  'Badge',
-  'Alert',
-  'Navbar',
-  'Sidebar',
-  'Table',
-  'Skeleton',
-  'Pagination',
-  'Dialog',
-  'Dropdown',
-  'Tabs',
-  'Toast',
-];
+// Mirrors docs/roadmap.md Milestone 6. Planned items never get component pages.
 const PLANNED_LIBERIA = [
   'Address input',
   'Currency display',
@@ -84,8 +83,6 @@ const PLANNED_LIBERIA = [
       These are on the <a href="/roadmap/">roadmap</a> and do not exist yet. Nothing here is
       available to install.
     </p>
-    <h3>General components (Milestone 5)</h3>
-    <p>{PLANNED_GENERAL.join(', ')}.</p>
     <h3>Liberia components (Milestone 6)</h3>
     <p>{PLANNED_LIBERIA.join(', ')}.</p>
     <p>

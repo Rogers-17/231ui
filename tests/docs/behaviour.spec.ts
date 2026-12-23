@@ -8,6 +8,8 @@ const isMobile = (page: Page): boolean => (page.viewportSize()?.width ?? 1280) <
 test.describe('examples', () => {
   test('show exactly the code of their source file', async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'text comparison does not vary by engine');
+    // One page load per example page: allow for all of them.
+    test.setTimeout(EXAMPLE_PAGES.length * 10_000);
     for (const path of EXAMPLE_PAGES) {
       await page.goto(path);
       const figures = page.locator('[data-example]');

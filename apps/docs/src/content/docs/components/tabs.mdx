@@ -1,0 +1,37 @@
+---
+title: Tabs
+description: '<lr-tabs> turns stacked sections into tabs with the ARIA keyboard model; without JavaScript they read as sections.'
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="tabs/basic" title="Tabs" />
+
+Write the content as sections: direct children with `lr-tabs__panel` and an `id`, each with a heading (`lr-tabs__heading`, or its first `h2`–`h6`). Without JavaScript they read in order, as a normal document. `<lr-tabs>` builds the tab list from the headings, hides the headings visually and shows one panel at a time.
+
+## Keyboard
+
+| Key                | Action                                                          |
+| ------------------ | --------------------------------------------------------------- |
+| Tab                | Moves to the selected tab, then into its panel.                 |
+| Right / Left arrow | Next or previous tab, wrapping. Reversed in right-to-left text. |
+| Home / End         | First or last tab.                                              |
+
+Tabs are activated as they get focus.
+
+## API
+
+| Name        | Kind      | Description                                               |
+| ----------- | --------- | --------------------------------------------------------- |
+| `label`     | attribute | Accessible name of the tab list. Required.                |
+| `selected`  | attribute | Index of the selected tab. Property: `selected`.          |
+| `lr-change` | event     | When a person selects a tab. `detail.index`, `detail.id`. |
+
+A link to `#order-delivery` selects that tab when the page loads.
+
+## Accessibility
+
+- Keep tab names short; they come from the headings.
+- Use tabs for related, parallel content. For steps in a task, use separate pages.

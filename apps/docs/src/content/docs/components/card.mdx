@@ -1,0 +1,29 @@
+---
+title: Card
+description: Bordered groups of related content with .lr-card, with an optional header, footer and whole-card link.
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="card/basic" title="Card with a footer" />
+
+CSS only. Use any element: `<article>` for a self-contained item, `<section>` or `<div>` otherwise.
+
+## Whole-card link
+
+Add `lr-card--interactive` and put `lr-card__link` on the link in the title. The link's area stretches over the card, so the whole card is clickable while screen readers announce only the title as the link. Never wrap the card's blocks in an `<a>`: the link's name would become the whole card's text.
+
+<Example file="card/link" title="Card that links" />
+
+Only the title link may be interactive in a linking card. Other links or buttons inside it sit under the stretched area and cannot be clicked.
+
+## Classes
+
+| Class                                                 | Effect                                                |
+| ----------------------------------------------------- | ----------------------------------------------------- |
+| `lr-card`                                             | Bordered surface with rounded corners.                |
+| `lr-card__header`, `lr-card__body`, `lr-card__footer` | Padded sections. The footer is a row of actions.      |
+| `lr-card__title`                                      | Title text. Use a heading element at the right level. |
+| `lr-card--interactive`, `lr-card__link`               | Whole-card link with a hover border and a focus ring. |

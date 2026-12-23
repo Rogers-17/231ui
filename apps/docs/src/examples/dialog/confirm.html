@@ -1,0 +1,29 @@
+<p>
+  <button
+    class="lr-button lr-button--danger"
+    type="button"
+    data-lr-dialog-open="delete-draft"
+    hidden
+  >
+    Delete draft
+  </button>
+</p>
+<lr-dialog>
+  <dialog class="lr-dialog" id="delete-draft" aria-labelledby="delete-draft-title" open>
+    <h2 class="lr-dialog__title" id="delete-draft-title">Delete this draft?</h2>
+    <p>The draft order and its notes are removed. This cannot be undone.</p>
+    <div class="lr-dialog__actions">
+      <button
+        class="lr-button lr-button--secondary"
+        type="button"
+        value="cancel"
+        data-lr-dialog-close
+      >
+        Keep draft
+      </button>
+      <button class="lr-button lr-button--danger" type="button" value="delete" data-lr-dialog-close>
+        Delete draft
+      </button>
+    </div>
+  </dialog>
+</lr-dialog>

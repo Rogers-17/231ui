@@ -1,0 +1,31 @@
+---
+title: Navbar
+description: A site header with a brand, links and a mobile menu that works without JavaScript, using .lr-navbar.
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="navbar/basic" title="Navbar" />
+
+CSS only. Below 48 em (768 px) only the menu shows; from 48 em the links show in a row. The menu is a native `<details>`, so it opens and closes without JavaScript, including in Opera Mini and old WebViews. The list is repeated in the menu because a closed `<details>` hides its content.
+
+Resize the preview, or open this page on a phone, to see the menu.
+
+## Classes
+
+| Class                                  | Element                  | Effect                                                   |
+| -------------------------------------- | ------------------------ | -------------------------------------------------------- |
+| `lr-navbar`                            | `<header>`               | The bar.                                                 |
+| `lr-navbar__brand`                     | `<a>`                    | Site name or logo, linking home.                         |
+| `lr-navbar__nav`                       | `<nav aria-label>`       | Inline links, shown from 48 em.                          |
+| `lr-navbar__list`, `lr-navbar__link`   | `<ul>`, `<a>`            | The links. `aria-current="page"` marks the current page. |
+| `lr-navbar__menu`, `lr-navbar__toggle` | `<details>`, `<summary>` | The mobile menu, shown below 48 em.                      |
+| `lr-navbar__panel`                     | `<nav aria-label>`       | The open menu, below the bar.                            |
+
+## Accessibility
+
+- Give the two `<nav>` elements different names, such as "Main" and "Main menu".
+- Mark the current page with `aria-current="page"`. It is underlined, not only coloured.
+- Keep the toggle's text visible ("Menu"). An icon alone is harder to recognise.

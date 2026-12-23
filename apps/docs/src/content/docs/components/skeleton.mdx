@@ -1,0 +1,28 @@
+---
+title: Skeleton
+description: Placeholders while content loads with .lr-skeleton, hidden from assistive technology.
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="skeleton/basic" title="Skeleton placeholders" />
+
+CSS only. Skeletons are decorative: always add `aria-hidden="true"`, and tell people that content is loading with text, for example a visually hidden "Loading orders" inside a container with `aria-busy="true"`. Remove `aria-busy` when the content arrives.
+
+The skeleton pulses slowly, and only when the person has not asked for reduced motion. In forced-colours mode it shows an outline.
+
+## Classes
+
+| Class                               | Effect                                  |
+| ----------------------------------- | --------------------------------------- |
+| `lr-skeleton`                       | A 1 rem bar.                            |
+| `lr-skeleton--text`, `--text-short` | One line of text; a shorter last line.  |
+| `lr-skeleton--block`                | An 8 rem block, for an image or a card. |
+| `lr-skeleton--circle`               | A circle, for an avatar or logo.        |
+
+<Callout kind="note" title="On slow connections">
+  Skeletons help only when the page shell arrives first. Render real content on the server where you
+  can.
+</Callout>

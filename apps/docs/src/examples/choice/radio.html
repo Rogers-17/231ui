@@ -1,0 +1,33 @@
+<fieldset class="lr-fieldset">
+  <legend class="lr-legend">Delivery</legend>
+  <div class="lr-choice-group">
+    <div class="lr-choice">
+      <input
+        class="lr-radio"
+        type="radio"
+        id="delivery-pickup"
+        name="delivery"
+        value="pickup"
+        checked
+      />
+      <label class="lr-choice__label" for="delivery-pickup">Pick up at the shop</label>
+    </div>
+    <div class="lr-choice">
+      <input class="lr-radio" type="radio" id="delivery-home" name="delivery" value="home" />
+      <label class="lr-choice__label" for="delivery-home">Home delivery</label>
+    </div>
+    <div class="lr-choice">
+      <input
+        class="lr-radio"
+        type="radio"
+        id="delivery-later"
+        name="delivery"
+        value="later"
+        disabled
+      />
+      <label class="lr-choice__label" for="delivery-later"
+        >Scheduled delivery (not available)</label
+      >
+    </div>
+  </div>
+</fieldset>

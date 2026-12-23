@@ -1,0 +1,28 @@
+---
+title: Pagination
+description: Links between pages of results with .lr-pagination, fitting 320 px screens.
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="pagination/basic" title="Pagination" />
+
+CSS only. Pages are links, so they work without JavaScript and can be opened in a new tab. Items marked `lr-pagination__item--far` (the first and last pages and the gaps) are hidden below 30 em, so the list fits a 320 px screen.
+
+## Classes
+
+| Class                                        | Element            | Effect                                             |
+| -------------------------------------------- | ------------------ | -------------------------------------------------- |
+| `lr-pagination`                              | `<nav aria-label>` | The container.                                     |
+| `lr-pagination__list`, `lr-pagination__item` | `<ul>`, `<li>`     | The row of links.                                  |
+| `lr-pagination__item--far`                   | `<li>`             | Hidden on narrow screens.                          |
+| `lr-pagination__link`                        | `<a>`              | A 44 × 44 px link. `aria-current="page"` fills it. |
+| `lr-pagination__gap`                         | `<span>`           | The "…" between ranges.                            |
+
+## Accessibility
+
+- Name the `<nav>`, for example `aria-label="Pagination"` or "Search results pages".
+- Give number links a name such as `aria-label="Page 4"`; the visible number stays part of it.
+- Use the words "Previous" and "Next", not arrows alone. On the first or last page, leave that link out.

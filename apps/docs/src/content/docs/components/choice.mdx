@@ -1,0 +1,41 @@
+---
+title: Checkbox and radio
+description: Native checkboxes and radio buttons, sized to 24 px and coloured with the theme, using .lr-checkbox and .lr-radio.
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="choice/checkbox" title="Checkboxes" />
+
+CSS only. The controls stay native, so they work in every browser, with a keyboard, with screen readers and in forced-colours mode. The theme colour comes from `accent-color`; browsers without it (Chrome before 93, Firefox before 92, Safari before 15.4) show their own colour.
+
+## Radio buttons
+
+Group radio buttons in a `<fieldset>` with a `<legend>` that asks the question.
+
+<Example file="choice/radio" title="Radio buttons in a fieldset" />
+
+## Side by side
+
+<Example file="choice/inline" title="Inline radio buttons" />
+
+## Classes
+
+| Class                     | Element                     | Effect                                                 |
+| ------------------------- | --------------------------- | ------------------------------------------------------ |
+| `lr-choice`               | `<div>`                     | One control and its label, at least 44 px tall.        |
+| `lr-checkbox`, `lr-radio` | `<input>`                   | 24 × 24 px control in the primary colour.              |
+| `lr-choice__label`        | `<label>`                   | The label, next to the control.                        |
+| `lr-choice__hint`         | `<span>` inside the label   | A second line of help text.                            |
+| `lr-choice-group`         | `<div>` inside `<fieldset>` | Stacks choices.                                        |
+| `lr-choice-group--inline` | with `lr-choice-group`      | Puts choices side by side, wrapping on narrow screens. |
+
+Set `aria-invalid="true"` on a control to outline it in the danger colour, and show the reason as text in an `lr-error` linked with `aria-describedby`.
+
+## Accessibility
+
+- Every control needs its own `<label for>`. The whole label is a click target.
+- Put the hint inside the label so it is read with it.
+- A required checkbox (such as accepting terms) needs a visible "required" cue in its label or legend, not only the `required` attribute.

@@ -1,0 +1,35 @@
+---
+title: Dropdown
+description: '<lr-dropdown> improves a native <details> list of links or buttons: Escape, click outside and one open at a time.'
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="dropdown/basic" title="Dropdown" />
+
+A dropdown is a `<details class="lr-dropdown">` with a `<summary>` and a list of links or buttons. It opens and closes without JavaScript. `<lr-dropdown>` adds what people expect from a dropdown:
+
+- Escape closes it and returns focus to the button.
+- A click outside, moving focus away, or choosing an item closes it.
+- Opening one dropdown closes the others.
+
+It is a disclosure, not an ARIA `menu`: screen readers read it as a button that expands a list, and people move through it with Tab, like the rest of the page. Use it for navigation and simple actions.
+
+## Classes
+
+| Class                           | Element            | Effect                                                   |
+| ------------------------------- | ------------------ | -------------------------------------------------------- |
+| `lr-dropdown`                   | `<details>`        | The container.                                           |
+| `lr-dropdown__toggle`           | `<summary>`        | Hides the native marker, adds an arrow. Add `lr-button`. |
+| `lr-dropdown__panel`            | `<ul>`             | The open list.                                           |
+| `lr-dropdown--end`              | with `lr-dropdown` | Aligns the list to the end edge.                         |
+| `lr-dropdown__item`, `--danger` | `<a>`, `<button>`  | Items, 44 px tall; destructive item.                     |
+
+## API
+
+| Name        | Kind     | Description                             |
+| ----------- | -------- | --------------------------------------- |
+| `open`      | property | Opens or closes it.                     |
+| `lr-toggle` | event    | When it opens or closes. `detail.open`. |

@@ -10,10 +10,12 @@ status: experimental
 
 | Import                                            | Effect                                                         |
 | ------------------------------------------------- | -------------------------------------------------------------- |
-| `@231ui/web`                                      | Registers all three elements, and re-exports everything below. |
+| `@231ui/web`                                      | Registers all seven elements, and re-exports everything below. |
 | `@231ui/web/phone-input`                          | Registers `<lr-phone-input>` only.                             |
 | `@231ui/web/county-select`                        | Registers `<lr-county-select>` only.                           |
 | `@231ui/web/currency-input`                       | Registers `<lr-currency-input>` only.                          |
+| `@231ui/web/dialog`, `/dropdown`, `/tabs`         | Registers `<lr-dialog>`, `<lr-dropdown>` or `<lr-tabs>` only.  |
+| `@231ui/web/toast`                                | Registers `<lr-toast-region>` only, and exports `toast()`.     |
 | `@231ui/web/classes`                              | The classes and constants, without registering anything.       |
 | `@231ui/web/react`                                | JSX types for React 19 (types only).                           |
 | `@231ui/web/browser`, `@231ui/web/browser/global` | Prebuilt browser bundles (ES module and classic script).       |
@@ -22,15 +24,24 @@ Registration is idempotent: importing twice, or loading the script twice, does n
 
 ## Exports
 
-| Export                                                       | Kind      | Notes                                                                                         |
-| ------------------------------------------------------------ | --------- | --------------------------------------------------------------------------------------------- |
-| `defineElements()`                                           | function  | Registers all three elements under their default tag names.                                   |
-| `LrPhoneInput`, `LrCountySelect`, `LrCurrencyInput`          | classes   | The element classes.                                                                          |
-| `LrFormElement`                                              | class     | Shared base class of the three elements. Not for direct use.                                  |
-| `PHONE_INPUT_TAG`, `COUNTY_SELECT_TAG`, `CURRENCY_INPUT_TAG` | constants | `'lr-phone-input'`, `'lr-county-select'`, `'lr-currency-input'`.                              |
-| `PHONE_MESSAGES`, `COUNTY_MESSAGES`, `MONEY_MESSAGES`        | objects   | Default English messages by error code. Override per element with `messages` or `data-msg-*`. |
-| `ValidateEventDetail`                                        | type      | `{ valid: boolean; code: string \| null }`, the `lr-validate` event detail.                   |
-| `MessageOverrides`                                           | type      | Partial map from error code to message.                                                       |
+| Export                                                       | Kind      | Notes                                                                                                  |
+| ------------------------------------------------------------ | --------- | ------------------------------------------------------------------------------------------------------ |
+| `defineElements()`                                           | function  | Registers all seven elements under their default tag names.                                            |
+| `LrPhoneInput`, `LrCountySelect`, `LrCurrencyInput`          | classes   | The element classes.                                                                                   |
+| `LrFormElement`                                              | class     | Shared base class of the three form elements. Not for direct use.                                      |
+| `LrDialog`, `LrDropdown`, `LrTabs`, `LrToastRegion`          | classes   | The interactive element classes.                                                                       |
+| `LrInteractiveElement`                                       | class     | Shared base class of the interactive elements. Not for direct use.                                     |
+| `DIALOG_TAG`, `DROPDOWN_TAG`, `TABS_TAG`, `TOAST_REGION_TAG` | constants | `'lr-dialog'`, `'lr-dropdown'`, `'lr-tabs'`, `'lr-toast-region'`.                                      |
+| `toast(message, options)`                                    | function  | Shows a toast in the page's first region (adding one if needed). See [Toast](/docs/components/toast/). |
+| `TOAST_MESSAGES`                                             | object    | Default label of the toast close button (`CLOSE`).                                                     |
+| `PHONE_INPUT_TAG`, `COUNTY_SELECT_TAG`, `CURRENCY_INPUT_TAG` | constants | `'lr-phone-input'`, `'lr-county-select'`, `'lr-currency-input'`.                                       |
+| `PHONE_MESSAGES`, `COUNTY_MESSAGES`, `MONEY_MESSAGES`        | objects   | Default English messages by error code. Override per element with `messages` or `data-msg-*`.          |
+| `ValidateEventDetail`                                        | type      | `{ valid: boolean; code: string \| null }`, the `lr-validate` event detail.                            |
+| `MessageOverrides`                                           | type      | Partial map from error code to message.                                                                |
+| `DialogCloseDetail`                                          | type      | `{ returnValue: string }`, the `lr-close` event detail.                                                |
+| `DropdownToggleDetail`                                       | type      | `{ open: boolean }`, the `lr-toggle` event detail.                                                     |
+| `TabsChangeDetail`                                           | type      | `{ index: number; id: string }`, the `lr-change` event detail.                                         |
+| `ToastOptions`, `ToastVariant`, `ToastHandle`                | types     | `toast()` options, its variants, and its `{ close() }` result.                                         |
 
 ## Translating messages
 

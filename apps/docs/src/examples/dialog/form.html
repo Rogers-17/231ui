@@ -1,0 +1,24 @@
+<p>
+  <button
+    class="lr-button lr-button--secondary"
+    type="button"
+    data-lr-dialog-open="rename-shop"
+    hidden
+  >
+    Rename shop
+  </button>
+</p>
+<lr-dialog light-dismiss>
+  <dialog class="lr-dialog" id="rename-shop" aria-labelledby="rename-shop-title" open>
+    <h2 class="lr-dialog__title" id="rename-shop-title">Rename shop</h2>
+    <form action="#" method="get">
+      <div class="lr-field">
+        <label class="lr-label" for="shop-name">Shop name</label>
+        <input class="lr-input" id="shop-name" name="shop-name" value="Kpelle Market" />
+      </div>
+      <div class="lr-dialog__actions">
+        <button class="lr-button" type="submit">Save name</button>
+      </div>
+    </form>
+  </dialog>
+</lr-dialog>

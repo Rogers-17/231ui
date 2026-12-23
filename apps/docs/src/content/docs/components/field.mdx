@@ -41,8 +41,3 @@ Group related fields with a native `<fieldset>` and `<legend>`.
 | `lr-input--sm`, `lr-input--lg` | `<input>`                | Smaller and larger heights. Keep 44 px for touch screens.                           |
 | `lr-textarea`                  | `<textarea>`             | Multi-line text, at least 6 rem tall.                                               |
 | `lr-fieldset`, `lr-legend`     | `<fieldset>`, `<legend>` | Grouped fields.                                                                     |
-
-<Callout kind="warning" title="Known issue">
-  `.lr-field` sets `display`, which overrides the `hidden` attribute. Until this is fixed (roadmap Milestone 5), wrap
-  the field or add `[hidden] { display: none }` scoped to your container.
-</Callout>

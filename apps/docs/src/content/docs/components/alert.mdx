@@ -1,0 +1,35 @@
+---
+title: Alert
+description: Messages about the page or a task with .lr-alert, in info, success, warning and danger variants.
+status: experimental
+---
+
+import Callout from '../../../components/Callout.astro';
+import Example from '../../../components/Example.astro';
+
+<Example file="alert/variants" title="Alert variants" />
+
+CSS only. The title says what kind of message it is, so the colour is never the only signal. A thicker leading border repeats the variant colour, and moves to the other side in right-to-left text.
+
+## Roles
+
+- An alert that is in the page when it loads needs no role: it is read in order.
+- An alert added after load, such as an error after a failed request, needs `role="alert"` so it is announced at once.
+- A polite update that should not interrupt, such as "Draft saved", needs `role="status"`. For temporary messages, use a [toast](/docs/components/toast/).
+
+## Dismissible alerts
+
+Add `lr-alert--dismissible` to leave room for a close button with `lr-alert__close`. The CSS places the button; your page decides what closing does (set `hidden` on the alert, and remember the choice if it should stay closed).
+
+<Example file="alert/dismissible" title="Dismissible alert" />
+
+Give the close button a name that says what it closes, such as `aria-label="Dismiss: New delivery areas"`.
+
+## Classes
+
+| Class                                                  | Effect                                       |
+| ------------------------------------------------------ | -------------------------------------------- |
+| `lr-alert`                                             | Neutral message box.                         |
+| `lr-alert--info`, `--success`, `--warning`, `--danger` | Status colours.                              |
+| `lr-alert__title`, `lr-alert__body`                    | Title and text.                              |
+| `lr-alert--dismissible`, `lr-alert__close`             | Space for, and placement of, a close button. |

@@ -5,6 +5,8 @@ import { PAGES } from './site';
 // enhancements that need JavaScript stay hidden or explain themselves.
 test.describe('docs without JavaScript', () => {
   test('every page renders a heading, content and navigation', async ({ page }) => {
+    // One page load per page: allow for all of them.
+    test.setTimeout(PAGES.length * 3_000);
     for (const path of PAGES) {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 }), path).toBeVisible();

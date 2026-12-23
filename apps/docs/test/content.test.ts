@@ -78,9 +78,17 @@ describe('component pages', () => {
   });
 
   it('exist for every custom element', () => {
-    for (const page of ['phone-input', 'county-select', 'currency-input']) {
+    for (const page of [
+      'phone-input',
+      'county-select',
+      'currency-input',
+      'dialog',
+      'dropdown',
+      'tabs',
+    ]) {
       expect(read(join(CONTENT, 'components', `${page}.mdx`))).toContain(`<lr-${page}>`);
     }
+    expect(read(join(CONTENT, 'components', 'toast.mdx'))).toContain('<lr-toast-region>');
   });
 
   it('label every component experimental until a manual screen reader pass', () => {
