@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Added
 
+- `@231ui/css` general components: checkbox and radio (`lr-choice`, `lr-checkbox`, `lr-radio`), card, badge, alert, table, skeleton, navbar, sidebar and pagination, plus styles for the dialog, dropdown, tabs and toast elements. Navbar and sidebar menus use native `<details>` and need no JavaScript.
+- `@231ui/web` interactive elements (ADR-0011): `<lr-dialog>` (native modal `<dialog>`, readable inline without JavaScript or below the baseline), `<lr-dropdown>` (disclosure on `<details>`), `<lr-tabs>` (ARIA tabs built from stacked sections) and `<lr-toast-region>` with `toast()` and `data-lr-toast` buttons. New entry points `@231ui/web/dialog`, `/dropdown`, `/tabs`, `/toast`; React typings for the new elements.
+- Docs pages, live examples and Playwright and axe-core tests for every new component; `examples/html/components.html`.
 - Documentation website (`apps/docs`, ADR-0010): Astro 7 static site built with 231UI itself; landing page, getting started, installation, framework guides marked tested or untested, component pages with live examples and copyable code, API reference, tokens and theming, data provenance, accessibility, Pagefind search, sandboxed playground, light/dark/auto themes, mobile navigation; repository Markdown (changelog, ADRs, roadmap, contributing) rendered from source. Strict CSP with no inline scripts or styles; every page under its page-weight budget.
 - Testing: `pnpm test:docs` runs Playwright and axe-core on every docs page in both themes, in Chromium, Firefox, WebKit, mobile and without JavaScript; content tests check that every public export and CSS component is documented.
 - Developer preview distribution (ADR-0009): all packages versioned `0.1.0-alpha.0` in lockstep (`pnpm version:set`); `pnpm release:pack` builds a versioned artifact folder with package tarballs, CDN files, JSON datasets, `SHA256SUMS`, a manifest and npm/pnpm override snippets.
@@ -29,6 +32,7 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Changed
 
+- Roadmap Milestone 5 complete; owner decision 7 recorded (build all of Milestone 5).
 - Default theme: neutral black and white with a blue accent. New `gray` (0–1000) and `sky` palette scales; light: near-black text and primary buttons on white, `sky-600` accent and focus rings; dark: near-white text and primary buttons on true black, `sky-400` accent and focus rings. Status colours are unchanged. All pairs pass the contrast tests. To keep the earlier blue buttons, override `--lr-color-primary`, `--lr-color-primary-hover`, `--lr-color-primary-active` and `--lr-color-focus` (see the docs "Theming" page). The select arrow colour follows (`#7D7D7D`).
 - Documentation site redesigned for the "Caret" brand proposal: true-black dark theme by default (Light and Auto remain) with a blue accent, Geist and Geist Mono fonts (self-hosted, OFL 1.1; site only), a live decoder on the landing page that reads a phone number, an amount or a county with `@231ui/core` and labels each part, a fading dot grid and blue glow behind the hero, the caret logo and favicon. A sticky, translucent header with a hamburger menu below 1024 px (the theme select moves into the menu), and a slimmer docs menu bar on phones. Page budgets now count fonts: 90 KB landing, 100 KB other pages (ADR-0010 amended).
 - Documentation site: search opens in a dialog on every page ("/" or Ctrl/Cmd+K) with prose excerpts and blue highlights, and the `/search/` page matches it. The theme select is replaced by Dark, Light and System icons. Faster pages: no blur behind the header, pages prefetched on hover, cross-fades between pages, cached fonts, and the landing demo no longer retypes its sample after load.
@@ -51,10 +55,6 @@ All notable changes to this project are documented here. The format is based on 
 - Docs site: the search and playground "needs JavaScript" notes also show when the script fails to load, and hide once it runs.
 - Docs site: Markdown task-list checkboxes are named after their item text.
 - Docs tests: theme selector lookup is exact, and the copy-button test tolerates the Windows clipboard's line endings.
-
-### Known issues
-
-- `.lr-button`, `.lr-field` and `.lr-input-group` set `display`, which overrides the `hidden` attribute. Fix planned in Milestone 5.
 
 ### Data
 

@@ -66,14 +66,15 @@ Goal: install 231UI in a client project before the npm release. Decision: [ADR-0
 - ✅ Deployment configuration for Vercel's Git integration (`apps/docs/vercel.json`, Root Directory `apps/docs`; pushes to `main` deploy to production)
 - ⬜ First deploy to `231ui.mohammednrogers.online`: needs the "Caret" brand proposal approved in writing, approved landing copy, and the Vercel project, its `DOCS_SITE_URL` variable and the DNS record set up by the owner
 
-## Milestone 5: General UI components ⬜
+## Milestone 5: General UI components ✅ (2026-12-23)
 
-CSS first, on native elements; JavaScript only where an accessible pattern requires it. ADR-0011 decides bundle splitting and below-baseline fallbacks.
+CSS first, on native elements; JavaScript only where an accessible pattern requires it. Decision: [ADR-0011](adr/0011-interactive-components.md). Every component is **experimental** until the manual screen reader pass.
 
-- ⬜ CSS audit: restore `[hidden]` on `.lr-button`, `.lr-field` and `.lr-input-group` (known bug, AGENTS §12)
-- ⬜ CSS only: Checkbox, Radio, Textarea (audit), Card, Badge, Alert, Navbar, Sidebar, Table, Skeleton, Pagination; Button, Input, Select variants as needed
-- ⬜ Interactive: Dialog, Dropdown, Tabs, Toast (light DOM, documented no-JS and below-baseline behaviour)
-- ⬜ Size budget review with justification (CSS likely above 6 KB; forms bundle must stay within 10 KB)
+- ✅ CSS audit: `[hidden]` restored on every class that sets `display` (button, field, label, error, input, textarea, select, input group and all new components), enforced by a CSS test
+- ✅ CSS only: Checkbox and Radio (native controls, `.lr-choice`), Textarea (audited), Card, Badge, Alert, Navbar, Sidebar, Table, Skeleton, Pagination
+- ✅ Interactive: `<lr-dialog>`, `<lr-dropdown>`, `<lr-tabs>`, `<lr-toast-region>` and `toast()` (light DOM; no-JavaScript and below-baseline behaviour tested)
+- ✅ Size budget review: CSS 5.9 KB of 6 KB, web bundles 8.5 KB of 10 KB; no budget raised, no bundle split (see [performance](architecture/performance.md))
+- ✅ Docs page, live examples and browser tests for every component
 
 ## Milestone 6: Liberia-specific components ⬜
 
@@ -137,4 +138,4 @@ All required:
 4. Approve, in writing, the "Caret" brand proposal v4 (2026-12-22) or ask for changes. The first proposal was rejected on 2026-12-21, and "+231 Signal" and the indigo-and-marigold v3 on 2026-12-22.
 5. Whether maintainers may contact LTA, LISGIS and CBL on the project's behalf for data confirmation.
 6. Decided 2026-12-21: the docs site is hosted on Vercel at `231ui.mohammednrogers.online`. Still open: confirm that the Vercel plan and its terms fit 231UI's use, then import the GitHub repository in Vercel (Root Directory `apps/docs`) and add the DNS record.
-7. Which general UI components the client project needs first (orders Milestone 5).
+7. Decided 2026-12-23: build all of Milestone 5, in the roadmap's order (the client project does not set the order).

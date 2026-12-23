@@ -8,13 +8,13 @@
 
 ## What works today
 
-| Package                            | What it does                                                                                                  | Status       |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------ |
-| [`@231ui/css`](packages/css)       | Standalone stylesheet for forms and buttons. Plain HTML, **no JavaScript or build step**. 3.1 KB gzip.        | Experimental |
-| [`@231ui/tokens`](packages/tokens) | Design tokens as CSS variables, JSON and JS; light and dark themes; WCAG-checked contrast.                    | Experimental |
-| [`@231ui/core`](packages/core)     | Liberian phone validation and formatting, county lookup, exact LRD/USD money handling, for browsers and Node. | Experimental |
-| [`@231ui/data`](packages/data)     | Versioned datasets with provenance: LTA numbering plan, 15 counties, currencies. JSON for any language.       | Experimental |
-| [`@231ui/web`](packages/web)       | Custom elements: `<lr-phone-input>`, `<lr-county-select>`, `<lr-currency-input>`. One script, ~6 KB gzip.     | Experimental |
+| Package                            | What it does                                                                                                                                                                       | Status       |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| [`@231ui/css`](packages/css)       | Standalone stylesheet: forms, buttons, cards, alerts, tables, navigation and more. Plain HTML, **no JavaScript or build step**. 5.9 KB gzip.                                       | Experimental |
+| [`@231ui/tokens`](packages/tokens) | Design tokens as CSS variables, JSON and JS; light and dark themes; WCAG-checked contrast.                                                                                         | Experimental |
+| [`@231ui/core`](packages/core)     | Liberian phone validation and formatting, county lookup, exact LRD/USD money handling, for browsers and Node.                                                                      | Experimental |
+| [`@231ui/data`](packages/data)     | Versioned datasets with provenance: LTA numbering plan, 15 counties, currencies. JSON for any language.                                                                            | Experimental |
+| [`@231ui/web`](packages/web)       | Custom elements: `<lr-phone-input>`, `<lr-county-select>`, `<lr-currency-input>`, plus `<lr-dialog>`, `<lr-dropdown>`, `<lr-tabs>`, `<lr-toast-region>`. One script, ~8.5 KB gzip. | Experimental |
 
 ## Quick look
 
