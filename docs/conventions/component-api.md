@@ -71,6 +71,16 @@ Per [ADR-0001](../adr/0001-web-components-light-dom.md), elements live in light 
 
 **Servers must always re-validate** with `@231ui/core` (Node) or the JSON datasets (other languages). Client-side validation is a convenience, not a guarantee.
 
+### Interactive elements
+
+`<lr-dialog>`, `<lr-dropdown>`, `<lr-tabs>` and `<lr-toast-region>` follow [ADR-0011](../adr/0011-interactive-components.md):
+
+- They enhance native HTML (`<dialog>`, `<details>`, stacked sections with headings). Without JavaScript, and below the browser baseline, the content stays readable and usable; openers that only make sense when enhanced carry `hidden` and are shown on upgrade.
+- They share `LrInteractiveElement`: upgrade once children are parsed, warn once when markup is missing, remove listeners and undo their markup changes on disconnect.
+- Prefer native semantics to ARIA widget roles. Dropdowns are disclosures, not menus. Tabs follow the ARIA tabs pattern because there is no native equivalent.
+- Text that a component creates (toast messages, generated tab names) is set with `textContent`, never as HTML.
+- Labels of controls a component creates are overridable per instance (`messages` property, `data-msg-*` attributes).
+
 ### Properties, attributes and events
 
 - `value` (string) mirrors the native control. Typed getters expose parsed data: `phone → PhoneNumber | null`, `county → County | null`, `money → Money | null`. `errorCode` gives the current code or `null`.

@@ -14,6 +14,7 @@ Each record captures one significant decision: its context, the options consider
 | [0008](0008-form-value-contract.md)                   | Web components submit raw values; opt-in formatting and normalized hidden fields                        | Accepted                   |
 | [0009](0009-pre-release-distribution.md)              | Pre-release distribution: lockstep versions, versioned artifact folders, mandatory `@231ui/*` overrides | Accepted                   |
 | [0010](0010-documentation-site.md)                    | Static Astro documentation site built with 231UI, strict CSP, Pagefind search, sandboxed playground     | Accepted                   |
+| [0011](0011-interactive-components.md)                | Interactive components: native elements first, readable no-JS fallbacks, one bundle                     | Accepted                   |
 
 ## Template
 
