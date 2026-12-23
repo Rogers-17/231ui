@@ -4,6 +4,7 @@ import '@231ui/css/base.css';
 import '../styles/site.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import SearchDialog from '../components/SearchDialog.astro';
 import { INDEXABLE, SITE_DESCRIPTION, SITE_NAME } from '../lib/project';
 
 interface Props {
@@ -56,6 +57,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <Header />
     <slot />
     <Footer />
+    <SearchDialog />
     <div class="lr-visually-hidden" role="status" aria-live="polite" id="site-status"></div>
     <script>
       import '../scripts/site.ts';

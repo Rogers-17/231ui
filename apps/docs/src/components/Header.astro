@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
 import { HEADER_NAV, isInSection } from '../lib/nav';
 import { REPO_URL, VERSION } from '../lib/project';
 
@@ -35,7 +36,7 @@ const links = HEADER_NAV.map((item) => ({ ...item, current: isInSection(item.hre
     </nav>
 
     <div class="site-header__tools">
-      <a class="site-header__search" href="/search/">
+      <a class="site-header__search" href="/search/" data-site-search-open>
         <svg
           class="site-icon"
           viewBox="0 0 20 20"
@@ -64,16 +65,7 @@ const links = HEADER_NAV.map((item) => ({ ...item, current: isInSection(item.hre
           /
         </kbd>
       </a>
-      <div class="site-theme site-theme--bar" data-site-theme hidden>
-        <label class="site-theme__label" for="site-theme-select">
-          Theme
-        </label>
-        <select class="lr-select site-theme__select" id="site-theme-select">
-          <option value="dark">Dark</option>
-          <option value="light">Light</option>
-          <option value="auto">Auto</option>
-        </select>
-      </div>
+      <ThemeSwitch variant="bar" />
       {REPO_URL && (
         <a class="site-header__link site-header__repo" href={REPO_URL} rel="noopener">
           GitHub
@@ -104,7 +96,7 @@ const links = HEADER_NAV.map((item) => ({ ...item, current: isInSection(item.hre
                 </li>
               ))}
               <li>
-                <a class="site-menu__link" href="/search/">
+                <a class="site-menu__link" href="/search/" data-site-search-open>
                   Search
                 </a>
               </li>
@@ -117,16 +109,7 @@ const links = HEADER_NAV.map((item) => ({ ...item, current: isInSection(item.hre
               )}
             </ul>
           </nav>
-          <div class="site-theme site-theme--menu" data-site-theme hidden>
-            <label class="site-theme__label" for="site-theme-select-menu">
-              Theme
-            </label>
-            <select class="lr-select site-theme__select" id="site-theme-select-menu">
-              <option value="dark">Dark</option>
-              <option value="light">Light</option>
-              <option value="auto">Auto</option>
-            </select>
-          </div>
+          <ThemeSwitch variant="menu" />
         </div>
       </details>
     </div>

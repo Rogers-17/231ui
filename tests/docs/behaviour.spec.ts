@@ -64,22 +64,24 @@ const menuButton = (page: Page): Locator => page.locator('summary.site-menu__sum
 test.describe('theme', () => {
   test('starts dark, persists the chosen theme and returns to dark', async ({ page }) => {
     await page.goto('/docs/theming/');
-    const select = page.getByRole('combobox', { name: 'Theme', exact: true });
-    // On narrow screens the theme select lives in the hamburger menu.
+    const group = page.getByRole('group', { name: 'Theme', exact: true });
+    // On narrow screens the theme icons live in the hamburger menu.
     const reveal = async (): Promise<void> => {
       if (isMobile(page)) await menuButton(page).click();
-      await expect(select).toBeVisible();
+      await expect(group).toBeVisible();
     };
     await reveal();
     await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'dark');
-    await expect(select).toHaveValue('dark');
-    await select.selectOption('light');
+    await expect(group.getByRole('radio', { name: 'Dark' })).toBeChecked();
+    await group.getByRole('radio', { name: 'Light' }).check();
     await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'light');
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'light');
     await reveal();
-    await expect(select).toHaveValue('light');
-    await select.selectOption('dark');
+    await expect(group.getByRole('radio', { name: 'Light' })).toBeChecked();
+    await group.getByRole('radio', { name: 'System' }).check();
+    await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'auto');
+    await group.getByRole('radio', { name: 'Dark' }).check();
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-lr-theme', 'dark');
     expect(await page.evaluate(() => localStorage.getItem('231ui-docs-theme'))).toBeNull();
@@ -134,13 +136,22 @@ test.describe('navigation', () => {
     ).toBeVisible();
   });
 
-  test('"/" opens search', async ({ page }) => {
+  test('"/" and Ctrl+K open the search dialog; Escape closes it', async ({ page }) => {
     test.skip(isMobile(page), 'keyboard shortcut');
     await page.goto('/docs/getting-started/');
+    const dialog = page.getByRole('dialog', { name: 'Search the documentation' });
     await page.locator('body').press('/');
-    await expect(page).toHaveURL(/\/search\/$/);
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByLabel('Search the documentation')).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await page.locator('body').press('Control+k');
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Escape');
+    // On the /search/ page, "/" focuses the page's own field.
+    await page.goto('/search/');
     await page.locator('body').press('/');
-    await expect(page.getByLabel('Search the documentation')).toBeFocused();
+    await expect(page.locator('#site-search-page-input')).toBeFocused();
   });
 
   test('missing pages return the 404 page', async ({ page }) => {
@@ -151,12 +162,44 @@ test.describe('navigation', () => {
 });
 
 test.describe('search', () => {
-  test('finds components and announces the result count', async ({ page }) => {
+  test('the header search button opens a dialog that finds pages', async ({ page }) => {
+    await page.goto('/docs/getting-started/');
+    const button = page.locator('a.site-header__search');
+    await button.click();
+    const dialog = page.getByRole('dialog', { name: 'Search the documentation' });
+    await expect(dialog).toBeVisible();
+    await expect(page).toHaveURL(/\/docs\/getting-started\/$/);
+    await expect(dialog.getByRole('link', { name: /Getting started/ })).toBeVisible();
+    await dialog.getByLabel('Search the documentation').fill('county');
+    // The first search loads Pagefind's WebAssembly: slow on a busy machine.
+    await expect(dialog.getByRole('status')).toHaveText(/^\d+ results? for “county”$/, {
+      timeout: 15_000,
+    });
+    const result = dialog.locator(
+      '[data-site-search-results] a[href="/docs/components/county-select/"]',
+    );
+    await expect(result).toBeVisible();
+    // Results are prose: code examples are not indexed.
+    await expect(dialog.locator('[data-site-search-results]')).not.toContainText('class=');
+    if (!isMobile(page)) {
+      await page.keyboard.press('ArrowDown');
+      await expect(
+        dialog.locator('[data-site-search-results] .site-search__result').first(),
+      ).toBeFocused();
+    }
+    await dialog.getByRole('button', { name: 'Close' }).click();
+    await expect(dialog).toBeHidden();
+  });
+
+  test('the search page finds components and announces the result count', async ({ page }) => {
     await page.goto('/search/');
-    await page.getByLabel('Search the documentation').fill('county');
-    await expect(page.locator('[data-site-search-status]')).toHaveText(/^\d+ results?$/);
+    await page.locator('#site-search-page-input').fill('county');
+    await expect(page.locator('main [data-site-search-status]')).toHaveText(
+      /^\d+ results? for “county”$/,
+      { timeout: 15_000 },
+    );
     await expect(
-      page.locator('[data-site-search-results] a[href="/docs/components/county-select/"]'),
+      page.locator('main [data-site-search-results] a[href="/docs/components/county-select/"]'),
     ).toBeVisible();
   });
 });

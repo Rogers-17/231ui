@@ -1,0 +1,95 @@
+---
+// The search box, status line, suggestions and results. Used by the search
+// dialog (every page) and the /search/ page; src/scripts/search-ui.ts wires it.
+interface Props {
+  /** Prefix for ids, so two panels can share a page. */
+  id: string;
+  /** "dialog" shows a Close button; "page" reads ?q= from the URL. */
+  context: 'dialog' | 'page';
+}
+
+const { id, context } = Astro.props;
+const SUGGESTIONS = [
+  { title: 'Getting started', section: 'Guides', href: '/docs/getting-started/' },
+  { title: 'Phone input', section: 'Components', href: '/docs/components/phone-input/' },
+  { title: 'County select', section: 'Components', href: '/docs/components/county-select/' },
+  { title: 'Theming', section: 'Guides', href: '/docs/theming/' },
+];
+---
+
+<div class={`site-search site-search--${context}`} data-site-search={context}>
+  <form class="site-search__form" role="search" data-site-search-form>
+    <label class="lr-visually-hidden" for={`${id}-input`}>
+      Search the documentation
+    </label>
+    <svg
+      class="site-search__icon"
+      viewBox="0 0 20 20"
+      width="20"
+      height="20"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle
+        cx="8.5"
+        cy="8.5"
+        r="5.75"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+      ></circle>
+      <path
+        d="M13 13l4.25 4.25"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+      ></path>
+    </svg>
+    <input
+      class="site-search__input"
+      type="search"
+      id={`${id}-input`}
+      name="q"
+      placeholder="Search components, guides and data"
+      autocomplete="off"
+      spellcheck="false"
+      enterkeyhint="search"
+      data-site-search-input
+    />
+    {context === 'dialog' && (
+      <button type="button" class="site-search__close" data-site-search-close>
+        Close
+      </button>
+    )}
+  </form>
+  <div class="site-search__body" data-site-search-body>
+    <p class="site-search__status" role="status" aria-live="polite" data-site-search-status></p>
+    <div class="site-search__suggest" data-site-search-suggest>
+      <h2 class="site-search__heading">Start here</h2>
+      <ul class="site-search__results">
+        {SUGGESTIONS.map((item) => (
+          <li>
+            <a class="site-search__result" href={item.href}>
+              <span class="site-search__title">{item.title}</span>
+              <span class="site-search__section">{item.section}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <ol class="site-search__results" data-site-search-results></ol>
+  </div>
+  {context === 'dialog' && (
+    <p class="site-search__keys" aria-hidden="true">
+      <span>
+        <kbd class="site-kbd">↑</kbd> <kbd class="site-kbd">↓</kbd> move
+      </span>
+      <span>
+        <kbd class="site-kbd">Enter</kbd> open
+      </span>
+      <span>
+        <kbd class="site-kbd">Esc</kbd> close
+      </span>
+    </p>
+  )}
+</div>

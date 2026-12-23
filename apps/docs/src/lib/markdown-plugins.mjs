@@ -78,12 +78,12 @@ function codeBlockHast(highlighted, lang) {
   return {
     type: 'element',
     tagName: 'div',
-    properties: { className: ['site-code'], dataCode: '' },
+    properties: { className: ['site-code'], dataCode: '', dataPagefindIgnore: '' },
     children: [
       {
         type: 'element',
         tagName: 'div',
-        properties: { className: ['site-code__bar'], dataPagefindIgnore: '' },
+        properties: { className: ['site-code__bar'] },
         children: [
           {
             type: 'element',

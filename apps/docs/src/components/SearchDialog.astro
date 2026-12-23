@@ -1,0 +1,18 @@
+---
+// Search dialog (ADR-0010): a native modal <dialog>, opened by the header
+// search button, "/" and Ctrl/Cmd+K. Without JavaScript (or without <dialog>
+// support) the search button stays a link to /search/.
+import SearchPanel from './SearchPanel.astro';
+---
+
+<dialog
+  class="site-search-dialog"
+  id="site-search-dialog"
+  aria-labelledby="site-search-dialog-title"
+  data-site-search-dialog
+>
+  <h2 class="lr-visually-hidden" id="site-search-dialog-title">
+    Search the documentation
+  </h2>
+  <SearchPanel id="site-search-dialog" context="dialog" />
+</dialog>

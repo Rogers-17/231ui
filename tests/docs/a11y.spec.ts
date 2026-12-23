@@ -8,12 +8,16 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 test.describe('docs accessibility (axe-core)', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', 'axe results do not vary by engine');
+  // One axe scan takes several seconds per page and example pages are scanned
+  // twice; with parallel workers 30 s is not enough (ADR-0010, "Tests").
+  test.describe.configure({ timeout: 90_000 });
+  // No page-to-page fades or dialog animations while axe scans: it should see a
+  // page that is not changing.
+  test.use({ reducedMotion: 'reduce' });
 
   for (const theme of THEMES) {
     for (const path of PAGES) {
       test(`${path} (${theme})`, async ({ page }) => {
-        // Example pages run axe twice (before and after errors show): allow for that.
-        if (EXAMPLE_PAGES.includes(path)) test.slow();
         await useTheme(page, theme);
         await page.goto(path);
         await expect(page.locator('html')).toHaveAttribute('data-lr-theme', theme);

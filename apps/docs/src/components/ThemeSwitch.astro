@@ -1,0 +1,61 @@
+---
+// Theme control: three icon radios (Dark, Light, System). Hidden until
+// src/scripts/site.ts runs, because switching needs JavaScript.
+interface Props {
+  /** "bar": compact icons in the header. "menu": icons with text in the menu sheet. */
+  variant: 'bar' | 'menu';
+}
+
+const { variant } = Astro.props;
+const name = `site-theme-${variant}`;
+const OPTIONS = [
+  { value: 'dark', label: 'Dark', icon: 'moon' },
+  { value: 'light', label: 'Light', icon: 'sun' },
+  { value: 'auto', label: 'System', icon: 'system' },
+] as const;
+---
+
+<fieldset class={`site-theme site-theme--${variant}`} data-site-theme hidden>
+  <legend class={variant === 'bar' ? 'lr-visually-hidden' : 'site-theme__legend'}>Theme</legend>
+  <div class="site-theme__options">
+    {OPTIONS.map((option) => (
+      <label class="site-theme__option">
+        <input class="site-theme__input" type="radio" name={name} value={option.value} />
+        <span class="site-theme__face">
+          <svg
+            class="site-theme__icon"
+            viewBox="0 0 20 20"
+            width="16"
+            height="16"
+            aria-hidden="true"
+            focusable="false"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            {option.icon === 'moon' && (
+              <path d="M16.25 12.4A6.75 6.75 0 0 1 7.6 3.75a6.75 6.75 0 1 0 8.65 8.65Z" />
+            )}
+            {option.icon === 'sun' && (
+              <>
+                <circle cx="10" cy="10" r="3.25" />
+                <path d="M10 2.5v1.75M10 15.75v1.75M2.5 10h1.75M15.75 10h1.75M4.7 4.7l1.24 1.24M14.06 14.06l1.24 1.24M4.7 15.3l1.24-1.24M14.06 5.94l1.24-1.24" />
+              </>
+            )}
+            {option.icon === 'system' && (
+              <>
+                <rect x="2.75" y="3.75" width="14.5" height="9.75" rx="1.5" />
+                <path d="M7 16.75h6M10 13.5v3.25" />
+              </>
+            )}
+          </svg>
+          <span class={variant === 'bar' ? 'lr-visually-hidden' : 'site-theme__text'}>
+            {option.label}
+          </span>
+        </span>
+      </label>
+    ))}
+  </div>
+</fieldset>

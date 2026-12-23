@@ -1,6 +1,8 @@
-// Site behaviour (ADR-0010): theme select, menu, copy buttons, the "/" search
-// shortcut and the output of example forms. No dependencies; everything is an
+// Site behaviour (ADR-0010): theme icons, menu, copy buttons, the search
+// dialog and its shortcuts, and the output of example forms. No dependencies; everything is an
 // enhancement of HTML that already works.
+
+import { loadSearch, setupSearchPanel } from './search-ui';
 
 const THEME_KEY = '231ui-docs-theme';
 
@@ -14,28 +16,35 @@ function announce(message: string): void {
   }, 50);
 }
 
+type Theme = 'dark' | 'light' | 'auto';
+
+function toTheme(value: string | null): Theme {
+  return value === 'light' || value === 'auto' ? value : 'dark';
+}
+
 function setupTheme(): void {
-  // One select sits in the header bar (wide screens), one in the menu sheet
-  // (narrow screens); they share the same value.
-  const wrappers = [...document.querySelectorAll<HTMLElement>('[data-site-theme]')];
-  const selects = wrappers.flatMap((wrapper) => {
-    const select = wrapper.querySelector('select');
-    return select ? [select] : [];
-  });
-  if (selects.length === 0) return;
-  const current = document.documentElement.getAttribute('data-lr-theme');
-  const initial = current === 'light' || current === 'auto' ? current : 'dark';
-  for (const wrapper of wrappers) wrapper.hidden = false;
-  for (const select of selects) {
-    select.value = initial;
-    select.addEventListener('change', () => {
-      const value = select.value === 'light' || select.value === 'auto' ? select.value : 'dark';
-      for (const other of selects) other.value = value;
-      document.documentElement.setAttribute('data-lr-theme', value);
+  // Two radio groups: one in the header bar (wide screens), one in the menu
+  // sheet (narrow screens). They always show the same choice.
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-site-theme]')];
+  const radios = groups.flatMap((group) => [
+    ...group.querySelectorAll<HTMLInputElement>('input[type="radio"]'),
+  ]);
+  if (radios.length === 0) return;
+  const show = (theme: Theme): void => {
+    for (const radio of radios) radio.checked = radio.value === theme;
+  };
+  show(toTheme(document.documentElement.getAttribute('data-lr-theme')));
+  for (const group of groups) group.hidden = false;
+  for (const radio of radios) {
+    radio.addEventListener('change', () => {
+      if (!radio.checked) return;
+      const theme = toTheme(radio.value);
+      show(theme);
+      document.documentElement.setAttribute('data-lr-theme', theme);
       try {
         // Dark is the site default, so it is not stored.
-        if (value === 'dark') localStorage.removeItem(THEME_KEY);
-        else localStorage.setItem(THEME_KEY, value);
+        if (theme === 'dark') localStorage.removeItem(THEME_KEY);
+        else localStorage.setItem(THEME_KEY, theme);
       } catch {
         // Storage blocked: the choice lasts for this page only.
       }
@@ -85,19 +94,66 @@ function isTyping(target: EventTarget | null): boolean {
   return target.isContentEditable || /^(?:INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
 }
 
-function setupSearchShortcut(): void {
+/**
+ * The search dialog. Opens from [data-site-search-open] links, "/" and
+ * Ctrl/Cmd+K. Without <dialog> support the links keep going to /search/.
+ */
+function setupSearch(): void {
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-site-search]')) {
+    setupSearchPanel(panel);
+  }
+  const dialog = document.querySelector<HTMLDialogElement>('[data-site-search-dialog]');
+  const canOpen = Boolean(dialog && typeof dialog.showModal === 'function');
+  const pageInput = document.querySelector<HTMLInputElement>(
+    '[data-site-search="page"] [data-site-search-input]',
+  );
+  let opener: HTMLElement | null = null;
+
+  const open = (): void => {
+    if (!dialog || dialog.open) return;
+    opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const menu = document.querySelector<HTMLDetailsElement>('[data-site-menu]');
+    if (menu) menu.open = false;
+    void loadSearch().catch(() => undefined);
+    document.documentElement.classList.add('site-scroll-lock');
+    dialog.showModal();
+    dialog.querySelector<HTMLInputElement>('[data-site-search-input]')?.select();
+  };
+
+  if (dialog && canOpen) {
+    for (const trigger of document.querySelectorAll<HTMLElement>('[data-site-search-open]')) {
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.addEventListener('click', (event) => {
+        event.preventDefault();
+        open();
+      });
+      // Warm the index while the pointer or focus is on the button.
+      const warm = (): void => void loadSearch().catch(() => undefined);
+      trigger.addEventListener('pointerenter', warm, { once: true });
+      trigger.addEventListener('focus', warm, { once: true });
+    }
+    dialog.querySelector('[data-site-search-close]')?.addEventListener('click', () => {
+      dialog.close();
+    });
+    // A click on the backdrop lands on the <dialog> itself (its content fills it).
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('site-scroll-lock');
+      opener?.focus();
+      opener = null;
+    });
+  }
+
   document.addEventListener('keydown', (event) => {
-    if (
-      event.key !== '/' ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.altKey ||
-      isTyping(event.target)
-    )
-      return;
-    const field = document.querySelector<HTMLInputElement>('[data-site-search-input]');
+    const slash = event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey;
+    const commandK = event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey);
+    if (!commandK && (!slash || isTyping(event.target))) return;
+    if (dialog?.open) return;
     event.preventDefault();
-    if (field) field.focus();
+    if (pageInput) pageInput.focus();
+    else if (canOpen) open();
     else window.location.href = '/search/';
   });
 }
@@ -134,7 +190,7 @@ function setupExampleForms(): void {
 setupTheme();
 setupMenu();
 setupCopy();
-setupSearchShortcut();
+setupSearch();
 setupExampleForms();
 
 export {};

@@ -16,8 +16,9 @@ const label = Astro.props.label ?? codeLabel(lang);
 const html = await highlightToHtml(code, lang);
 ---
 
-<div class="site-code" data-code>
-  <div class="site-code__bar" data-pagefind-ignore>
+{/* Code stays out of the search index, so results show prose excerpts. */}
+<div class="site-code" data-code data-pagefind-ignore>
+  <div class="site-code__bar">
     <span class="site-code__lang" aria-hidden="true">
       {languageName(lang)}
     </span>
