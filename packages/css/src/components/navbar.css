@@ -1,0 +1,157 @@
+/* Navbar: site header with a brand, links and a mobile menu. No JavaScript:
+   the mobile menu is a native <details>.
+   <header class="lr-navbar">
+     <a class="lr-navbar__brand" href="/">Brand</a>
+     <nav class="lr-navbar__nav" aria-label="Main">
+       <ul class="lr-navbar__list">
+         <li><a class="lr-navbar__link" href="/" aria-current="page">Home</a></li>
+       </ul>
+     </nav>
+     <details class="lr-navbar__menu">
+       <summary class="lr-navbar__toggle">Menu</summary>
+       <nav class="lr-navbar__panel" aria-label="Main menu">…the same list…</nav>
+     </details>
+   </header>
+   Below 48em only the menu shows; from 48em only the inline links show. */
+
+.lr-navbar {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lr-space-3);
+  min-height: calc(var(--lr-control-height-md) + 2 * var(--lr-space-2));
+  padding: var(--lr-space-2) var(--lr-space-4);
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-surface);
+  border-bottom: var(--lr-border-width-thin) solid var(--lr-color-border);
+  font-family: var(--lr-font-family-sans);
+}
+
+.lr-navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lr-space-2);
+  min-height: var(--lr-control-height-md);
+  color: var(--lr-color-fg);
+  font-size: var(--lr-font-size-lg);
+  font-weight: var(--lr-font-weight-bold);
+  text-decoration: none;
+}
+
+.lr-navbar__nav {
+  display: none;
+}
+
+.lr-navbar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lr-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lr-navbar__link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: var(--lr-control-height-md);
+  padding: 0 var(--lr-space-3);
+  color: var(--lr-color-fg);
+  border-radius: var(--lr-radius-md);
+  font-size: var(--lr-font-size-md);
+  font-weight: var(--lr-font-weight-medium);
+  text-decoration: none;
+}
+
+.lr-navbar__link:hover {
+  background-color: var(--lr-color-bg-muted);
+}
+
+.lr-navbar__link[aria-current='page'] {
+  color: var(--lr-color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: var(--lr-border-width-thick);
+  text-underline-offset: 0.35em;
+}
+
+.lr-navbar__brand:focus,
+.lr-navbar__link:focus,
+.lr-navbar__toggle:focus {
+  outline: var(--lr-focus-ring-width) solid var(--lr-color-focus);
+  outline-offset: var(--lr-focus-ring-offset);
+}
+
+.lr-navbar__brand:focus:not(:focus-visible),
+.lr-navbar__link:focus:not(:focus-visible),
+.lr-navbar__toggle:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lr-navbar__menu {
+  margin-left: auto;
+}
+
+[dir='rtl'] .lr-navbar__menu {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+.lr-navbar__toggle {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: var(--lr-control-height-md);
+  padding: 0 var(--lr-space-4);
+  color: var(--lr-color-fg);
+  border: var(--lr-border-width-thin) solid var(--lr-color-border-strong);
+  border-radius: var(--lr-radius-md);
+  font-weight: var(--lr-font-weight-semibold);
+  list-style: none;
+  cursor: pointer;
+}
+
+.lr-navbar__toggle::-webkit-details-marker {
+  display: none;
+}
+
+/* The open menu drops below the bar, full width. */
+.lr-navbar__panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  z-index: 10;
+  padding: var(--lr-space-2) var(--lr-space-4) var(--lr-space-4);
+  background-color: var(--lr-color-surface);
+  border-bottom: var(--lr-border-width-thin) solid var(--lr-color-border);
+  box-shadow: var(--lr-shadow-md);
+}
+
+@media (min-width: 48em) {
+  .lr-navbar__nav {
+    display: block;
+  }
+
+  .lr-navbar__nav .lr-navbar__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .lr-navbar__menu {
+    display: none;
+  }
+}
+
+.lr-navbar[hidden],
+.lr-navbar__brand[hidden],
+.lr-navbar__nav[hidden],
+.lr-navbar__list[hidden],
+.lr-navbar__link[hidden],
+.lr-navbar__menu[hidden],
+.lr-navbar__toggle[hidden] {
+  display: none;
+}

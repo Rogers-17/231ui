@@ -1,0 +1,72 @@
+/* Tabs: <lr-tabs label="…"> around sections with class lr-tabs__panel, each
+   with a heading. Without JavaScript the sections stack. <lr-tabs> adds a
+   .lr-tabs__list of .lr-tabs__tab buttons and hides the other panels. */
+
+.lr-tabs__list {
+  display: flex;
+  gap: var(--lr-space-1);
+  margin: 0 0 var(--lr-space-4);
+  overflow-x: auto;
+  border-bottom: var(--lr-border-width-thin) solid var(--lr-color-border);
+  font-family: var(--lr-font-family-sans);
+}
+
+.lr-tabs__tab {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-height: var(--lr-control-height-md);
+  margin: 0 0 calc(-1 * var(--lr-border-width-thin));
+  padding: var(--lr-space-2) var(--lr-space-4);
+  color: var(--lr-color-fg-muted);
+  background-color: transparent;
+  border: 0;
+  /* The selected tab is underlined, not only coloured. */
+  border-bottom: var(--lr-border-width-thick) solid transparent;
+  font-family: inherit;
+  font-size: var(--lr-font-size-md);
+  font-weight: var(--lr-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lr-tabs__tab:hover {
+  color: var(--lr-color-fg);
+}
+
+.lr-tabs__tab[aria-selected='true'] {
+  color: var(--lr-color-fg);
+  border-bottom-color: var(--lr-color-primary);
+  font-weight: var(--lr-font-weight-semibold);
+}
+
+.lr-tabs__tab:focus {
+  outline: var(--lr-focus-ring-width) solid var(--lr-color-focus);
+  outline-offset: calc(-1 * var(--lr-focus-ring-width));
+}
+
+.lr-tabs__tab:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lr-tabs__panel {
+  margin: 0 0 var(--lr-space-5);
+}
+
+.lr-tabs__panel:focus {
+  outline: var(--lr-focus-ring-width) solid var(--lr-color-focus);
+  outline-offset: var(--lr-focus-ring-offset);
+}
+
+.lr-tabs__panel:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lr-tabs__list[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .lr-tabs__tab[aria-selected='true'] {
+    border-bottom-color: Highlight;
+  }
+}

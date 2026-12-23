@@ -1,0 +1,50 @@
+/* Badge: a short status label. Always text: colour is never the only signal.
+   <span class="lr-badge lr-badge--success">Paid</span> */
+
+.lr-badge {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lr-space-1);
+  max-width: 100%;
+  padding: 0.125rem var(--lr-space-2);
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-bg-muted);
+  /* Visible in forced colours, where backgrounds are dropped. */
+  border: var(--lr-border-width-thin) solid var(--lr-color-border);
+  border-radius: var(--lr-radius-full);
+  font-family: var(--lr-font-family-sans);
+  font-size: var(--lr-font-size-sm);
+  font-weight: var(--lr-font-weight-medium);
+  line-height: var(--lr-font-line-height-tight);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.lr-badge--info {
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-info-bg);
+  border-color: var(--lr-color-info);
+}
+
+.lr-badge--success {
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-success-bg);
+  border-color: var(--lr-color-success);
+}
+
+.lr-badge--warning {
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-warning-bg);
+  border-color: var(--lr-color-warning);
+}
+
+.lr-badge--danger {
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-danger-bg);
+  border-color: var(--lr-color-danger);
+}
+
+.lr-badge[hidden] {
+  display: none;
+}

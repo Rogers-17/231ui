@@ -65,6 +65,10 @@ const PAIRS: [string, string, number][] = [
   ['fg', 'success-bg', TEXT],
   ['fg', 'warning-bg', TEXT],
   ['fg', 'info-bg', TEXT],
+  // Milestone 5: neutral badge, sidebar current link, striped table rows.
+  ['fg', 'bg-muted', TEXT],
+  ['fg', 'bg-subtle', TEXT],
+  ['primary', 'bg-subtle', TEXT],
   ['fg-muted', 'bg-muted', TEXT],
   ['border-strong', 'bg', NON_TEXT],
   ['border-strong', 'surface', NON_TEXT],

@@ -1,0 +1,116 @@
+/* Dropdown: a disclosure list of links or buttons on a native <details>.
+   <lr-dropdown>
+     <details class="lr-dropdown">
+       <summary class="lr-button lr-button--secondary lr-dropdown__toggle">Actions</summary>
+       <ul class="lr-dropdown__panel">
+         <li><a class="lr-dropdown__item" href="/orders/1042/edit">Edit</a></li>
+         <li><button class="lr-dropdown__item" type="button">Duplicate</button></li>
+       </ul>
+     </details>
+   </lr-dropdown>
+   Works without JavaScript; <lr-dropdown> adds Escape and click-outside. */
+
+.lr-dropdown {
+  position: relative;
+  display: inline-block;
+  font-family: var(--lr-font-family-sans);
+}
+
+.lr-dropdown__toggle {
+  list-style: none;
+}
+
+.lr-dropdown__toggle::-webkit-details-marker {
+  display: none;
+}
+
+/* A small arrow after the label, drawn with borders (no image). */
+.lr-dropdown__toggle::after {
+  content: '';
+  width: 0.4em;
+  height: 0.4em;
+  margin-top: -0.2em;
+  border-right: var(--lr-border-width-thick) solid currentColor;
+  border-bottom: var(--lr-border-width-thick) solid currentColor;
+  transform: rotate(45deg);
+}
+
+.lr-dropdown__panel {
+  box-sizing: border-box;
+  position: absolute;
+  top: calc(100% + var(--lr-space-1));
+  left: 0;
+  z-index: 20;
+  min-width: 12rem;
+  max-width: calc(100vw - 2 * var(--lr-space-4));
+  margin: 0;
+  padding: var(--lr-space-1);
+  list-style: none;
+  background-color: var(--lr-color-surface);
+  border: var(--lr-border-width-thin) solid var(--lr-color-border-strong);
+  border-radius: var(--lr-radius-md);
+  box-shadow: var(--lr-shadow-md);
+}
+
+[dir='rtl'] .lr-dropdown__panel {
+  right: 0;
+  left: auto;
+}
+
+/* Opens towards the start edge instead, when the toggle sits at the end. */
+.lr-dropdown--end .lr-dropdown__panel {
+  right: 0;
+  left: auto;
+}
+
+[dir='rtl'] .lr-dropdown--end .lr-dropdown__panel {
+  right: auto;
+  left: 0;
+}
+
+.lr-dropdown__item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--lr-control-height-md);
+  margin: 0;
+  padding: 0 var(--lr-space-3);
+  color: var(--lr-color-fg);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--lr-radius-sm);
+  font-family: inherit;
+  font-size: var(--lr-font-size-md);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lr-dropdown__item:hover {
+  background-color: var(--lr-color-bg-muted);
+}
+
+.lr-dropdown__item:focus {
+  outline: var(--lr-focus-ring-width) solid var(--lr-color-focus);
+  outline-offset: calc(-1 * var(--lr-focus-ring-width));
+}
+
+.lr-dropdown__item:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lr-dropdown__item--danger {
+  color: var(--lr-color-danger);
+}
+
+.lr-dropdown[hidden],
+.lr-dropdown__item[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .lr-dropdown__panel {
+    border-color: CanvasText;
+  }
+}

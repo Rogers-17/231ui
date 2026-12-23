@@ -1,0 +1,109 @@
+/* Sidebar: section navigation, a vertical list of links.
+   <nav class="lr-sidebar" aria-label="Account">
+     <div class="lr-sidebar__section">
+       <p class="lr-sidebar__heading">Account</p>
+       <ul class="lr-sidebar__list">
+         <li><a class="lr-sidebar__link" href="/profile" aria-current="page">Profile</a></li>
+       </ul>
+     </div>
+   </nav>
+   On narrow screens, put it inside <details class="lr-sidebar-menu"> with a
+   <summary class="lr-sidebar-menu__toggle">: it works without JavaScript. */
+
+.lr-sidebar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lr-space-5);
+  min-width: 0;
+  font-family: var(--lr-font-family-sans);
+}
+
+.lr-sidebar__heading {
+  margin: 0 0 var(--lr-space-1);
+  padding: 0 var(--lr-space-3);
+  color: var(--lr-color-fg-muted);
+  font-size: var(--lr-font-size-sm);
+  font-weight: var(--lr-font-weight-semibold);
+  line-height: var(--lr-font-line-height-tight);
+}
+
+.lr-sidebar__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lr-sidebar__link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: var(--lr-control-height-md);
+  padding: var(--lr-space-2) var(--lr-space-3);
+  color: var(--lr-color-fg);
+  /* The leading bar marks the current page with more than colour. */
+  border-left: var(--lr-border-width-thick) solid transparent;
+  font-size: var(--lr-font-size-md);
+  line-height: var(--lr-font-line-height-tight);
+  text-decoration: none;
+}
+
+[dir='rtl'] .lr-sidebar__link {
+  border-right: var(--lr-border-width-thick) solid transparent;
+  border-left: 0;
+}
+
+.lr-sidebar__link:hover {
+  background-color: var(--lr-color-bg-muted);
+}
+
+.lr-sidebar__link[aria-current='page'] {
+  color: var(--lr-color-primary);
+  background-color: var(--lr-color-bg-subtle);
+  border-color: var(--lr-color-primary);
+  font-weight: var(--lr-font-weight-semibold);
+}
+
+.lr-sidebar__link:focus,
+.lr-sidebar-menu__toggle:focus {
+  outline: var(--lr-focus-ring-width) solid var(--lr-color-focus);
+  outline-offset: calc(-1 * var(--lr-focus-ring-width));
+}
+
+.lr-sidebar__link:focus:not(:focus-visible),
+.lr-sidebar-menu__toggle:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lr-sidebar-menu {
+  margin: 0 0 var(--lr-space-5);
+  border: var(--lr-border-width-thin) solid var(--lr-color-border);
+  border-radius: var(--lr-radius-md);
+}
+
+.lr-sidebar-menu__toggle {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: var(--lr-control-height-md);
+  padding: 0 var(--lr-space-4);
+  color: var(--lr-color-fg);
+  font-family: var(--lr-font-family-sans);
+  font-weight: var(--lr-font-weight-semibold);
+  list-style: none;
+  cursor: pointer;
+}
+
+.lr-sidebar-menu__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.lr-sidebar-menu > .lr-sidebar {
+  padding: 0 0 var(--lr-space-3);
+}
+
+.lr-sidebar[hidden],
+.lr-sidebar__link[hidden],
+.lr-sidebar-menu__toggle[hidden] {
+  display: none;
+}

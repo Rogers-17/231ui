@@ -1,0 +1,55 @@
+/* Skeleton: a placeholder while content loads. Decorative only:
+   <div class="lr-skeleton lr-skeleton--text" aria-hidden="true"></div>
+   Announce loading with text (aria-busy on the region, or a status message). */
+
+.lr-skeleton {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 1rem;
+  background-color: var(--lr-color-bg-muted);
+  border-radius: var(--lr-radius-sm);
+}
+
+.lr-skeleton--text {
+  height: 1em;
+  margin: 0.25em 0;
+}
+
+.lr-skeleton--text-short {
+  width: 60%;
+}
+
+.lr-skeleton--block {
+  height: 8rem;
+  border-radius: var(--lr-radius-md);
+}
+
+.lr-skeleton--circle {
+  width: var(--lr-control-height-lg);
+  height: var(--lr-control-height-lg);
+  border-radius: var(--lr-radius-full);
+}
+
+.lr-skeleton[hidden] {
+  display: none;
+}
+
+/* A slow pulse, only for people who have not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .lr-skeleton {
+    animation: lr-skeleton-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes lr-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (forced-colors: active) {
+  .lr-skeleton {
+    border: var(--lr-border-width-thin) solid CanvasText;
+  }
+}

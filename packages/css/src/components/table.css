@@ -1,0 +1,94 @@
+/* Table: native <table class="lr-table">. Wrap wide tables so they scroll
+   inside the wrapper, not the page:
+   <div class="lr-table-wrap" tabindex="0" role="region" aria-label="Payments">
+     <table class="lr-table">…</table>
+   </div>
+   Use <th scope="col"> and <th scope="row"> for header cells. */
+
+.lr-table-wrap {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0 0 var(--lr-space-5);
+  overflow-x: auto;
+  border: var(--lr-border-width-thin) solid var(--lr-color-border);
+  border-radius: var(--lr-radius-md);
+}
+
+.lr-table-wrap:focus {
+  outline: var(--lr-focus-ring-width) solid var(--lr-color-focus);
+  outline-offset: var(--lr-focus-ring-offset);
+}
+
+.lr-table-wrap:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lr-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-surface);
+  font-family: var(--lr-font-family-sans);
+  font-size: var(--lr-font-size-md);
+  line-height: var(--lr-font-line-height-normal);
+  text-align: left;
+}
+
+[dir='rtl'] .lr-table {
+  text-align: right;
+}
+
+.lr-table__caption {
+  padding: var(--lr-space-3) var(--lr-space-4);
+  color: var(--lr-color-fg-muted);
+  font-size: var(--lr-font-size-sm);
+  text-align: inherit;
+  caption-side: top;
+}
+
+.lr-table__head {
+  background-color: var(--lr-color-bg-subtle);
+}
+
+.lr-table__cell,
+.lr-table__header {
+  padding: var(--lr-space-3) var(--lr-space-4);
+  border-bottom: var(--lr-border-width-thin) solid var(--lr-color-border);
+  vertical-align: top;
+}
+
+.lr-table__header {
+  font-weight: var(--lr-font-weight-semibold);
+  white-space: nowrap;
+}
+
+/* Amounts, phone numbers and codes line up. */
+.lr-table__cell--numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+[dir='rtl'] .lr-table__cell--numeric {
+  text-align: left;
+}
+
+.lr-table--striped .lr-table__row:nth-child(even) {
+  background-color: var(--lr-color-bg-subtle);
+}
+
+.lr-table--compact .lr-table__cell,
+.lr-table--compact .lr-table__header {
+  padding: var(--lr-space-2) var(--lr-space-3);
+}
+
+/* No doubled border along the wrapper's bottom edge. */
+.lr-table-wrap .lr-table__row:last-child .lr-table__cell,
+.lr-table-wrap .lr-table__row:last-child .lr-table__header {
+  border-bottom: 0;
+}
+
+.lr-table-wrap .lr-table__head .lr-table__row:last-child .lr-table__header {
+  border-bottom: var(--lr-border-width-thin) solid var(--lr-color-border);
+}

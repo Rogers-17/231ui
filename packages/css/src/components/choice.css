@@ -1,0 +1,91 @@
+/* Checkbox and radio: native controls, sized and coloured.
+   <div class="lr-choice">
+     <input class="lr-checkbox" type="checkbox" id="terms">
+     <label class="lr-choice__label" for="terms">I agree</label>
+   </div>
+   The control stays native, so it works in every browser and in forced
+   colours. Browsers without accent-color show their own colour. */
+
+.lr-choice-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lr-space-1);
+  margin: 0;
+  padding: 0;
+}
+
+.lr-choice-group--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--lr-space-5);
+}
+
+.lr-choice {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lr-space-3);
+  min-height: var(--lr-control-height-md);
+  padding: var(--lr-space-2) 0;
+  font-family: var(--lr-font-family-sans);
+}
+
+.lr-checkbox,
+.lr-radio {
+  flex: 0 0 auto;
+  /* 24 px: the WCAG 2.2 minimum target size. */
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--lr-color-primary);
+  cursor: pointer;
+}
+
+.lr-checkbox:focus,
+.lr-radio:focus {
+  outline: var(--lr-focus-ring-width) solid var(--lr-color-focus);
+  outline-offset: var(--lr-focus-ring-offset);
+}
+
+.lr-checkbox:focus:not(:focus-visible),
+.lr-radio:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lr-checkbox[aria-invalid='true'],
+.lr-radio[aria-invalid='true'] {
+  outline: var(--lr-border-width-thick) solid var(--lr-color-danger);
+  outline-offset: 1px;
+}
+
+.lr-checkbox:disabled,
+.lr-radio:disabled {
+  cursor: not-allowed;
+}
+
+.lr-choice__label {
+  /* Centres one line of text on the 24 px control. */
+  padding-top: 0.125rem;
+  color: var(--lr-color-fg);
+  font-size: var(--lr-font-size-md);
+  line-height: var(--lr-font-line-height-normal);
+  cursor: pointer;
+}
+
+.lr-choice__hint {
+  display: block;
+  color: var(--lr-color-fg-muted);
+  font-size: var(--lr-font-size-sm);
+}
+
+.lr-checkbox:disabled + .lr-choice__label,
+.lr-radio:disabled + .lr-choice__label {
+  color: var(--lr-color-disabled-fg);
+  cursor: not-allowed;
+}
+
+.lr-choice-group[hidden],
+.lr-choice[hidden],
+.lr-choice__hint[hidden] {
+  display: none;
+}

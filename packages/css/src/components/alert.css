@@ -1,0 +1,87 @@
+/* Alert: a message about the page or a task.
+   <div class="lr-alert lr-alert--success">
+     <p class="lr-alert__title">Payment received</p>
+     <p class="lr-alert__body">We sent a receipt to your phone.</p>
+   </div>
+   Static alerts need no role. Use role="alert" only for an alert inserted
+   after load, and role="status" for a polite update. The title says what
+   kind of message it is: colour is never the only signal. */
+
+.lr-alert {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--lr-space-1);
+  margin: 0 0 var(--lr-space-5);
+  padding: var(--lr-space-4) var(--lr-space-5);
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-bg-subtle);
+  border: var(--lr-border-width-thin) solid var(--lr-color-border-strong);
+  /* The leading bar repeats the variant colour beside the text. */
+  border-left-width: 0.25rem;
+  border-radius: var(--lr-radius-md);
+  font-family: var(--lr-font-family-sans);
+  font-size: var(--lr-font-size-md);
+  line-height: var(--lr-font-line-height-normal);
+}
+
+[dir='rtl'] .lr-alert {
+  border-left-width: var(--lr-border-width-thin);
+  border-right-width: 0.25rem;
+}
+
+.lr-alert--info {
+  background-color: var(--lr-color-info-bg);
+  border-color: var(--lr-color-info);
+}
+
+.lr-alert--success {
+  background-color: var(--lr-color-success-bg);
+  border-color: var(--lr-color-success);
+}
+
+.lr-alert--warning {
+  background-color: var(--lr-color-warning-bg);
+  border-color: var(--lr-color-warning);
+}
+
+.lr-alert--danger {
+  background-color: var(--lr-color-danger-bg);
+  border-color: var(--lr-color-danger);
+}
+
+.lr-alert__title {
+  margin: 0;
+  font-weight: var(--lr-font-weight-semibold);
+  line-height: var(--lr-font-line-height-tight);
+}
+
+.lr-alert__body {
+  margin: 0;
+}
+
+/* Optional close button, wired up by the page. Leaves room for itself. */
+.lr-alert--dismissible {
+  padding-right: calc(var(--lr-control-height-md) + var(--lr-space-3));
+}
+
+[dir='rtl'] .lr-alert--dismissible {
+  padding-right: var(--lr-space-5);
+  padding-left: calc(var(--lr-control-height-md) + var(--lr-space-3));
+}
+
+.lr-alert__close {
+  position: absolute;
+  top: var(--lr-space-1);
+  right: var(--lr-space-1);
+}
+
+[dir='rtl'] .lr-alert__close {
+  right: auto;
+  left: var(--lr-space-1);
+}
+
+.lr-alert[hidden] {
+  display: none;
+}

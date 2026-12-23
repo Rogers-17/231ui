@@ -1,0 +1,88 @@
+/* Pagination: links between pages of results.
+   <nav class="lr-pagination" aria-label="Pagination">
+     <ul class="lr-pagination__list">
+       <li class="lr-pagination__item"><a class="lr-pagination__link" href="?page=3" rel="prev">Previous</a></li>
+       <li class="lr-pagination__item lr-pagination__item--far"><a class="lr-pagination__link" href="?page=1" aria-label="Page 1">1</a></li>
+       <li class="lr-pagination__item"><a class="lr-pagination__link" href="?page=4" aria-current="page" aria-label="Page 4">4</a></li>
+       <li class="lr-pagination__item"><a class="lr-pagination__link" href="?page=5" rel="next">Next</a></li>
+     </ul>
+   </nav>
+   Items marked --far are hidden below 30em, so 320 px screens fit. */
+
+.lr-pagination {
+  font-family: var(--lr-font-family-sans);
+}
+
+.lr-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lr-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lr-pagination__link,
+.lr-pagination__gap {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--lr-control-height-md);
+  min-height: var(--lr-control-height-md);
+  padding: 0 var(--lr-space-3);
+  color: var(--lr-color-fg);
+  border: var(--lr-border-width-thin) solid transparent;
+  border-radius: var(--lr-radius-md);
+  font-size: var(--lr-font-size-md);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.lr-pagination__gap {
+  color: var(--lr-color-fg-muted);
+}
+
+.lr-pagination__link:hover {
+  background-color: var(--lr-color-bg-muted);
+}
+
+/* Current page: filled and bold, not colour alone. */
+.lr-pagination__link[aria-current='page'] {
+  color: var(--lr-color-on-primary);
+  background-color: var(--lr-color-primary);
+  font-weight: var(--lr-font-weight-bold);
+}
+
+.lr-pagination__link[aria-disabled='true'] {
+  color: var(--lr-color-disabled-fg);
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.lr-pagination__link:focus {
+  outline: var(--lr-focus-ring-width) solid var(--lr-color-focus);
+  outline-offset: var(--lr-focus-ring-offset);
+}
+
+.lr-pagination__link:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lr-pagination__item--far {
+  display: none;
+}
+
+@media (min-width: 30em) {
+  .lr-pagination__item--far {
+    display: list-item;
+  }
+}
+
+.lr-pagination__list[hidden],
+.lr-pagination__item[hidden],
+.lr-pagination__link[hidden],
+.lr-pagination__gap[hidden] {
+  display: none;
+}

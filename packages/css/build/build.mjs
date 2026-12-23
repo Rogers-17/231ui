@@ -10,7 +10,27 @@ import { fileURLToPath } from 'node:url';
 import { transform } from 'lightningcss';
 
 // Order matters: later components may refine earlier ones.
-export const COMPONENTS = ['field', 'input', 'select', 'button', 'input-group', 'utilities'];
+export const COMPONENTS = [
+  'field',
+  'input',
+  'select',
+  'button',
+  'input-group',
+  'choice',
+  'card',
+  'badge',
+  'alert',
+  'table',
+  'skeleton',
+  'navbar',
+  'sidebar',
+  'pagination',
+  'dialog',
+  'dropdown',
+  'tabs',
+  'toast',
+  'utilities',
+];
 
 // Baseline browsers (see docs/adr/0003). Encoded as major << 16.
 const TARGETS = {

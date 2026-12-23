@@ -1,0 +1,119 @@
+/* Toast: <lr-toast-region> fills itself with .lr-toast messages. Text and a
+   close button only; the variant also shows as a leading bar, and the
+   message text says what happened (colour is never the only signal). */
+
+.lr-toast-region {
+  position: fixed;
+  right: var(--lr-space-4);
+  bottom: var(--lr-space-4);
+  left: var(--lr-space-4);
+  z-index: 50;
+  pointer-events: none;
+}
+
+.lr-toast-region__stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--lr-space-2);
+}
+
+[dir='rtl'] .lr-toast-region__stack {
+  align-items: flex-start;
+}
+
+.lr-toast {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lr-space-3);
+  width: 24rem;
+  max-width: 100%;
+  padding: var(--lr-space-3) var(--lr-space-2) var(--lr-space-3) var(--lr-space-4);
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-surface);
+  border: var(--lr-border-width-thin) solid var(--lr-color-border-strong);
+  border-left-width: 0.25rem;
+  border-radius: var(--lr-radius-md);
+  box-shadow: var(--lr-shadow-md);
+  font-family: var(--lr-font-family-sans);
+  pointer-events: auto;
+}
+
+[dir='rtl'] .lr-toast {
+  padding: var(--lr-space-3) var(--lr-space-4) var(--lr-space-3) var(--lr-space-2);
+  border-left-width: var(--lr-border-width-thin);
+  border-right-width: 0.25rem;
+}
+
+.lr-toast--info {
+  border-color: var(--lr-color-info);
+}
+
+.lr-toast--success {
+  border-color: var(--lr-color-success);
+}
+
+.lr-toast--warning {
+  border-color: var(--lr-color-warning);
+}
+
+.lr-toast--danger {
+  border-color: var(--lr-color-danger);
+}
+
+.lr-toast__message {
+  flex: 1 1 auto;
+  margin: 0;
+  padding-top: var(--lr-space-1);
+  font-size: var(--lr-font-size-md);
+  line-height: var(--lr-font-line-height-normal);
+}
+
+.lr-toast__close {
+  flex: 0 0 auto;
+  width: var(--lr-control-height-sm);
+  height: var(--lr-control-height-sm);
+  margin: 0;
+  padding: 0;
+  color: var(--lr-color-fg-muted);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--lr-radius-sm);
+  font-family: inherit;
+  font-size: var(--lr-font-size-xl);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lr-toast__close:hover {
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-bg-muted);
+}
+
+.lr-toast__close:focus {
+  outline: var(--lr-focus-ring-width) solid var(--lr-color-focus);
+  outline-offset: 0;
+}
+
+.lr-toast__close:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lr-toast-region__stack[hidden],
+.lr-toast[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lr-toast {
+    animation: lr-toast-in var(--lr-duration-normal) var(--lr-easing-standard);
+  }
+}
+
+@keyframes lr-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

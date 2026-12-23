@@ -1,0 +1,97 @@
+/* Dialog: <lr-dialog><dialog class="lr-dialog" id="…" open>…</dialog></lr-dialog>.
+   Without JavaScript, or below the browser baseline, the open dialog is a
+   normal section of the page. <lr-dialog> closes it on upgrade, adds
+   data-lr-modal and opens it as a modal on demand. No display value is set on
+   .lr-dialog, so the browser keeps hiding a closed dialog. */
+
+.lr-dialog {
+  box-sizing: border-box;
+  position: static;
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 var(--lr-space-5);
+  padding: var(--lr-space-6);
+  color: var(--lr-color-fg);
+  background-color: var(--lr-color-surface);
+  border: var(--lr-border-width-thin) solid var(--lr-color-border);
+  border-radius: var(--lr-radius-lg);
+  font-family: var(--lr-font-family-sans);
+  font-size: var(--lr-font-size-md);
+  line-height: var(--lr-font-line-height-normal);
+}
+
+/* Browsers without <dialog> treat it as an unknown, inline element. */
+.lr-dialog[open] {
+  display: block;
+}
+
+.lr-dialog[hidden] {
+  display: none;
+}
+
+/* As a modal: centred, within the viewport, scrolling inside. These restate
+   the browser's own modal dialog styles, which the rule above overrides. */
+.lr-dialog[data-lr-modal] {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 32rem;
+  max-width: calc(100% - 2 * var(--lr-space-4));
+  height: auto;
+  max-height: calc(100% - 2 * var(--lr-space-4));
+  margin: auto;
+  overflow: auto;
+  box-shadow: var(--lr-shadow-md);
+}
+
+.lr-dialog--wide[data-lr-modal] {
+  width: 48rem;
+}
+
+/* Canvas is the fallback where ::backdrop does not inherit custom properties
+   (Chrome before 122); it is the page colour in the current colour scheme. */
+.lr-dialog::backdrop {
+  background-color: var(--lr-color-bg, Canvas);
+  opacity: 0.85;
+}
+
+.lr-dialog__title {
+  margin: 0 0 var(--lr-space-3);
+  color: var(--lr-color-fg);
+  font-size: var(--lr-font-size-xl);
+  font-weight: var(--lr-font-weight-semibold);
+  line-height: var(--lr-font-line-height-tight);
+}
+
+.lr-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--lr-space-3);
+  margin-top: var(--lr-space-6);
+}
+
+.lr-dialog__actions[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lr-dialog[data-lr-modal][open] {
+    animation: lr-dialog-in var(--lr-duration-normal) var(--lr-easing-standard);
+  }
+}
+
+@keyframes lr-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .lr-dialog[data-lr-modal] {
+    border-color: CanvasText;
+  }
+}
