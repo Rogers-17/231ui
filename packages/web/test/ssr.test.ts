@@ -13,6 +13,12 @@ describe('server-side import', () => {
     await import('@231ui/web/phone-input');
     await import('@231ui/web/county-select');
     await import('@231ui/web/currency-input');
+    await import('@231ui/web/dialog');
+    await import('@231ui/web/dropdown');
+    await import('@231ui/web/tabs');
+    const toast = await import('@231ui/web/toast');
+    expect(toast.TOAST_REGION_TAG).toBe('lr-toast-region');
+    expect(typeof toast.toast).toBe('function');
     const classes = await import('@231ui/web/classes');
 
     expect(index.PHONE_INPUT_TAG).toBe('lr-phone-input');

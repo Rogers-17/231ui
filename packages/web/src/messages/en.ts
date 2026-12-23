@@ -24,3 +24,8 @@ export const MONEY_MESSAGES: Readonly<Record<MoneyErrorCode, string>> = {
   NEGATIVE_NOT_ALLOWED: 'Enter an amount of zero or more.',
   UNSUPPORTED_CURRENCY: 'Choose LRD or USD.',
 };
+
+/** Labels of controls the interactive elements create. */
+export const TOAST_MESSAGES: Readonly<Record<'CLOSE', string>> = {
+  CLOSE: 'Close notification',
+};

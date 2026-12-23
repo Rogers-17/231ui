@@ -6,7 +6,15 @@
 // Activate once per project, for example in src/231ui.d.ts:
 //   import type {} from '@231ui/web/react';
 import type { DetailedHTMLProps, HTMLAttributes } from 'react';
-import type { LrCountySelect, LrCurrencyInput, LrPhoneInput } from './classes.js';
+import type {
+  LrCountySelect,
+  LrCurrencyInput,
+  LrDialog,
+  LrDropdown,
+  LrPhoneInput,
+  LrTabs,
+  LrToastRegion,
+} from './classes.js';
 
 /** Attributes shared by every 231UI form element. */
 export type LrElementProps<T extends HTMLElement> = DetailedHTMLProps<HTMLAttributes<T>, T> & {
@@ -32,6 +40,22 @@ export type LrCurrencyInputProps = LrElementProps<LrCurrencyInput> & {
   'allow-negative'?: boolean;
 };
 
+/** Attributes of the interactive elements. */
+export type LrDialogProps = DetailedHTMLProps<HTMLAttributes<LrDialog>, LrDialog> & {
+  'light-dismiss'?: boolean;
+};
+
+export type LrDropdownProps = DetailedHTMLProps<HTMLAttributes<LrDropdown>, LrDropdown>;
+
+export type LrTabsProps = DetailedHTMLProps<HTMLAttributes<LrTabs>, LrTabs> & {
+  label?: string;
+  selected?: number | string;
+};
+
+export type LrToastRegionProps = DetailedHTMLProps<HTMLAttributes<LrToastRegion>, LrToastRegion> & {
+  'data-msg-close'?: string;
+};
+
 declare module 'react' {
   // eslint-disable-next-line @typescript-eslint/no-namespace -- React's JSX namespace must be augmented
   namespace JSX {
@@ -39,6 +63,10 @@ declare module 'react' {
       'lr-phone-input': LrPhoneInputProps;
       'lr-county-select': LrCountySelectProps;
       'lr-currency-input': LrCurrencyInputProps;
+      'lr-dialog': LrDialogProps;
+      'lr-dropdown': LrDropdownProps;
+      'lr-tabs': LrTabsProps;
+      'lr-toast-region': LrToastRegionProps;
     }
   }
 }

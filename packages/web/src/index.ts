@@ -4,5 +4,9 @@
 import './define/phone-input.js';
 import './define/county-select.js';
 import './define/currency-input.js';
+import './define/dialog.js';
+import './define/dropdown.js';
+import './define/tabs.js';
+import './define/toast.js';
 
 export * from './classes.js';

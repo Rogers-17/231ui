@@ -38,6 +38,26 @@
       "types": "./dist/define/currency-input.d.ts",
       "default": "./dist/define/currency-input.js"
     },
+    "./dialog": {
+      "@231ui/source": "./src/define/dialog.ts",
+      "types": "./dist/define/dialog.d.ts",
+      "default": "./dist/define/dialog.js"
+    },
+    "./dropdown": {
+      "@231ui/source": "./src/define/dropdown.ts",
+      "types": "./dist/define/dropdown.d.ts",
+      "default": "./dist/define/dropdown.js"
+    },
+    "./tabs": {
+      "@231ui/source": "./src/define/tabs.ts",
+      "types": "./dist/define/tabs.d.ts",
+      "default": "./dist/define/tabs.js"
+    },
+    "./toast": {
+      "@231ui/source": "./src/define/toast.ts",
+      "types": "./dist/define/toast.d.ts",
+      "default": "./dist/define/toast.js"
+    },
     "./react": {
       "@231ui/source": "./src/react.ts",
       "types": "./dist/react.d.ts"
