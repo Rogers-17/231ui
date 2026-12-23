@@ -75,7 +75,24 @@ The site is set in Geist and Geist Mono (SIL Open Font License 1.1, by Vercel), 
 
 ### Landing decoder
 
-The landing page's demo (`src/components/Decoder.astro`, `src/scripts/decoder.ts`) reads a phone number, an amount or a county with `@231ui/core` and labels each part. It is rendered at build time in its finished state, so it reads correctly without JavaScript. The script only draws what core returns: no validation logic lives in the site, the LTA allocation holder is never shown, and nothing typed is stored or sent. Its status line is a polite live region that updates once typing pauses; the digit slots and brackets are decorative. Reduced motion skips the self-typing intro.
+The landing page's demo (`src/components/Decoder.astro`, `src/scripts/decoder.ts`) reads a phone number, an amount or a county with `@231ui/core` and labels each part. It is rendered at build time in its finished state, so it reads correctly without JavaScript. The script only draws what core returns: no validation logic lives in the site, the LTA allocation holder is never shown, and nothing typed is stored or sent. Its status line is a polite live region that updates once typing pauses; the digit slots and brackets are decorative. It shows its finished sample on load and changes only when someone types: an earlier intro that cleared and retyped the sample made the hero redraw for about two seconds after load, which read as slow loading.
+
+### Search dialog and theme icons
+
+- Search is a native modal `<dialog>` on every page (`SearchDialog.astro`), opened by the header search button, "/" and Ctrl/Cmd+K. It and the `/search/` page share `SearchPanel.astro` and `src/scripts/search-ui.ts`. Pagefind loads when the dialog first opens, or when the search button is hovered or focused. The search button is a link to `/search/`, so search still works without JavaScript or `<dialog>` support. The field's label is visually hidden: the dialog's purpose, the search icon and the placeholder make it clear, and the dialog is named "Search the documentation".
+- Code blocks and live example previews carry `data-pagefind-ignore`, so results show prose excerpts.
+- The theme control is three icon radios (Dark, Light, System) in a fieldset named "Theme" (`ThemeSwitch.astro`): in the header from 1024 px, with text labels in the menu below that.
+
+### Performance
+
+- No `backdrop-filter` on the sticky header: it was the largest rendering cost on docs pages.
+- Astro prefetch (`prefetchAll`, hover strategy): pages load in the background on hover or focus. HTML is served with `Cache-Control: public, max-age=60`: browsers reuse a prefetched page only when it is fresh (measured: `max-age=0`, with or without `stale-while-revalidate`, refetches on click). The cost is that a visitor may see a page up to 60 seconds old just after a deploy.
+- Same-site navigations cross-fade with CSS cross-document view transitions, only when reduced motion is off.
+- Fonts are cached for a year (`immutable`). **Rename a font file when replacing it.**
+
+### Tests
+
+The axe spec runs with a 90-second timeout per test and reduced motion: one scan takes several seconds per page, and example pages are scanned twice.
 
 ### Hosting
 

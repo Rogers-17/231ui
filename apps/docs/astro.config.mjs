@@ -19,6 +19,9 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'never' },
   compressHTML: true,
+  // Pages load in the background on hover or focus (tap on touch), so a click
+  // usually finds the next page ready. A bundled module script: CSP-safe.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   devToolbar: { enabled: false },
   markdown: {
     syntaxHighlight: false,

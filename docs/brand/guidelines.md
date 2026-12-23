@@ -117,7 +117,7 @@ Primary buttons are black on the light theme and near-white on the dark theme. B
 
 ## 9. Motion
 
-One orchestrated moment per page: the decoder types a sample number, the slots fill and the brackets draw in. Nothing else animates on its own. Reduced motion turns all of it off; the decoder then shows its finished state.
+Motion answers what people do. Pages open finished: the decoder shows its sample at once, and its slots fill and brackets draw in only as you type. Pages cross-fade into each other where the browser supports it, and the menu and search dialog fade in when opened. Nothing animates on its own after load. Reduced motion turns all of it off.
 
 ## 10. Iconography and imagery
 

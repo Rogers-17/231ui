@@ -55,7 +55,7 @@ function fillSlots(container: HTMLElement, digits: string, count: number, popAt:
   container.replaceChildren(...slots);
 }
 
-function setupPhone(root: HTMLElement): { type: (text: string) => void; stop: () => void } | null {
+function setupPhone(root: HTMLElement): void {
   const input = root.querySelector<HTMLInputElement>('#decoder-phone-input');
   const readout = byData(root, 'decoder-readout');
   const lead = byData(root, 'decoder-lead');
@@ -65,7 +65,7 @@ function setupPhone(root: HTMLElement): { type: (text: string) => void; stop: ()
   const e164 = byData(root, 'decoder-e164');
   const status = root.querySelector<HTMLElement>('#decoder-phone-status');
   if (!input || !readout || !lead || !rest || !leadBracket || !leadLabel || !e164 || !status) {
-    return null;
+    return;
   }
   const say = statusWriter(status);
   let previous = 0;
@@ -114,39 +114,11 @@ function setupPhone(root: HTMLElement): { type: (text: string) => void; stop: ()
     }
   };
 
-  let timer = 0;
-  const stop = (): void => {
-    window.clearTimeout(timer);
-    timer = 0;
-  };
-  const type = (text: string): void => {
-    let index = 0;
-    const step = (): void => {
-      index += 1;
-      input.value = text.slice(0, index);
-      render();
-      if (index < text.length) timer = window.setTimeout(step, text[index] === ' ' ? 40 : 95);
-      else timer = 0;
-    };
-    input.value = '';
-    render();
-    timer = window.setTimeout(step, 600);
-  };
-
-  input.addEventListener('input', () => {
-    stop();
-    render();
-  });
-  input.addEventListener('focus', () => {
-    if (timer) {
-      stop();
-      input.value = SAMPLE;
-      render();
-    }
-  });
+  // The sample is already drawn at build time, so the page never redraws the
+  // hero after load (that read as slow loading); it changes only when you type.
+  input.addEventListener('input', render);
   input.value = SAMPLE;
   render();
-  return { type, stop };
 }
 
 function setupMoney(root: HTMLElement): void {
@@ -235,7 +207,7 @@ function setupCounty(root: HTMLElement): void {
   });
 }
 
-function setupTabs(root: HTMLElement, onChange: () => void): void {
+function setupTabs(root: HTMLElement): void {
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const select = (tab: HTMLButtonElement): void => {
     for (const other of tabs) {
@@ -245,7 +217,6 @@ function setupTabs(root: HTMLElement, onChange: () => void): void {
       const panel = document.getElementById(other.getAttribute('aria-controls') ?? '');
       if (panel) panel.hidden = !on;
     }
-    onChange();
   };
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => select(tab));
@@ -276,12 +247,8 @@ if (root) {
   for (const element of root.querySelectorAll<HTMLElement>('[data-site-no-js]')) {
     element.hidden = true;
   }
-  const phone = setupPhone(root);
+  setupPhone(root);
   setupMoney(root);
   setupCounty(root);
-  setupTabs(root, () => phone?.stop());
-  // The page's one orchestrated moment. Reduced motion keeps the finished sample.
-  if (phone && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    phone.type(SAMPLE);
-  }
+  setupTabs(root);
 }
