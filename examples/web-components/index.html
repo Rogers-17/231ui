@@ -106,6 +106,57 @@
       <output id="result" for="form" aria-live="polite"
         >Submit the form to see the form data.</output
       >
+
+      <h2>Interactive components</h2>
+      <p>
+        <button
+          class="lr-button lr-button--secondary"
+          type="button"
+          data-lr-dialog-open="payment-help"
+          hidden
+        >
+          How payment works
+        </button>
+        <button
+          class="lr-button lr-button--secondary"
+          type="button"
+          data-lr-toast="Details saved as a draft."
+          data-lr-toast-variant="success"
+        >
+          Save draft
+        </button>
+      </p>
+      <lr-dialog light-dismiss>
+        <dialog class="lr-dialog" id="payment-help" aria-labelledby="payment-help-title" open>
+          <h3 class="lr-dialog__title" id="payment-help-title">How payment works</h3>
+          <p>You pay the rider on delivery, in Liberian or US dollars.</p>
+          <div class="lr-dialog__actions">
+            <button class="lr-button" type="button" data-lr-dialog-close>Got it</button>
+          </div>
+        </dialog>
+      </lr-dialog>
+
+      <lr-dropdown>
+        <details class="lr-dropdown">
+          <summary class="lr-button lr-button--secondary lr-dropdown__toggle">More options</summary>
+          <ul class="lr-dropdown__panel">
+            <li><a class="lr-dropdown__item" href="#form">Back to the form</a></li>
+            <li><a class="lr-dropdown__item" href="../html/components.html">CSS components</a></li>
+          </ul>
+        </details>
+      </lr-dropdown>
+
+      <lr-tabs label="Delivery options">
+        <section class="lr-tabs__panel" id="option-pickup">
+          <h3 class="lr-tabs__heading">Pick up</h3>
+          <p>Collect your order at the shop, the same day.</p>
+        </section>
+        <section class="lr-tabs__panel" id="option-delivery">
+          <h3 class="lr-tabs__heading">Delivery</h3>
+          <p>A rider brings it to you. Add a landmark to help them find you.</p>
+        </section>
+      </lr-tabs>
+      <lr-toast-region></lr-toast-region>
     </main>
 
     <script>

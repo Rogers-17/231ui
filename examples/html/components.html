@@ -1,0 +1,301 @@
+<!doctype html>
+<!--
+  231UI general components, CSS only: no JavaScript, no npm, no build step.
+  Open this file directly in a browser after `pnpm build` (which produces the CSS).
+  All names, numbers and amounts are illustrative.
+-->
+<html lang="en" data-lr-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>General components · 231UI plain HTML example</title>
+    <link rel="stylesheet" href="../../packages/css/dist/231ui.min.css" />
+    <link rel="stylesheet" href="../../packages/css/dist/base.min.css" />
+    <style>
+      /* Page layout only. Everything else comes from 231UI. */
+      main {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: var(--lr-space-6) var(--lr-space-4);
+      }
+      section {
+        margin-bottom: var(--lr-space-10);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+        gap: var(--lr-space-4);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--lr-space-2);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="lr-navbar">
+      <a class="lr-navbar__brand" href="#top">Kpelle Market</a>
+      <nav class="lr-navbar__nav" aria-label="Main">
+        <ul class="lr-navbar__list">
+          <li><a class="lr-navbar__link" href="#top" aria-current="page">Home</a></li>
+          <li><a class="lr-navbar__link" href="#display">Orders</a></li>
+          <li><a class="lr-navbar__link" href="#navigation">Account</a></li>
+        </ul>
+      </nav>
+      <details class="lr-navbar__menu">
+        <summary class="lr-navbar__toggle">Menu</summary>
+        <nav class="lr-navbar__panel" aria-label="Main menu">
+          <ul class="lr-navbar__list">
+            <li><a class="lr-navbar__link" href="#top" aria-current="page">Home</a></li>
+            <li><a class="lr-navbar__link" href="#display">Orders</a></li>
+            <li><a class="lr-navbar__link" href="#navigation">Account</a></li>
+          </ul>
+        </nav>
+      </details>
+    </header>
+
+    <main id="top">
+      <h1>General components</h1>
+      <p>
+        Every component on this page is plain HTML with the 231UI stylesheet. Nothing here needs
+        JavaScript.
+      </p>
+
+      <section aria-labelledby="forms">
+        <h2 id="forms">Checkbox and radio</h2>
+        <form action="#" method="get">
+          <fieldset class="lr-fieldset">
+            <legend class="lr-legend">Delivery</legend>
+            <div class="lr-choice-group">
+              <div class="lr-choice">
+                <input
+                  class="lr-radio"
+                  type="radio"
+                  id="delivery-pickup"
+                  name="delivery"
+                  value="pickup"
+                  checked
+                />
+                <label class="lr-choice__label" for="delivery-pickup">
+                  Pick up at the shop
+                  <span class="lr-choice__hint">Ready the same day</span>
+                </label>
+              </div>
+              <div class="lr-choice">
+                <input
+                  class="lr-radio"
+                  type="radio"
+                  id="delivery-home"
+                  name="delivery"
+                  value="home"
+                />
+                <label class="lr-choice__label" for="delivery-home">Home delivery</label>
+              </div>
+              <div class="lr-choice">
+                <input
+                  class="lr-radio"
+                  type="radio"
+                  id="delivery-later"
+                  name="delivery"
+                  value="later"
+                  disabled
+                />
+                <label class="lr-choice__label" for="delivery-later"
+                  >Scheduled delivery (not available)</label
+                >
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="lr-choice">
+            <input class="lr-checkbox" type="checkbox" id="updates" name="updates" />
+            <label class="lr-choice__label" for="updates">Send me order updates by SMS</label>
+          </div>
+
+          <div class="lr-field">
+            <label class="lr-label" for="notes"
+              >Delivery notes <span class="lr-label__optional">(optional)</span></label
+            >
+            <p class="lr-hint" id="notes-hint">A landmark helps the rider find you.</p>
+            <textarea
+              class="lr-textarea"
+              id="notes"
+              name="notes"
+              aria-describedby="notes-hint"
+            ></textarea>
+          </div>
+
+          <p><button class="lr-button" type="submit">Save</button></p>
+        </form>
+      </section>
+
+      <section aria-labelledby="display">
+        <h2 id="display">Card, badge and alert</h2>
+
+        <div class="lr-alert lr-alert--success">
+          <p class="lr-alert__title">Order placed</p>
+          <p class="lr-alert__body">Order 1042 is confirmed. Payment is due on delivery.</p>
+        </div>
+        <div class="lr-alert lr-alert--warning">
+          <p class="lr-alert__title">Check your address</p>
+          <p class="lr-alert__body">The county does not match the community you entered.</p>
+        </div>
+
+        <div class="grid">
+          <article class="lr-card lr-card--interactive">
+            <div class="lr-card__body">
+              <h3 class="lr-card__title">
+                <a class="lr-card__link" href="#order-1042">Order 1042</a>
+              </h3>
+              <p>3 items · L$1,500.00</p>
+              <span class="lr-badge lr-badge--success">Paid</span>
+            </div>
+          </article>
+          <article class="lr-card">
+            <div class="lr-card__body">
+              <h3 class="lr-card__title">Order 1041</h3>
+              <p>1 item · US$25.00</p>
+              <span class="lr-badge lr-badge--warning">Awaiting payment</span>
+            </div>
+            <div class="lr-card__footer">
+              <a class="lr-button lr-button--secondary" href="#order-1041">View order</a>
+            </div>
+          </article>
+        </div>
+
+        <h3>Badges</h3>
+        <p class="row">
+          <span class="lr-badge">Draft</span>
+          <span class="lr-badge lr-badge--info">New</span>
+          <span class="lr-badge lr-badge--success">Paid</span>
+          <span class="lr-badge lr-badge--warning">Pending</span>
+          <span class="lr-badge lr-badge--danger">Failed</span>
+        </p>
+
+        <h3>Loading</h3>
+        <div aria-busy="true">
+          <p class="lr-visually-hidden">Loading orders</p>
+          <div class="lr-skeleton lr-skeleton--text" aria-hidden="true"></div>
+          <div
+            class="lr-skeleton lr-skeleton--text lr-skeleton--text-short"
+            aria-hidden="true"
+          ></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="table-heading">
+        <h2 id="table-heading">Table</h2>
+        <div class="lr-table-wrap" tabindex="0" role="region" aria-label="Recent orders">
+          <table class="lr-table lr-table--striped">
+            <caption class="lr-table__caption">
+              Recent orders
+            </caption>
+            <thead class="lr-table__head">
+              <tr class="lr-table__row">
+                <th class="lr-table__header" scope="col">Order</th>
+                <th class="lr-table__header" scope="col">County</th>
+                <th class="lr-table__header" scope="col">Status</th>
+                <th class="lr-table__header lr-table__cell--numeric" scope="col">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="lr-table__row">
+                <th class="lr-table__header" scope="row">1042</th>
+                <td class="lr-table__cell">Montserrado</td>
+                <td class="lr-table__cell"><span class="lr-badge lr-badge--success">Paid</span></td>
+                <td class="lr-table__cell lr-table__cell--numeric">L$1,500.00</td>
+              </tr>
+              <tr class="lr-table__row">
+                <th class="lr-table__header" scope="row">1041</th>
+                <td class="lr-table__cell">Nimba</td>
+                <td class="lr-table__cell">
+                  <span class="lr-badge lr-badge--warning">Pending</span>
+                </td>
+                <td class="lr-table__cell lr-table__cell--numeric">US$25.00</td>
+              </tr>
+              <tr class="lr-table__row">
+                <th class="lr-table__header" scope="row">1040</th>
+                <td class="lr-table__cell">Grand Bassa</td>
+                <td class="lr-table__cell">
+                  <span class="lr-badge lr-badge--danger">Failed</span>
+                </td>
+                <td class="lr-table__cell lr-table__cell--numeric">L$350.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="navigation">
+        <h2 id="navigation">Sidebar and pagination</h2>
+        <details class="lr-sidebar-menu" open>
+          <summary class="lr-sidebar-menu__toggle">Account menu</summary>
+          <nav class="lr-sidebar" aria-label="Account">
+            <div class="lr-sidebar__section">
+              <p class="lr-sidebar__heading">Account</p>
+              <ul class="lr-sidebar__list">
+                <li>
+                  <a class="lr-sidebar__link" href="#navigation" aria-current="page">Profile</a>
+                </li>
+                <li><a class="lr-sidebar__link" href="#display">Orders</a></li>
+                <li><a class="lr-sidebar__link" href="#forms">Delivery</a></li>
+              </ul>
+            </div>
+          </nav>
+        </details>
+
+        <nav class="lr-pagination" aria-label="Pagination">
+          <ul class="lr-pagination__list">
+            <li class="lr-pagination__item">
+              <a class="lr-pagination__link" href="#page-3" rel="prev">Previous</a>
+            </li>
+            <li class="lr-pagination__item lr-pagination__item--far">
+              <a class="lr-pagination__link" href="#page-1" aria-label="Page 1">1</a>
+            </li>
+            <li class="lr-pagination__item lr-pagination__item--far">
+              <span class="lr-pagination__gap">…</span>
+            </li>
+            <li class="lr-pagination__item">
+              <a class="lr-pagination__link" href="#page-3" aria-label="Page 3">3</a>
+            </li>
+            <li class="lr-pagination__item">
+              <a class="lr-pagination__link" href="#page-4" aria-current="page" aria-label="Page 4"
+                >4</a
+              >
+            </li>
+            <li class="lr-pagination__item">
+              <a class="lr-pagination__link" href="#page-5" aria-label="Page 5">5</a>
+            </li>
+            <li class="lr-pagination__item lr-pagination__item--far">
+              <span class="lr-pagination__gap">…</span>
+            </li>
+            <li class="lr-pagination__item lr-pagination__item--far">
+              <a class="lr-pagination__link" href="#page-12" aria-label="Page 12">12</a>
+            </li>
+            <li class="lr-pagination__item">
+              <a class="lr-pagination__link" href="#page-5" rel="next">Next</a>
+            </li>
+          </ul>
+        </nav>
+      </section>
+
+      <section aria-labelledby="hidden-check" data-hidden-check>
+        <h2 id="hidden-check">Hidden elements</h2>
+        <p>The elements below carry the <code>hidden</code> attribute and must not show.</p>
+        <button class="lr-button" type="button" hidden>Hidden button</button>
+        <div class="lr-field" hidden>
+          <label class="lr-label" for="hidden-input">Hidden field</label
+          ><input class="lr-input" id="hidden-input" />
+        </div>
+        <div class="lr-input-group" hidden>
+          <span class="lr-input-group__addon">+231</span
+          ><input class="lr-input" aria-label="Hidden phone" />
+        </div>
+        <div class="lr-alert" hidden>Hidden alert</div>
+        <span class="lr-badge" hidden>Hidden badge</span>
+        <div class="lr-card" hidden>Hidden card</div>
+      </section>
+    </main>
+  </body>
+</html>
