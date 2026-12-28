@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Added
 
+- `@231ui/cli` (ADR-0013): the `231ui` command copies components into a project as editable files. `init` writes `231ui.json` and copies the tokens; `add <name…>` copies components with everything they require and prints the `<link>`, `<script>` or `import` lines to load them; `list` shows all 24 entries. Works offline from a registry inside the package, never installs packages (it prints how to install `@231ui/core` from the tarballs, or an import map), never deletes files, never writes outside the project, and skips files you changed unless `--overwrite`. Options: `--dry-run`, `--strict`, `--cwd`, `--css-dir`, `--web-dir`, `--base`, `--framework`. No runtime dependencies.
+- `pnpm release:pack` packs `231ui-cli-<version>.tgz`; `pnpm test:starters cli` installs it from the tarball in a clean project, copies components, checks that a customised file is kept and tests the page in Playwright with axe-core. New `starters/cli`.
+- Docs: CLI page; installation and getting started link to it.
+- Roadmap: Milestones 5b (CLI and source registry), 5c (CLI `diff` and `update`) and 5d (React and Vue adapters), before the Liberia components.
 - `@231ui/css` general components: checkbox and radio (`lr-choice`, `lr-checkbox`, `lr-radio`), card, badge, alert, table, skeleton, navbar, sidebar and pagination, plus styles for the dialog, dropdown, tabs and toast elements. Navbar and sidebar menus use native `<details>` and need no JavaScript.
 - `@231ui/web` interactive elements (ADR-0011): `<lr-dialog>` (native modal `<dialog>`, readable inline without JavaScript or below the baseline), `<lr-dropdown>` (disclosure on `<details>`), `<lr-tabs>` (ARIA tabs built from stacked sections) and `<lr-toast-region>` with `toast()` and `data-lr-toast` buttons. New entry points `@231ui/web/dialog`, `/dropdown`, `/tabs`, `/toast`; React typings for the new elements.
 - Docs pages, live examples and Playwright and axe-core tests for every new component; `examples/html/components.html`.
@@ -32,6 +36,8 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Changed
 
+- `pnpm test:starters` serves each starter on a free port instead of 4300, so a server from another project is never tested by mistake.
+- ADR-0002: Commander.js is no longer planned; the CLI uses `node:util` `parseArgs`.
 - Roadmap Milestone 5 complete; owner decision 7 recorded (build all of Milestone 5).
 - Default theme: neutral black and white with a blue accent. New `gray` (0–1000) and `sky` palette scales; light: near-black text and primary buttons on white, `sky-600` accent and focus rings; dark: near-white text and primary buttons on true black, `sky-400` accent and focus rings. Status colours are unchanged. All pairs pass the contrast tests. To keep the earlier blue buttons, override `--lr-color-primary`, `--lr-color-primary-hover`, `--lr-color-primary-active` and `--lr-color-focus` (see the docs "Theming" page). The select arrow colour follows (`#7D7D7D`).
 - Documentation site redesigned for the "Caret" brand proposal: true-black dark theme by default (Light and Auto remain) with a blue accent, Geist and Geist Mono fonts (self-hosted, OFL 1.1; site only), a live decoder on the landing page that reads a phone number, an amount or a county with `@231ui/core` and labels each part, a fading dot grid and blue glow behind the hero, the caret logo and favicon. A sticky, translucent header with a hamburger menu below 1024 px (the theme select moves into the menu), and a slimmer docs menu bar on phones. Page budgets now count fonts: 90 KB landing, 100 KB other pages (ADR-0010 amended).

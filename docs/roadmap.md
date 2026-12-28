@@ -76,6 +76,31 @@ CSS first, on native elements; JavaScript only where an accessible pattern requi
 - ✅ Size budget review: CSS 5.9 KB of 6 KB, web bundles 8.5 KB of 10 KB; no budget raised, no bundle split (see [performance](architecture/performance.md))
 - ✅ Docs page, live examples and browser tests for every component
 
+## Milestone 5b: CLI and source registry ✅ (2026-12-28)
+
+Moved ahead of the Liberia components by the project owner on 2026-12-23 (taken out of Milestone 7). Decision: [ADR-0013](adr/0013-cli-and-registry.md).
+
+- ✅ `@231ui/cli` (`231ui` command): `init`, `add`, `list`, with `--dry-run`, `--overwrite`, `--strict` and directory overrides; no prompts, no network, no package manager runs
+- ✅ Offline registry inside the CLI package, generated from the built CSS and web output; every component has an entry (test-enforced)
+- ✅ Overwrite protection (`231ui.json` file hashes) and path safety (no writes outside the project, no symlink escapes, never deletes)
+- ✅ CLI tarball in `pnpm release:pack`; clean-project install check in `pnpm test:starters`
+- ✅ CLI docs page; installation guide updated
+
+## Milestone 5c: CLI diff and update ⬜
+
+- ⬜ `231ui diff <name>`: show how copied files differ from the registry version
+- ⬜ `231ui update <name>`: update files the person has not changed; show, never overwrite, customised ones
+- ⬜ Upgrade notes per component in the registry
+
+## Milestone 5d: React and Vue adapters ⬜
+
+Thin wrappers only (AGENTS §5): no duplicated validation or behaviour, the custom elements stay the source of truth.
+
+- ⬜ ADR for the adapter API (props, events, refs, SSR)
+- ⬜ `@231ui/react`: components such as `<Dialog>`, `<Tabs>`, `<PhoneInput>` wrapping the elements; React 19 and Next.js App Router tested by starters
+- ⬜ `@231ui/vue` after the React adapter, with a starter test
+- ⬜ Adapters installable with `231ui add --framework react` (copied source) as well as from the package
+
 ## Milestone 6: Liberia-specific components ⬜
 
 - ⬜ AddressInput (community, street, junction, landmark: free text; county from CountySelect)
@@ -96,7 +121,6 @@ Prepared only. Nothing is published or deployed in this milestone.
 - ⬜ Publish workflow (`workflow_dispatch`, protected environment, dry run by default)
 - ⬜ Automated documentation deployment (protected environment)
 - ⬜ Versioned CDN: docs-hosted `/cdn/<version>/` before npm; jsDelivr/unpkg after
-- ⬜ ADR-0013: registry manifest schema (no scripts, path-safe) and CLI (`init`, `add`, `list`, `--dry-run`, overwrite protection)
 - ⬜ Release checklist (`docs/release-checklist.md`)
 
 ## Milestone 8: Public alpha `v0.1.0-alpha.1` ⬜
@@ -139,3 +163,4 @@ All required:
 5. Whether maintainers may contact LTA, LISGIS and CBL on the project's behalf for data confirmation.
 6. Decided 2026-12-21: the docs site is hosted on Vercel at `231ui.mohammednrogers.online`. Still open: confirm that the Vercel plan and its terms fit 231UI's use, then import the GitHub repository in Vercel (Root Directory `apps/docs`) and add the DNS record.
 7. Decided 2026-12-23: build all of Milestone 5, in the roadmap's order (the client project does not set the order).
+8. Decided 2026-12-23: build the CLI (Milestone 5b), then `diff`/`update` (5c) and the React and Vue adapters (5d), before the Liberia components.

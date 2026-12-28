@@ -11,6 +11,7 @@ A 231UI release before npm is one versioned folder, for example `0.1.0-alpha.0/`
 | Path                         | Use it for                                                           |
 | ---------------------------- | -------------------------------------------------------------------- |
 | `npm/*.tgz`                  | Installing with npm or pnpm (React, Next.js, any bundler, Node.js)   |
+| `npm/231ui-cli-*.tgz`        | The `231ui` command, to copy components into your project (§14)      |
 | `cdn/css/231ui.min.css`      | All styles, for pages without a build step                           |
 | `cdn/js/231ui.global.min.js` | All custom elements, classic `<script defer>` (works from `file://`) |
 | `cdn/js/231ui.min.js`        | The same as an ES module (`<script type="module">`)                  |
@@ -218,15 +219,32 @@ In other languages, validate against `cdn/data/phone-numbering.json` and `cdn/da
 | React 19.3 + Vite 8, installed with npm and with pnpm | **Tested** on every change, from the tarballs in a clean project                                                              |
 | Next.js 16.5 App Router, installed with npm           | **Tested** on every change, production build, no hydration warnings                                                           |
 | The elements themselves                               | **Tested** in Chromium, Firefox, WebKit, a mobile viewport, with JavaScript disabled and on a slow network (repository tests) |
+| Components copied with the CLI (`231ui add`)          | **Tested** on every change: CLI installed from its tarball, copied dialog and CSS in Chromium with axe-core                   |
 | Yarn, Vue, Nuxt, Angular, Svelte, Astro               | **Untested.** Standard custom elements should work; report what you find                                                      |
 
-## 14. Known limitations in 0.1.0-alpha.0
+## 14. Copying components with the CLI
 
-- Only three interactive elements exist: phone, county and currency. The general components (cards, dialogs, tables, …) are planned in the roadmap.
-- `.lr-button`, `.lr-field` and `.lr-input-group` set `display`, which overrides the `hidden` attribute. Wrap them, or add `[hidden] { display: none }` scoped to your container, until this is fixed.
+Instead of installing `@231ui/css` and `@231ui/web`, you can copy components into your project and edit them like your own code (ADR-0013):
+
+```bash
+npm install -D ./vendor/231ui/0.1.0-alpha.0/npm/231ui-cli-0.1.0-alpha.0.tgz
+npx 231ui init
+npx 231ui add card dialog phone-input
+```
+
+- The CLI works offline, never runs a package manager and never deletes files. It prints the `<link>`, `<script>` or `import` lines to add.
+- `231ui.json` records a checksum of every file it wrote. Running `add` again updates files you did not change and skips the ones you did, unless you pass `--overwrite`. Commit `231ui/` and `231ui.json`.
+- The phone, county and currency elements import `@231ui/core`. Install it from the tarballs with the overrides in §6, or, without a build step, map it with the import map `add` prints.
+- Copies do not upgrade themselves: after an upgrade (§11), install the new CLI tarball and run `npx 231ui add <names>` again. `diff` and `update` are planned (roadmap Milestone 5c).
+
+Full reference: the CLI page on the documentation site, or `npx 231ui --help`.
+
+## 15. Known limitations in 0.1.0-alpha.0
+
+- No component has had a manual screen reader pass; all are experimental.
 - No CDN URL exists yet; self-host the `cdn/` files.
 - Dataset status: phone numbering `verified-primary`; counties and currencies `verified-secondary`. Districts are not available.
 
-## 15. Reporting problems
+## 16. Reporting problems
 
 Open an issue in the 231UI repository with the version (from `manifest.json`), your framework and browser, and what happened. Never include real people's phone numbers or other personal data in reports. Use illustrative values such as `0770 123 456`.

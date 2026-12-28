@@ -15,6 +15,7 @@
 | [`@231ui/core`](packages/core)     | Liberian phone validation and formatting, county lookup, exact LRD/USD money handling, for browsers and Node.                                                                      | Experimental |
 | [`@231ui/data`](packages/data)     | Versioned datasets with provenance: LTA numbering plan, 15 counties, currencies. JSON for any language.                                                                            | Experimental |
 | [`@231ui/web`](packages/web)       | Custom elements: `<lr-phone-input>`, `<lr-county-select>`, `<lr-currency-input>`, plus `<lr-dialog>`, `<lr-dropdown>`, `<lr-tabs>`, `<lr-toast-region>`. One script, ~8.5 KB gzip. | Experimental |
+| [`@231ui/cli`](packages/cli)       | `npx 231ui add card dialog`: copies components into your project as files you can edit. Offline; never overwrites your changes.                                                    | Experimental |
 
 ## Quick look
 
@@ -79,7 +80,15 @@ pnpm build
 pnpm release:pack        # → artifacts/0.1.0-alpha.0/
 ```
 
-Copy that folder into your project at `vendor/231ui/0.1.0-alpha.0/`, then either link the CSS and script files directly, or install the tarballs with npm or pnpm. The [client integration guide](docs/guides/client-integration.md) covers verification, the required `@231ui/*` overrides, React, Next.js, production builds, upgrades and rollback. Ready-made templates are in [starters/](starters): [plain HTML](starters/html), [React + Vite](starters/react-vite) and [Next.js](starters/nextjs), each tested by `pnpm test:starters` from the packed tarballs in a clean project.
+Copy that folder into your project at `vendor/231ui/0.1.0-alpha.0/`, then either link the CSS and script files directly, or install the tarballs with npm or pnpm. The [client integration guide](docs/guides/client-integration.md) covers verification, the required `@231ui/*` overrides, React, Next.js, production builds, upgrades and rollback. Ready-made templates are in [starters/](starters): [plain HTML](starters/html), [React + Vite](starters/react-vite), [Next.js](starters/nextjs) and [components copied with the CLI](starters/cli), each tested by `pnpm test:starters` from the packed tarballs in a clean project.
+
+To edit components like your own code, copy them in with the CLI instead (see [`packages/cli`](packages/cli)):
+
+```bash
+npm install -D ./vendor/231ui/0.1.0-alpha.0/npm/231ui-cli-0.1.0-alpha.0.tgz
+npx 231ui init
+npx 231ui add card dialog phone-input
+```
 
 ## Try the examples
 

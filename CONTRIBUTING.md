@@ -45,6 +45,7 @@ packages/
   tokens/   design tokens (JSON source → CSS/JSON/JS)
   css/      standalone stylesheet (depends on tokens)
   web/      custom elements (depends on core)
+  cli/      231ui init/add/list and the offline source registry (ADR-0013)
 apps/docs/  documentation website (Astro, private; ADR-0010)
 examples/   html (no JS), vanilla-js, web-components, react, node
 starters/   templates for client projects (outside the workspace; tested by test:starters)
@@ -61,6 +62,7 @@ scripts/    repo tooling (clean, size budgets, versioning, release:pack, test:st
 - Adds or updates tests for behaviour changes.
 - Updates docs and `CHANGELOG.md` (under **Unreleased**) for user-visible changes.
 - For a new or changed component: updates its page in `apps/docs/src/content/docs/components/`, with at least one example in `apps/docs/src/examples/<component>/` (the same file is the live preview and the copyable code), and adds it to `apps/docs/src/lib/nav.ts`. `pnpm test` fails if a public export or CSS component has no page.
+- For a new component: adds a registry entry in `packages/cli/build/entries.json`, so `231ui add` can copy it. `pnpm test` and `pnpm build` fail if a CSS component or element has no entry.
 - Keeps scope focused: one concern per pull request.
 - Follows [Conventional Commits](https://www.conventionalcommits.org/) for commit messages, e.g. `feat(core): add formatPhone national style`, `fix(css): restore select arrow in RTL`, `data(phone): add 889 block (LTA 2025-05-22)`.
 
@@ -100,7 +102,7 @@ Nothing is published yet. Release gates are listed in the [roadmap](docs/roadmap
 Until then, preview builds are versioned artifact folders ([ADR-0009](docs/adr/0009-pre-release-distribution.md)):
 
 ```bash
-pnpm version:set 0.1.0-alpha.0.1   # all five packages, plus paths in starters/
+pnpm version:set 0.1.0-alpha.0.1   # every package (including the CLI), plus paths in starters/
 pnpm build
 pnpm release:pack                  # artifacts/<version>/ (refuses to overwrite)
 pnpm test:starters                 # clean install of the tarballs, outside the repository
