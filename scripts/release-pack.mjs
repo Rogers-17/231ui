@@ -72,6 +72,10 @@ function checkBuildIsCurrent(version) {
       fail(`packages/${dir}/dist is missing. Run pnpm build first.`);
     }
   }
+  const registry = join(REPO_ROOT, 'packages', 'cli', 'dist', 'registry', 'registry.json');
+  if (JSON.parse(readFileSync(registry, 'utf8')).version !== version) {
+    fail(`packages/cli/dist/registry was not built for v${version}. Run pnpm build first.`);
+  }
   for (const [dir, files] of Object.entries(BANNERS)) {
     for (const file of files) {
       const head = readFileSync(join(REPO_ROOT, 'packages', dir, file), 'utf8').slice(0, 200);
@@ -134,7 +138,10 @@ function copyCdnFiles(outDir) {
 
 function overrides(version, packages) {
   const spec = (dir) => `file:${VENDOR_PREFIX}/${version}/npm/231ui-${dir}-${version}.tgz`;
-  const all = Object.fromEntries(PACKAGES.map((dir) => [packages[dir].name, spec(dir)]));
+  // Library packages only: nothing depends on @231ui/cli, which projects
+  // install directly from its tarball path (ADR-0013).
+  const libraries = PACKAGES.filter((dir) => dir !== 'cli');
+  const all = Object.fromEntries(libraries.map((dir) => [packages[dir].name, spec(dir)]));
   const direct = Object.fromEntries(
     ['core', 'css', 'web'].map((dir) => [packages[dir].name, spec(dir)]),
   );

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 export const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /** Package directories under packages/, in dependency order. */
-export const PACKAGES = ['data', 'core', 'tokens', 'css', 'web'];
+export const PACKAGES = ['data', 'core', 'tokens', 'css', 'web', 'cli'];
 
 /**
  * Files each tarball may contain (paths inside the tarball, without the
@@ -18,6 +18,8 @@ export const TARBALL_ALLOW = {
   tokens: [/^package\.json$/, /^README\.md$/, /^LICENSE$/, /^dist\//, /^src\/[a-z-]+\.json$/],
   css: [/^package\.json$/, /^README\.md$/, /^LICENSE$/, /^dist\//],
   web: [/^package\.json$/, /^README\.md$/, /^LICENSE$/, /^dist\//],
+  // The CLI and its offline registry (dist/registry/), ADR-0013.
+  cli: [/^package\.json$/, /^README\.md$/, /^LICENSE$/, /^dist\//],
 };
 
 const WINDOWS = process.platform === 'win32';
