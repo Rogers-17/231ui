@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  231UI CLI starter. The files under 231ui/ are copied in by the CLI:
+
+    npm install
+    npx 231ui init --base
+    npx 231ui add card badge dialog
+
+  Then serve this folder (ES modules do not load from file://), for example
+  with `npx serve .`, and open it. Without JavaScript the dialog stays open as
+  a normal section of the page.
+-->
+<html lang="en" data-lr-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orders · 231UI CLI starter</title>
+    <link rel="stylesheet" href="231ui/css/tokens.css" />
+    <link rel="stylesheet" href="231ui/css/base.css" />
+    <link rel="stylesheet" href="231ui/css/card.css" />
+    <link rel="stylesheet" href="231ui/css/badge.css" />
+    <link rel="stylesheet" href="231ui/css/button.css" />
+    <link rel="stylesheet" href="231ui/css/dialog.css" />
+    <script type="module" src="231ui/web/define/dialog.js"></script>
+  </head>
+  <body>
+    <main id="main" style="max-width: 40rem; margin: 0 auto; padding: 1rem">
+      <h1>Orders</h1>
+      <article class="lr-card">
+        <div class="lr-card__body">
+          <h2 class="lr-card__title">Order 1041</h2>
+          <p>1 item · US$25.00</p>
+          <span class="lr-badge lr-badge--warning">Awaiting payment</span>
+        </div>
+        <div class="lr-card__footer">
+          <button
+            class="lr-button lr-button--danger"
+            type="button"
+            data-lr-dialog-open="cancel-order"
+            hidden
+          >
+            Cancel order
+          </button>
+        </div>
+      </article>
+      <lr-dialog>
+        <dialog class="lr-dialog" id="cancel-order" aria-labelledby="cancel-order-title" open>
+          <h2 class="lr-dialog__title" id="cancel-order-title">Cancel order 1041?</h2>
+          <p>The customer is told the order was cancelled. This cannot be undone.</p>
+          <div class="lr-dialog__actions">
+            <button
+              class="lr-button lr-button--secondary"
+              type="button"
+              value="keep"
+              data-lr-dialog-close
+            >
+              Keep order
+            </button>
+            <button
+              class="lr-button lr-button--danger"
+              type="button"
+              value="cancel"
+              data-lr-dialog-close
+            >
+              Cancel order
+            </button>
+          </div>
+        </dialog>
+      </lr-dialog>
+    </main>
+  </body>
+</html>

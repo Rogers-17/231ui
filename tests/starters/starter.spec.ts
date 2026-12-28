@@ -28,7 +28,7 @@ async function open(page: Page): Promise<void> {
 }
 
 test.describe(`${name} starter`, () => {
-  test.skip(!url, 'Run through `pnpm test:starters`.');
+  test.skip(!url || name.startsWith('cli'), 'Run through `pnpm test:starters`.');
 
   test('validates, submits and logs no errors or hydration warnings', async ({ page }) => {
     const problems = collectProblems(page);

@@ -7,10 +7,21 @@
 //   pnpm test:starters --keep                          keep the temp folders
 //
 // Needs network access for React, Vite and Next.js. Every @231ui/* package
-// must resolve from the local tarballs; the test fails otherwise.
+// must resolve from the local tarballs; the test fails otherwise. The "cli"
+// case installs @231ui/cli from its tarball, copies components with it and
+// checks that a customised file is never overwritten (ADR-0013).
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  appendFileSync,
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -21,8 +32,8 @@ const CASES = [
   { starter: 'react-vite', pm: 'npm' },
   { starter: 'react-vite', pm: 'pnpm' },
   { starter: 'nextjs', pm: 'npm' },
+  { starter: 'cli', pm: 'npm' },
 ];
-const PORT = 4300;
 const NAMES = PACKAGES.map((dir) => `@231ui/${dir}`);
 // Installed in every npm starter: the three direct dependencies plus
 // @231ui/data (through core). @231ui/tokens is build-time only (a
@@ -123,6 +134,18 @@ async function waitFor(url, timeoutMs = 90_000) {
   fail(`server did not start: ${url}`);
 }
 
+/** A free localhost port, so a server from another project is never tested by mistake. */
+function freePort() {
+  return new Promise((done, reject) => {
+    const server = createServer();
+    server.on('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      const { port } = server.address();
+      server.close(() => done(port));
+    });
+  });
+}
+
 function startServer(args, cwd) {
   const child = spawn(process.execPath, args, { cwd, env: cleanEnv(), stdio: 'ignore' });
   return child;
@@ -133,6 +156,46 @@ async function smokeTest(name, url) {
     env: { ...process.env, STARTER_NAME: name, STARTER_URL: url },
     inherit: true,
   });
+}
+
+/** Installs the CLI from its tarball, copies components and checks overwrite protection. */
+function runCli(dir, env, ver) {
+  const cli = (...args) => run('npm', ['exec', '--no', '--', '231ui', ...args], { cwd: dir, env });
+  const lock = readFileSync(join(dir, 'package-lock.json'), 'utf8');
+  const entry = JSON.parse(lock).packages['node_modules/@231ui/cli'];
+  if (!entry || !String(entry.resolved).startsWith('file:') || entry.version !== ver) {
+    fail(`@231ui/cli did not install from the ${ver} tarball`);
+  }
+  const reported = cli('--version').trim();
+  if (reported !== ver)
+    fail(`231ui --version printed ${JSON.stringify(reported)}, expected ${ver}`);
+
+  cli('init', '--base');
+  const added = cli('add', 'card', 'badge', 'dialog');
+  for (const path of ['231ui/css/tokens.css', '231ui/css/card.css', '231ui/web/define/dialog.js']) {
+    if (!existsSync(join(dir, path))) fail(`231ui add did not create ${path}`);
+  }
+  if (!added.includes('<script type="module" src="231ui/web/define/dialog.js"></script>')) {
+    fail('231ui add did not print the script tag');
+  }
+
+  const card = join(dir, '231ui/css/card.css');
+  appendFileSync(card, '/* customised by the starter test */\n');
+  const again = cli('add', 'card');
+  if (!again.includes('skip (customised)  231ui/css/card.css'))
+    fail('a customised file was not skipped');
+  if (!readFileSync(card, 'utf8').includes('customised by the starter test')) {
+    fail('a customised file was overwritten');
+  }
+  let strictFailed = false;
+  try {
+    cli('add', 'card', '--strict');
+  } catch {
+    strictFailed = true;
+  }
+  if (!strictFailed) fail('231ui add --strict did not fail on a customised file');
+  if (existsSync(join(dir, 'node_modules/@231ui/core'))) fail('the CLI installed a package');
+  console.log('✓ 231ui init and add copied the files and kept the customised one');
 }
 
 async function runCase({ starter, pm }, work, artifacts, ver) {
@@ -154,11 +217,16 @@ async function runCase({ starter, pm }, work, artifacts, ver) {
     env,
     inherit: true,
   });
-  verifyResolution(dir, pm, ver);
-  run(pm, ['run', 'build'], { cwd: dir, env, inherit: true });
+  if (starter === 'cli') {
+    runCli(dir, env, ver);
+  } else {
+    verifyResolution(dir, pm, ver);
+    run(pm, ['run', 'build'], { cwd: dir, env, inherit: true });
+  }
   if (starter === 'nextjs') run(pm, ['run', 'typecheck'], { cwd: dir, env, inherit: true });
 
-  const url = `http://127.0.0.1:${PORT}/`;
+  const port = await freePort();
+  const url = `http://127.0.0.1:${port}/`;
   const server =
     starter === 'nextjs'
       ? startServer(
@@ -166,13 +234,20 @@ async function runCase({ starter, pm }, work, artifacts, ver) {
             join(dir, 'node_modules/next/dist/bin/next'),
             'start',
             '-p',
-            String(PORT),
+            String(port),
             '-H',
             '127.0.0.1',
           ],
           dir,
         )
-      : startServer([join(REPO_ROOT, 'scripts/serve.mjs'), String(PORT), join(dir, 'dist')], dir);
+      : startServer(
+          [
+            join(REPO_ROOT, 'scripts/serve.mjs'),
+            String(port),
+            starter === 'cli' ? dir : join(dir, 'dist'),
+          ],
+          dir,
+        );
   try {
     await waitFor(url);
     await smokeTest(name, url);

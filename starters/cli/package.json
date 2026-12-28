@@ -1,0 +1,14 @@
+{
+  "name": "231ui-cli-starter",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A page built from 231UI components copied in with the 231ui command.",
+  "type": "module",
+  "scripts": {
+    "ui:init": "231ui init --base",
+    "ui:add": "231ui add card badge dialog"
+  },
+  "devDependencies": {
+    "@231ui/cli": "file:vendor/231ui/0.1.0-alpha.0/npm/231ui-cli-0.1.0-alpha.0.tgz"
+  }
+}
