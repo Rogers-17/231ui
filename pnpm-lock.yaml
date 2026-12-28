@@ -128,6 +128,15 @@ importers:
         specifier: ^8.4.4
         version: 8.4.4(@types/node@22.20.8)(esbuild@0.28.2)(yaml@2.9.1)
 
+  packages/cli:
+    devDependencies:
+      '@231ui/css':
+        specifier: workspace:*
+        version: link:../css
+      '@231ui/web':
+        specifier: workspace:*
+        version: link:../web
+
   packages/core:
     dependencies:
       '@231ui/data':

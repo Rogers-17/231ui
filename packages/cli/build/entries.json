@@ -1,0 +1,228 @@
+{
+  "$comment": "Registry entries for @231ui/cli. build/registry.mjs turns these into dist/registry/ from the built CSS and web packages, and fails if a component or element has no entry.",
+  "entries": [
+    {
+      "name": "tokens",
+      "kind": "css",
+      "title": "Design tokens",
+      "description": "Colour, spacing and type custom properties for light and dark themes. Copied by init.",
+      "docs": "/docs/theming/",
+      "requires": [],
+      "css": ["tokens.css"]
+    },
+    {
+      "name": "base",
+      "kind": "css",
+      "title": "Base styles",
+      "description": "Optional page-level styles for body text, links and focus. Copied by init --base.",
+      "docs": "/docs/theming/",
+      "requires": [],
+      "css": ["base.css"]
+    },
+    {
+      "name": "field",
+      "kind": "css",
+      "title": "Field",
+      "description": "Labels, hints, errors and fieldsets.",
+      "docs": "/docs/components/field/",
+      "requires": [],
+      "css": ["components/field.css"]
+    },
+    {
+      "name": "input",
+      "kind": "css",
+      "title": "Input and textarea",
+      "description": "Text inputs and textareas.",
+      "docs": "/docs/components/field/",
+      "requires": [],
+      "css": ["components/input.css"]
+    },
+    {
+      "name": "select",
+      "kind": "css",
+      "title": "Select",
+      "description": "Native select menus with a visible arrow.",
+      "docs": "/docs/components/select/",
+      "requires": [],
+      "css": ["components/select.css"]
+    },
+    {
+      "name": "button",
+      "kind": "css",
+      "title": "Button",
+      "description": "Primary, secondary and danger buttons and button links.",
+      "docs": "/docs/components/button/",
+      "requires": [],
+      "css": ["components/button.css"]
+    },
+    {
+      "name": "input-group",
+      "kind": "css",
+      "title": "Input group",
+      "description": "An input joined to a text addon or a select, such as +231 or a currency.",
+      "docs": "/docs/components/input-group/",
+      "requires": ["input"],
+      "css": ["components/input-group.css"]
+    },
+    {
+      "name": "choice",
+      "kind": "css",
+      "title": "Checkbox and radio",
+      "description": "Native checkboxes and radio buttons.",
+      "docs": "/docs/components/choice/",
+      "requires": ["field"],
+      "css": ["components/choice.css"]
+    },
+    {
+      "name": "card",
+      "kind": "css",
+      "title": "Card",
+      "description": "Bordered groups of related content.",
+      "docs": "/docs/components/card/",
+      "requires": [],
+      "css": ["components/card.css"]
+    },
+    {
+      "name": "badge",
+      "kind": "css",
+      "title": "Badge",
+      "description": "Short status labels.",
+      "docs": "/docs/components/badge/",
+      "requires": [],
+      "css": ["components/badge.css"]
+    },
+    {
+      "name": "alert",
+      "kind": "css",
+      "title": "Alert",
+      "description": "Information, success, warning and error messages.",
+      "docs": "/docs/components/alert/",
+      "requires": [],
+      "css": ["components/alert.css"]
+    },
+    {
+      "name": "table",
+      "kind": "css",
+      "title": "Table",
+      "description": "Data tables that scroll on narrow screens.",
+      "docs": "/docs/components/table/",
+      "requires": [],
+      "css": ["components/table.css"]
+    },
+    {
+      "name": "skeleton",
+      "kind": "css",
+      "title": "Skeleton",
+      "description": "Loading placeholders.",
+      "docs": "/docs/components/skeleton/",
+      "requires": [],
+      "css": ["components/skeleton.css"]
+    },
+    {
+      "name": "navbar",
+      "kind": "css",
+      "title": "Navbar",
+      "description": "Site header navigation that works without JavaScript.",
+      "docs": "/docs/components/navbar/",
+      "requires": [],
+      "css": ["components/navbar.css"]
+    },
+    {
+      "name": "sidebar",
+      "kind": "css",
+      "title": "Sidebar",
+      "description": "Section navigation with a current-page marker.",
+      "docs": "/docs/components/sidebar/",
+      "requires": [],
+      "css": ["components/sidebar.css"]
+    },
+    {
+      "name": "pagination",
+      "kind": "css",
+      "title": "Pagination",
+      "description": "Links between pages of results.",
+      "docs": "/docs/components/pagination/",
+      "requires": [],
+      "css": ["components/pagination.css"]
+    },
+    {
+      "name": "utilities",
+      "kind": "css",
+      "title": "Utilities",
+      "description": "Helper classes such as .lr-visually-hidden.",
+      "docs": "/docs/accessibility/",
+      "requires": [],
+      "css": ["components/utilities.css"]
+    },
+    {
+      "name": "dialog",
+      "kind": "element",
+      "title": "Dialog",
+      "description": "<lr-dialog>: a modal dialog on a native <dialog> that stays readable without JavaScript.",
+      "docs": "/docs/components/dialog/",
+      "requires": ["button"],
+      "css": ["components/dialog.css"],
+      "module": "dialog"
+    },
+    {
+      "name": "dropdown",
+      "kind": "element",
+      "title": "Dropdown",
+      "description": "<lr-dropdown>: a disclosure menu on <details> that closes on Escape and outside clicks.",
+      "docs": "/docs/components/dropdown/",
+      "requires": ["button"],
+      "css": ["components/dropdown.css"],
+      "module": "dropdown"
+    },
+    {
+      "name": "tabs",
+      "kind": "element",
+      "title": "Tabs",
+      "description": "<lr-tabs>: keyboard tabs over sections that stay stacked without JavaScript.",
+      "docs": "/docs/components/tabs/",
+      "requires": [],
+      "css": ["components/tabs.css"],
+      "module": "tabs"
+    },
+    {
+      "name": "toast",
+      "kind": "element",
+      "title": "Toast",
+      "description": "<lr-toast-region> and toast(): short announced notifications.",
+      "docs": "/docs/components/toast/",
+      "requires": ["utilities"],
+      "css": ["components/toast.css"],
+      "module": "toast"
+    },
+    {
+      "name": "phone-input",
+      "kind": "element",
+      "title": "Phone input",
+      "description": "<lr-phone-input>: Liberian phone numbers, validated with @231ui/core and submitted as E.164.",
+      "docs": "/docs/components/phone-input/",
+      "requires": ["field", "input-group"],
+      "css": [],
+      "module": "phone-input"
+    },
+    {
+      "name": "county-select",
+      "kind": "element",
+      "title": "County select",
+      "description": "<lr-county-select>: the 15 counties, submitted as ISO 3166-2 codes.",
+      "docs": "/docs/components/county-select/",
+      "requires": ["field", "select"],
+      "css": [],
+      "module": "county-select"
+    },
+    {
+      "name": "currency-input",
+      "kind": "element",
+      "title": "Currency input",
+      "description": "<lr-currency-input>: exact L$ and US$ amounts, parsed with @231ui/core.",
+      "docs": "/docs/components/currency-input/",
+      "requires": ["field", "input-group", "select", "utilities"],
+      "css": [],
+      "module": "currency-input"
+    }
+  ]
+}

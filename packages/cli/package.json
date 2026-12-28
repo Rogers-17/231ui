@@ -1,0 +1,30 @@
+{
+  "name": "@231ui/cli",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "description": "Copy 231UI components into your project as editable files: 231ui init, add and list. Works offline, with no runtime dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "231ui": "./dist/bin.js"
+  },
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node ../../scripts/clean.mjs dist && tsc -p tsconfig.build.json && node build/registry.mjs",
+    "clean": "node ../../scripts/clean.mjs dist",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@231ui/css": "workspace:*",
+    "@231ui/web": "workspace:*"
+  }
+}
