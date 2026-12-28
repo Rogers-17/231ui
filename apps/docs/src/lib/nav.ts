@@ -18,6 +18,7 @@ export const DOCS_NAV: readonly NavSection[] = [
       { label: 'Getting started', href: '/docs/getting-started/' },
       { label: 'All components', href: '/docs/components/' },
       { label: 'Installation', href: '/docs/installation/' },
+      { label: 'CLI: copy components', href: '/docs/cli/' },
       { label: 'Client integration guide', href: '/docs/guides/client-integration/' },
     ],
   },

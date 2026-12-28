@@ -1,0 +1,155 @@
+---
+title: CLI
+description: Copy 231UI components into your project as files you can edit, with 231ui init, add and list. Offline, no prompts, never overwrites your changes.
+status: experimental
+---
+
+import Callout from '../../components/Callout.astro';
+
+The `231ui` command copies components into your project as plain CSS and JavaScript files. You own the copies: change the colours, rename classes, delete what you do not need. It works the same for plain HTML, React, Next.js, Vue, Svelte and Angular, because the files are the same.
+
+```bash
+npx 231ui init
+npx 231ui add card dialog phone-input
+```
+
+The other ways to use 231UI still work: the [CDN files and the packages](/docs/installation/). Copy components when you want to edit them; use the packages when you want updates by changing a version.
+
+<Callout kind="warning" title="Developer preview">
+  231UI is not on npm yet. Install the CLI from the release folder, not from the public registry:
+  `npx 231ui` only finds it after you install the tarball.
+</Callout>
+
+## Install
+
+Vendor the release folder as described in the [client integration guide](/docs/guides/client-integration/), then install the CLI from its tarball as a development dependency:
+
+```bash
+npm install -D ./vendor/231ui/0.1.0-alpha.0/npm/231ui-cli-0.1.0-alpha.0.tgz
+```
+
+The CLI needs Node.js 22.12 or later and has no dependencies of its own. The components it copies come from a registry inside the same package, so the CLI version is the component version.
+
+## init
+
+```bash
+npx 231ui init
+```
+
+Writes `231ui.json` and copies `tokens.css`. Files go to `src/231ui/css/` and `src/231ui/web/` when the project has a `src/` folder, otherwise to `231ui/css/` and `231ui/web/`.
+
+| Option               | Meaning                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------ |
+| `--css-dir <dir>`    | Folder for CSS files, inside the project                                                         |
+| `--web-dir <dir>`    | Folder for element files, inside the project                                                     |
+| `--base`             | Also copy the optional base styles (`base.css`)                                                  |
+| `--framework <name>` | `none`, `react`, `next`, `vue`, `svelte` or `angular`; detected from `package.json` when omitted |
+
+The framework changes only the instructions the CLI prints, such as `<link>` tags for HTML or `import` lines for React.
+
+## add
+
+```bash
+npx 231ui add card dialog
+```
+
+Copies the components you name and the ones they need (a dialog needs the button styles; every component needs the tokens), then prints how to load them:
+
+```text
+  unchanged          231ui/css/tokens.css
+  create             231ui/css/card.css
+  create             231ui/css/button.css
+  create             231ui/css/dialog.css
+  create             231ui/web/dialog.js
+  create             231ui/web/define/dialog.js
+  …
+  write              231ui.json
+
+Add these to your page, after any other stylesheets. Paths are from the project root.
+  <link rel="stylesheet" href="231ui/css/tokens.css" />
+  <link rel="stylesheet" href="231ui/css/card.css" />
+  …
+  <script type="module" src="231ui/web/define/dialog.js"></script>
+```
+
+Elements are copied as ES modules with their type declarations (`.d.ts`). Load them with `<script type="module">`, which does not work from `file://`: serve the folder, for example with `npx serve .`.
+
+### Your changes are kept
+
+`231ui.json` records a checksum of every file the CLI writes. When you run `add` again:
+
+| The file…                                         | The CLI…                                    |
+| ------------------------------------------------- | ------------------------------------------- |
+| does not exist                                    | creates it (`create`)                       |
+| is already the registry version                   | leaves it (`unchanged`)                     |
+| was written by the CLI and not changed since      | replaces it with the new version (`update`) |
+| was changed by you, or was not written by the CLI | leaves it and says so (`skip (customised)`) |
+
+Pass `--overwrite` to replace changed files. The CLI never deletes files.
+
+### Packages it needs
+
+The phone, county and currency elements import `@231ui/core`, so their validation rules stay in one tested package. `add` prints how to install it from the release tarballs with overrides; it never runs npm, pnpm, yarn or bun. On a page without a build step, it prints an import map instead:
+
+```html
+<script type="importmap">
+  { "imports": { "@231ui/core": "/vendor/231ui/0.1.0-alpha.0/cdn/js/231ui-core.min.js" } }
+</script>
+```
+
+## list
+
+```bash
+npx 231ui list
+```
+
+Shows every component, what it also copies and which packages it imports.
+
+| Name             | Kind    | Also copies                                   | Imports       |
+| ---------------- | ------- | --------------------------------------------- | ------------- |
+| `tokens`         | CSS     | (copied by `init`)                            |               |
+| `base`           | CSS     | (copied by `init --base`)                     |               |
+| `field`          | CSS     |                                               |               |
+| `input`          | CSS     |                                               |               |
+| `select`         | CSS     |                                               |               |
+| `button`         | CSS     |                                               |               |
+| `input-group`    | CSS     | `input`                                       |               |
+| `choice`         | CSS     | `field`                                       |               |
+| `card`           | CSS     |                                               |               |
+| `badge`          | CSS     |                                               |               |
+| `alert`          | CSS     |                                               |               |
+| `table`          | CSS     |                                               |               |
+| `skeleton`       | CSS     |                                               |               |
+| `navbar`         | CSS     |                                               |               |
+| `sidebar`        | CSS     |                                               |               |
+| `pagination`     | CSS     |                                               |               |
+| `utilities`      | CSS     |                                               |               |
+| `dialog`         | Element | `button`                                      |               |
+| `dropdown`       | Element | `button`                                      |               |
+| `tabs`           | Element |                                               |               |
+| `toast`          | Element | `utilities`                                   |               |
+| `phone-input`    | Element | `field`, `input-group`                        | `@231ui/core` |
+| `county-select`  | Element | `field`, `select`                             | `@231ui/core` |
+| `currency-input` | Element | `field`, `input-group`, `select`, `utilities` | `@231ui/core` |
+
+## Options for every command
+
+| Option            | Meaning                                                                          |
+| ----------------- | -------------------------------------------------------------------------------- |
+| `--dry-run`       | Show what would change and write nothing, not even `231ui.json`                  |
+| `--overwrite`     | Replace files you changed                                                        |
+| `--strict`        | Exit with code 1 when a file of a component you named was skipped (useful in CI) |
+| `--cwd <dir>`     | Run in another project folder                                                    |
+| `-h`, `--help`    | Show help                                                                        |
+| `-v`, `--version` | Show the version                                                                 |
+
+The CLI never asks questions, so it runs the same in scripts and CI. Output is plain text: every line starts with a word, with no colours or animations.
+
+## Safety
+
+- **Offline.** No network requests, no telemetry.
+- **Stays in your project.** Every path is checked before writing; the CLI refuses to write outside the project folder, including through symbolic links.
+- **Runs nothing from the registry.** The registry is data only and is checked when it loads; any unknown field is an error.
+- **Commit the copies.** Keep `231ui/` and `231ui.json` in version control, like your own code.
+
+Updating copied files to a new 231UI version and showing differences (`diff` and `update`) are planned for a later milestone ([roadmap](/roadmap/)).

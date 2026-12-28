@@ -114,6 +114,28 @@ describe('component pages', () => {
   });
 });
 
+describe('CLI page', () => {
+  const page = read(join(CONTENT, 'cli.mdx'));
+  const cliSource = read(join(ROOT, 'packages', 'cli', 'src', 'cli.ts'));
+
+  it('documents every command and option', () => {
+    const block = /const OPTIONS = \{([\s\S]*?)\} as const;/.exec(cliSource)?.[1] ?? '';
+    const options = [...block.matchAll(/^\s*'?([a-z-]+)'?:/gm)].map((match) => `--${match[1]}`);
+    expect(options).toContain('--dry-run');
+    expect(options.filter((option) => !page.includes(`\`${option}`))).toEqual([]);
+    for (const command of ['init', 'add', 'list']) expect(page).toContain(`## ${command}`);
+  });
+
+  it('lists every registry entry', () => {
+    const { entries } = JSON.parse(
+      read(join(ROOT, 'packages', 'cli', 'build', 'entries.json')),
+    ) as {
+      entries: { name: string }[];
+    };
+    expect(entries.filter((entry) => !page.includes(`| \`${entry.name}\``))).toEqual([]);
+  });
+});
+
 describe('navigation', () => {
   const STATIC_PAGES = new Set(['/docs/components/']);
   const repoRoutes = new Set(
