@@ -1,6 +1,6 @@
 # 0002. Repository tooling
 
-- Status: Accepted
+- Status: Accepted (docs site amended by 0010; Commander.js dropped by 0013)
 - Date: 2026-12-18
 
 ## Context
