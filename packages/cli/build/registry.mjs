@@ -5,13 +5,15 @@
 //
 // Fails the build when a CSS component or element has no entry, when a copied
 // file imports something outside the copied set (other than @231ui/core), or
-// when an entry is malformed. Every copied file gets a one-line header and
+// when an entry or upgrade note is malformed (the finished manifest is checked
+// with the CLI's own validator, compiled by tsc just before this runs). Every copied file gets a one-line header and
 // loses its source map comment; the recorded sha256 is of the exact bytes the
 // CLI writes.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MANIFEST_SCHEMA, validateManifest } from '../dist/manifest.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const packages = join(root, '..');
@@ -156,7 +158,7 @@ function main() {
   checkCoverage();
   const names = new Set(entries.map((entry) => entry.name));
   const manifest = {
-    schema: 1,
+    schema: MANIFEST_SCHEMA,
     version,
     entries: entries.map((entry) => {
       for (const required of entry.requires) {
@@ -174,9 +176,12 @@ function main() {
         dependencies: web.dependencies,
         tokens: entry.name !== 'tokens',
         files: [...css, ...web.copied],
+        changes: entry.changes ?? [],
       };
     }),
   };
+  const problems = validateManifest(manifest);
+  if (problems.length > 0) fail(`invalid manifest:\n  ${problems.join('\n  ')}`);
 
   for (const [key, content] of files) {
     const path = join(out, 'files', ...key.split('/'));

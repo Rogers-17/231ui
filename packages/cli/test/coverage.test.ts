@@ -9,6 +9,7 @@ interface SourceEntry {
   requires: string[];
   css: string[];
   module?: string;
+  changes: { version: string; note: string }[];
 }
 
 const { entries } = JSON.parse(
@@ -43,6 +44,10 @@ describe('registry entries', () => {
     );
     expect(unknown).toEqual([]);
     expect(names).toContain('tokens');
+  });
+
+  it('each have a list of upgrade notes', () => {
+    expect(entries.filter((entry) => !Array.isArray(entry.changes))).toEqual([]);
   });
 
   it('give elements a module and CSS entries none', () => {

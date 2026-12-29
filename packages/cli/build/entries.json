@@ -1,5 +1,5 @@
 {
-  "$comment": "Registry entries for @231ui/cli. build/registry.mjs turns these into dist/registry/ from the built CSS and web packages, and fails if a component or element has no entry.",
+  "$comment": "Registry entries for @231ui/cli. build/registry.mjs turns these into dist/registry/ from the built CSS and web packages, and fails if a component or element has no entry. When a release changes an entry's CSS or element output, add a plain-text upgrade note to its \"changes\": { \"version\": \"<release>\", \"note\": \"What changed and what to do.\" }, oldest first.",
   "entries": [
     {
       "name": "tokens",
@@ -8,7 +8,8 @@
       "description": "Colour, spacing and type custom properties for light and dark themes. Copied by init.",
       "docs": "/docs/theming/",
       "requires": [],
-      "css": ["tokens.css"]
+      "css": ["tokens.css"],
+      "changes": []
     },
     {
       "name": "base",
@@ -17,7 +18,8 @@
       "description": "Optional page-level styles for body text, links and focus. Copied by init --base.",
       "docs": "/docs/theming/",
       "requires": [],
-      "css": ["base.css"]
+      "css": ["base.css"],
+      "changes": []
     },
     {
       "name": "field",
@@ -26,7 +28,8 @@
       "description": "Labels, hints, errors and fieldsets.",
       "docs": "/docs/components/field/",
       "requires": [],
-      "css": ["components/field.css"]
+      "css": ["components/field.css"],
+      "changes": []
     },
     {
       "name": "input",
@@ -35,7 +38,8 @@
       "description": "Text inputs and textareas.",
       "docs": "/docs/components/field/",
       "requires": [],
-      "css": ["components/input.css"]
+      "css": ["components/input.css"],
+      "changes": []
     },
     {
       "name": "select",
@@ -44,7 +48,8 @@
       "description": "Native select menus with a visible arrow.",
       "docs": "/docs/components/select/",
       "requires": [],
-      "css": ["components/select.css"]
+      "css": ["components/select.css"],
+      "changes": []
     },
     {
       "name": "button",
@@ -53,7 +58,8 @@
       "description": "Primary, secondary and danger buttons and button links.",
       "docs": "/docs/components/button/",
       "requires": [],
-      "css": ["components/button.css"]
+      "css": ["components/button.css"],
+      "changes": []
     },
     {
       "name": "input-group",
@@ -62,7 +68,8 @@
       "description": "An input joined to a text addon or a select, such as +231 or a currency.",
       "docs": "/docs/components/input-group/",
       "requires": ["input"],
-      "css": ["components/input-group.css"]
+      "css": ["components/input-group.css"],
+      "changes": []
     },
     {
       "name": "choice",
@@ -71,7 +78,8 @@
       "description": "Native checkboxes and radio buttons.",
       "docs": "/docs/components/choice/",
       "requires": ["field"],
-      "css": ["components/choice.css"]
+      "css": ["components/choice.css"],
+      "changes": []
     },
     {
       "name": "card",
@@ -80,7 +88,8 @@
       "description": "Bordered groups of related content.",
       "docs": "/docs/components/card/",
       "requires": [],
-      "css": ["components/card.css"]
+      "css": ["components/card.css"],
+      "changes": []
     },
     {
       "name": "badge",
@@ -89,7 +98,8 @@
       "description": "Short status labels.",
       "docs": "/docs/components/badge/",
       "requires": [],
-      "css": ["components/badge.css"]
+      "css": ["components/badge.css"],
+      "changes": []
     },
     {
       "name": "alert",
@@ -98,7 +108,8 @@
       "description": "Information, success, warning and error messages.",
       "docs": "/docs/components/alert/",
       "requires": [],
-      "css": ["components/alert.css"]
+      "css": ["components/alert.css"],
+      "changes": []
     },
     {
       "name": "table",
@@ -107,7 +118,8 @@
       "description": "Data tables that scroll on narrow screens.",
       "docs": "/docs/components/table/",
       "requires": [],
-      "css": ["components/table.css"]
+      "css": ["components/table.css"],
+      "changes": []
     },
     {
       "name": "skeleton",
@@ -116,7 +128,8 @@
       "description": "Loading placeholders.",
       "docs": "/docs/components/skeleton/",
       "requires": [],
-      "css": ["components/skeleton.css"]
+      "css": ["components/skeleton.css"],
+      "changes": []
     },
     {
       "name": "navbar",
@@ -125,7 +138,8 @@
       "description": "Site header navigation that works without JavaScript.",
       "docs": "/docs/components/navbar/",
       "requires": [],
-      "css": ["components/navbar.css"]
+      "css": ["components/navbar.css"],
+      "changes": []
     },
     {
       "name": "sidebar",
@@ -134,7 +148,8 @@
       "description": "Section navigation with a current-page marker.",
       "docs": "/docs/components/sidebar/",
       "requires": [],
-      "css": ["components/sidebar.css"]
+      "css": ["components/sidebar.css"],
+      "changes": []
     },
     {
       "name": "pagination",
@@ -143,7 +158,8 @@
       "description": "Links between pages of results.",
       "docs": "/docs/components/pagination/",
       "requires": [],
-      "css": ["components/pagination.css"]
+      "css": ["components/pagination.css"],
+      "changes": []
     },
     {
       "name": "utilities",
@@ -152,7 +168,8 @@
       "description": "Helper classes such as .lr-visually-hidden.",
       "docs": "/docs/accessibility/",
       "requires": [],
-      "css": ["components/utilities.css"]
+      "css": ["components/utilities.css"],
+      "changes": []
     },
     {
       "name": "dialog",
@@ -162,7 +179,8 @@
       "docs": "/docs/components/dialog/",
       "requires": ["button"],
       "css": ["components/dialog.css"],
-      "module": "dialog"
+      "module": "dialog",
+      "changes": []
     },
     {
       "name": "dropdown",
@@ -172,7 +190,8 @@
       "docs": "/docs/components/dropdown/",
       "requires": ["button"],
       "css": ["components/dropdown.css"],
-      "module": "dropdown"
+      "module": "dropdown",
+      "changes": []
     },
     {
       "name": "tabs",
@@ -182,7 +201,8 @@
       "docs": "/docs/components/tabs/",
       "requires": [],
       "css": ["components/tabs.css"],
-      "module": "tabs"
+      "module": "tabs",
+      "changes": []
     },
     {
       "name": "toast",
@@ -192,7 +212,8 @@
       "docs": "/docs/components/toast/",
       "requires": ["utilities"],
       "css": ["components/toast.css"],
-      "module": "toast"
+      "module": "toast",
+      "changes": []
     },
     {
       "name": "phone-input",
@@ -202,7 +223,8 @@
       "docs": "/docs/components/phone-input/",
       "requires": ["field", "input-group"],
       "css": [],
-      "module": "phone-input"
+      "module": "phone-input",
+      "changes": []
     },
     {
       "name": "county-select",
@@ -212,7 +234,8 @@
       "docs": "/docs/components/county-select/",
       "requires": ["field", "select"],
       "css": [],
-      "module": "county-select"
+      "module": "county-select",
+      "changes": []
     },
     {
       "name": "currency-input",
@@ -222,7 +245,8 @@
       "docs": "/docs/components/currency-input/",
       "requires": ["field", "input-group", "select", "utilities"],
       "css": [],
-      "module": "currency-input"
+      "module": "currency-input",
+      "changes": []
     }
   ]
 }

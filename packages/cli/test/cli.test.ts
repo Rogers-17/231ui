@@ -40,6 +40,7 @@ describe('231ui --help and --version', () => {
       '--dry-run',
       '--overwrite',
       '--strict',
+      '--resolved',
       '--cwd',
       '--css-dir',
       '--web-dir',
@@ -48,6 +49,9 @@ describe('231ui --help and --version', () => {
     ]) {
       expect(HELP).toContain(option);
     }
+    for (const command of ['init', 'add <name...>', 'list', 'diff [name...]', 'update [name...]']) {
+      expect(HELP).toContain(`  ${command} `);
+    }
   });
 
   it('exits 1 without a command, or with an unknown command or option', () => {
@@ -55,6 +59,8 @@ describe('231ui --help and --version', () => {
     expect(cli('deploy').io.err[0]).toContain('unknown command "deploy"');
     expect(cli('add', '--force', 'card').io.err[0]).toContain("Unknown option '--force'");
     expect(cli('list', '--base').io.err[0]).toContain('--base does not apply to list');
+    expect(cli('list', 'card').io.err[0]).toContain('list takes no names');
+    expect(cli('diff', '--dry-run').io.err[0]).toContain('--dry-run does not apply to diff');
     expect(cli('add', '--css-dir', 'x', 'card').code).toBe(1);
     expect(cli('init', '--framework', 'jquery').io.err[0]).toContain('--framework must be one of');
   });
@@ -170,7 +176,9 @@ describe('231ui add', () => {
       JSON.stringify({ dependencies: { '@231ui/core': VERSION } }),
     );
     cli('init');
-    expect(cli('add', 'phone').io.text()).toContain('@231ui/core is already in package.json.');
+    expect(cli('add', 'phone').io.text()).toContain(
+      `@231ui/core is already in package.json: keep it at ${VERSION}.`,
+    );
   });
 
   it('updates files nobody changed, skips customised ones and overwrites only on request', () => {

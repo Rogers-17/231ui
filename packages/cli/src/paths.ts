@@ -37,21 +37,26 @@ export function toProjectDir(root: string, input: string, option: string): strin
 export function resolveInside(root: string, path: string): string {
   const absolute = resolve(root, ...path.split('/'));
   if (!isInside(root, absolute) || absolute === resolve(root)) {
-    throw new CliError(`refusing to write outside the project: ${path}`);
+    throw new CliError(`refusing to use a path outside the project: ${path}`);
   }
   return absolute;
 }
 
 /**
- * Throws if writing `target` could leave the project: the file itself is a
- * symlink or a directory, or its nearest existing folder resolves (through
- * symlinks) outside the project.
+ * Throws if reading or writing `target` could leave the project: the file
+ * itself is a symlink or a directory, or its nearest existing folder resolves
+ * (through symlinks) outside the project.
  */
-export function assertWritable(root: string, target: string, display: string): void {
+export function assertInProject(
+  root: string,
+  target: string,
+  display: string,
+  verb: 'read' | 'write',
+): void {
   if (existsSync(target)) {
     const stat = lstatSync(target);
     if (stat.isSymbolicLink())
-      throw new CliError(`refusing to write through a symlink: ${display}`);
+      throw new CliError(`refusing to ${verb} through a symlink: ${display}`);
     if (!stat.isFile()) throw new CliError(`${display} exists and is not a file`);
   }
   let folder = dirname(target);
@@ -59,6 +64,11 @@ export function assertWritable(root: string, target: string, display: string): v
     folder = dirname(folder);
   }
   if (!isInside(realpathSync(root), realpathSync(folder))) {
-    throw new CliError(`refusing to write ${display}: its folder links outside the project`);
+    throw new CliError(`refusing to ${verb} ${display}: its folder links outside the project`);
   }
+}
+
+/** {@link assertInProject} before a write. */
+export function assertWritable(root: string, target: string, display: string): void {
+  assertInProject(root, target, display, 'write');
 }

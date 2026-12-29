@@ -4,8 +4,10 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { add } from './commands/add.js';
+import { diff } from './commands/diff.js';
 import { init } from './commands/init.js';
 import { list } from './commands/list.js';
+import { update } from './commands/update.js';
 import type { Io } from './commands/shared.js';
 import { FRAMEWORKS, isFramework, type Framework } from './detect.js';
 import { CliError } from './errors.js';
@@ -17,6 +19,7 @@ const OPTIONS = {
   'dry-run': { type: 'boolean' },
   overwrite: { type: 'boolean' },
   strict: { type: 'boolean' },
+  resolved: { type: 'boolean' },
   base: { type: 'boolean' },
   cwd: { type: 'string' },
   'css-dir': { type: 'string' },
@@ -33,7 +36,12 @@ const ALLOWED: Record<string, readonly OptionName[]> = {
   init: ['dry-run', 'overwrite', 'strict', 'base', 'css-dir', 'web-dir', 'framework'],
   add: ['dry-run', 'overwrite', 'strict', 'framework'],
   list: [],
+  diff: ['strict'],
+  update: ['dry-run', 'strict', 'resolved', 'framework'],
 };
+
+/** Commands that take component names. */
+const TAKES_NAMES = new Set(['add', 'diff', 'update']);
 
 export const HELP = `Usage: 231ui <command> [options]
 
@@ -44,11 +52,17 @@ Commands:
   init                 Write 231ui.json and copy the design tokens
   add <name...>        Copy components and what they require
   list                 Show every component
+  diff [name...]       Show how your copies differ from this version
+  update [name...]     Update the copies you did not change (default: all)
 
 Options:
   --dry-run            Show what would change; write nothing
-  --overwrite          Replace files you changed (default: skip them)
-  --strict             Exit with an error if a changed file was skipped
+  --overwrite          add, init: replace files you changed (default: skip them)
+  --strict             add, init, update: exit with an error if a changed file
+                       was skipped or is in conflict; diff: if a file is
+                       missing, outdated or in conflict
+  --resolved           update: record the named components' conflicting files
+                       as merged by hand
   --cwd <dir>          Project folder (default: the current folder)
   --css-dir <dir>      init: folder for CSS files (default: src/231ui/css or 231ui/css)
   --web-dir <dir>      init: folder for element files (default: src/231ui/web or 231ui/web)
@@ -60,7 +74,9 @@ Options:
 Examples:
   npx 231ui init
   npx 231ui add card dialog phone-input
-  npx 231ui add tabs --dry-run`;
+  npx 231ui add tabs --dry-run
+  npx 231ui diff dialog
+  npx 231ui update --dry-run`;
 
 export function cliVersion(): string {
   const manifest: unknown = JSON.parse(
@@ -105,7 +121,7 @@ function dispatch(argv: readonly string[], io: Io): number {
       throw new CliError(`--${name} does not apply to ${command}. Run 231ui --help.`);
     }
   }
-  if (command !== 'add' && names.length > 0)
+  if (!TAKES_NAMES.has(command) && names.length > 0)
     throw new CliError(`${command} takes no names: ${names.join(' ')}`);
 
   const context: Io = { ...io, cwd: resolve(io.cwd, values.cwd ?? '.') };
@@ -117,6 +133,15 @@ function dispatch(argv: readonly string[], io: Io): number {
   };
   const framework = frameworkOption(values.framework);
   if (command === 'list') return list(context, registry);
+  if (command === 'diff') return diff(context, registry, names, { strict: write.strict });
+  if (command === 'update') {
+    return update(context, registry, names, {
+      dryRun: write.dryRun,
+      strict: write.strict,
+      resolved: values.resolved === true,
+      framework,
+    });
+  }
   if (command === 'init') {
     return init(context, registry, {
       ...write,

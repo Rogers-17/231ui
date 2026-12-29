@@ -62,8 +62,8 @@ describe('validateManifest', () => {
     const problems = validateManifest(manifest);
     expect(problems).toContain('card requires unknown entry "missing"');
     expect(problems).toContain('entry "button" is listed twice');
-    expect(validateManifest({ ...clone(), schema: 2 })).toContain(
-      'manifest.schema: this CLI reads schema 1 only',
+    expect(validateManifest({ ...clone(), schema: 1 })).toContain(
+      'manifest.schema: this CLI reads schema 2 only',
     );
     expect(validateManifest(null)).toEqual(['manifest: must be an object']);
   });
@@ -78,5 +78,28 @@ describe('validateManifest', () => {
     expect(problems).toContain('entries[1].files[0].sha256: invalid value');
     expect(problems).toContain('entries[1].docs: invalid value');
     expect(problems).toContain('entries[1].dependencies name "Bad Name": invalid value');
+  });
+
+  it('checks upgrade notes: SemVer, oldest first, not newer than the registry, plain text', () => {
+    const manifest = clone();
+    const entry = at(entries(manifest), 3);
+    entry['changes'] = [
+      { version: '99.0.0', note: 'From the future.' },
+      { version: '1.0.0', note: 'Out of order.' },
+    ];
+    expect(validateManifest(manifest)).toEqual([
+      'dialog: note 99.0.0 is newer than the registry',
+      'dialog: notes must be oldest first',
+    ]);
+    entry['changes'] = [
+      { version: 'v1', note: 'x' },
+      { version: '1.0.0', note: '\u001b[31mred\u001b[0m' },
+      { version: '1.0.0', note: 'x'.repeat(301) },
+      { version: '1.0.0', note: 'ok', run: 'sh' },
+    ];
+    const problems = validateManifest(manifest);
+    expect(problems).toContain('entries[3].changes[0].version: must be a SemVer version');
+    expect(problems.filter((p) => p.includes('without control characters'))).toHaveLength(2);
+    expect(problems).toContain('entries[3].changes[3]: unknown field "run"');
   });
 });

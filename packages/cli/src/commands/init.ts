@@ -11,12 +11,15 @@ import { recordAfter } from '../plan.js';
 import { resolveEntries, type Registry } from '../registry.js';
 import {
   apply,
+  assertNoDowngrade,
   configLine,
   filesFor,
   finish,
   loadOrder,
+  laterVersion,
   openProject,
   plan,
+  withComponents,
   type Io,
   type WriteOptions,
 } from './shared.js';
@@ -32,9 +35,10 @@ function startingConfig(
   root: string,
   packageJson: unknown,
   options: InitOptions,
-  version: string,
+  registry: Registry,
 ): Config {
-  const existing = readConfig(root);
+  const version = registry.manifest.version;
+  const existing = readConfig(root, registry.manifest);
   if (existing !== null) {
     for (const [key, value] of [
       ['css', options.cssDir],
@@ -56,7 +60,7 @@ function startingConfig(
   const src = join(root, 'src');
   const dirs = defaultDirs(existsSync(src) && statSync(src).isDirectory());
   return {
-    schema: 1,
+    schema: 2,
     version,
     framework: options.framework ?? detectFramework(packageJson),
     paths: {
@@ -65,6 +69,7 @@ function startingConfig(
       web:
         options.webDir === undefined ? dirs.web : toProjectDir(root, options.webDir, '--web-dir'),
     },
+    components: {},
     files: {},
   };
 }
@@ -72,16 +77,22 @@ function startingConfig(
 export function init(io: Io, registry: Registry, options: InitOptions): number {
   const project = openProject(io.cwd);
   const version = registry.manifest.version;
-  const config = startingConfig(project.root, project.packageJson, options, version);
+  const config = startingConfig(project.root, project.packageJson, options, registry);
   const names = options.base ? ['tokens', 'base'] : ['tokens'];
   const entries = resolveEntries(registry.manifest, names);
+  assertNoDowngrade(config, entries, version);
   const steps = plan(project, filesFor(registry, entries, config, new Set(names)), config, options);
 
   io.stdout(
     `231UI ${version}: CSS in ${config.paths.css}/, elements in ${config.paths.web}/ (framework: ${config.framework})`,
   );
   stepLines(steps, options.dryRun).forEach((line) => io.stdout(line));
-  const next: Config = { ...config, version, files: recordAfter(config.files, steps) };
+  const next: Config = {
+    ...config,
+    version: laterVersion(config.version, version),
+    components: withComponents(config, entries, version),
+    files: recordAfter(config.files, steps),
+  };
   if (!options.dryRun) apply(project, steps, next);
   io.stdout(configLine(options.dryRun));
   const { css } = loadOrder(steps);

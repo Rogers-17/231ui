@@ -88,7 +88,7 @@ export function dependencyLines(
       `${dep.neededBy.join(', ')} import${dep.neededBy.length > 1 ? '' : 's'} ${dep.name} ${dep.version}.`,
     );
     if (dep.installed) {
-      lines.push(`  ${dep.name} is already in package.json.`);
+      lines.push(`  ${dep.name} is already in package.json: keep it at ${dep.version}.`);
       continue;
     }
     lines.push(
