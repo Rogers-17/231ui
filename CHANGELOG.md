@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format is based on 
 ### Added
 
 - `@231ui/cli` (ADR-0013): the `231ui` command copies components into a project as editable files. `init` writes `231ui.json` and copies the tokens; `add <name…>` copies components with everything they require and prints the `<link>`, `<script>` or `import` lines to load them; `list` shows all 24 entries. Works offline from a registry inside the package, never installs packages (it prints how to install `@231ui/core` from the tarballs, or an import map), never deletes files, never writes outside the project, and skips files you changed unless `--overwrite`. Options: `--dry-run`, `--strict`, `--cwd`, `--css-dir`, `--web-dir`, `--base`, `--framework`. No runtime dependencies.
+- `@231ui/cli` `diff` and `update` (ADR-0014): `231ui diff [name…]` shows the state of each copied file (`same`, `missing`, `outdated`, `customised`, `conflict`, `untracked`) and a unified diff against the installed version, with `--strict` for CI; `231ui update [name…]` updates files you did not change, creates files a component now needs, keeps files you changed, lists files no longer used, never deletes and never downgrades, and prints each component's upgrade notes. `--resolved` records a conflict you merged by hand. `231ui.json` schema 2 records each copied component's version; schema 1 files are migrated. Registry schema 2 adds upgrade notes (`changes`) per entry.
 - `pnpm release:pack` packs `231ui-cli-<version>.tgz`; `pnpm test:starters cli` installs it from the tarball in a clean project, copies components, checks that a customised file is kept and tests the page in Playwright with axe-core. New `starters/cli`.
 - Docs: CLI page; installation and getting started link to it.
 - Roadmap: Milestones 5b (CLI and source registry), 5c (CLI `diff` and `update`) and 5d (React and Vue adapters), before the Liberia components.
@@ -36,6 +37,7 @@ All notable changes to this project are documented here. The format is based on 
 
 ### Changed
 
+- `231ui add` and `init` refuse to replace components copied by a newer CLI; `add` says which version of `@231ui/core` to keep when it is already installed.
 - `pnpm test:starters` serves each starter on a free port instead of 4300, so a server from another project is never tested by mistake.
 - ADR-0002: Commander.js is no longer planned; the CLI uses `node:util` `parseArgs`.
 - Roadmap Milestone 5 complete; owner decision 7 recorded (build all of Milestone 5).

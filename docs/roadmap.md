@@ -86,11 +86,15 @@ Moved ahead of the Liberia components by the project owner on 2026-12-23 (taken 
 - ✅ CLI tarball in `pnpm release:pack`; clean-project install check in `pnpm test:starters`
 - ✅ CLI docs page; installation guide updated
 
-## Milestone 5c: CLI diff and update ⬜
+## Milestone 5c: CLI diff and update ✅ (2026-12-29)
 
-- ⬜ `231ui diff <name>`: show how copied files differ from the registry version
-- ⬜ `231ui update <name>`: update files the person has not changed; show, never overwrite, customised ones
-- ⬜ Upgrade notes per component in the registry
+Decision: [ADR-0014](adr/0014-cli-diff-and-update.md).
+
+- ✅ `231ui diff [name…]`: a state per file (`same`, `missing`, `outdated`, `customised`, `conflict`, `untracked`) and a unified diff against the registry version; `--strict` for CI
+- ✅ `231ui update [name…]`: updates files the person has not changed, creates new requirements, keeps customised and conflicting files, never deletes, never downgrades; `--resolved` after a manual merge
+- ✅ Upgrade notes per component in the registry (`changes`), printed by `update`
+- ✅ `231ui.json` schema 2 with per-component versions; schema 1 files migrate on the next write
+- ⬜ Three-way merging of conflicting files: needs a history of past file versions (future ADR)
 
 ## Milestone 5d: React and Vue adapters ⬜
 

@@ -202,25 +202,26 @@ In other languages, validate against `cdn/data/phone-numbering.json` and `cdn/da
 2. Copy it to `vendor/231ui/<new-version>/`, **next to** the old one.
 3. Update paths: for npm or pnpm, replace the snippet with the one from the new `package-overrides.json`; for HTML, change the version in `<link>` and `<script>` paths.
 4. `npm install` (or `pnpm install`), then run your tests and build.
-5. Commit the new folder, `package.json` and the lockfile **in one commit**, so it can be reverted as a unit.
-6. After the new version has run in production without problems, delete the old folder in a separate commit.
+5. If you copied components with the CLI (§14), run `npx 231ui update` after installing the new CLI tarball.
+6. Commit the new folder, `package.json`, the lockfile and any updated copies with `231ui.json` **in one commit**, so it can be reverted as a unit.
+7. After the new version has run in production without problems, delete the old folder in a separate commit.
 
 ## 12. Rolling back
 
 - **Not committed yet:** `git checkout -- package.json package-lock.json`, then `npm ci`.
-- **Committed or deployed:** `git revert <upgrade commit>`, then `npm ci`, build and redeploy. Because the old folder is still in the repository (step 6 above has not happened yet) and the lockfile has the old integrity hashes, this restores exactly the previous files.
+- **Committed or deployed:** `git revert <upgrade commit>`, then `npm ci`, build and redeploy. Because the old folder is still in the repository (step 7 above has not happened yet) and the lockfile has the old integrity hashes, this restores exactly the previous files.
 - **HTML sites:** point the `<link>` and `<script>` paths back to the old version folder and redeploy.
 
 ## 13. What is tested
 
-| Integration                                           | Status                                                                                                                        |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Plain HTML, classic script, opened from `file://`     | **Tested** on every change (Chromium; axe-core in light and dark themes; 320 px)                                              |
-| React 19.3 + Vite 8, installed with npm and with pnpm | **Tested** on every change, from the tarballs in a clean project                                                              |
-| Next.js 16.5 App Router, installed with npm           | **Tested** on every change, production build, no hydration warnings                                                           |
-| The elements themselves                               | **Tested** in Chromium, Firefox, WebKit, a mobile viewport, with JavaScript disabled and on a slow network (repository tests) |
-| Components copied with the CLI (`231ui add`)          | **Tested** on every change: CLI installed from its tarball, copied dialog and CSS in Chromium with axe-core                   |
-| Yarn, Vue, Nuxt, Angular, Svelte, Astro               | **Untested.** Standard custom elements should work; report what you find                                                      |
+| Integration                                           | Status                                                                                                                                  |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Plain HTML, classic script, opened from `file://`     | **Tested** on every change (Chromium; axe-core in light and dark themes; 320 px)                                                        |
+| React 19.3 + Vite 8, installed with npm and with pnpm | **Tested** on every change, from the tarballs in a clean project                                                                        |
+| Next.js 16.5 App Router, installed with npm           | **Tested** on every change, production build, no hydration warnings                                                                     |
+| The elements themselves                               | **Tested** in Chromium, Firefox, WebKit, a mobile viewport, with JavaScript disabled and on a slow network (repository tests)           |
+| Components copied with the CLI (`231ui add`)          | **Tested** on every change: CLI installed from its tarball, `add`, `diff` and `update`, copied dialog and CSS in Chromium with axe-core |
+| Yarn, Vue, Nuxt, Angular, Svelte, Astro               | **Untested.** Standard custom elements should work; report what you find                                                                |
 
 ## 14. Copying components with the CLI
 
@@ -235,7 +236,8 @@ npx 231ui add card dialog phone-input
 - The CLI works offline, never runs a package manager and never deletes files. It prints the `<link>`, `<script>` or `import` lines to add.
 - `231ui.json` records a checksum of every file it wrote. Running `add` again updates files you did not change and skips the ones you did, unless you pass `--overwrite`. Commit `231ui/` and `231ui.json`.
 - The phone, county and currency elements import `@231ui/core`. Install it from the tarballs with the overrides in §6, or, without a build step, map it with the import map `add` prints.
-- Copies do not upgrade themselves: after an upgrade (§11), install the new CLI tarball and run `npx 231ui add <names>` again. `diff` and `update` are planned (roadmap Milestone 5c).
+- Copies do not upgrade themselves. After an upgrade (§11), install the new CLI tarball, then run `npx 231ui diff` to see what changed and `npx 231ui update` to copy it (ADR-0014). `update` replaces only files you did not change, prints each component's upgrade notes and lists files no longer used; it never deletes. A file you changed that 231UI also changed is reported as a `conflict` and kept: merge it by hand, then run `npx 231ui update <name> --resolved`.
+- `npx 231ui diff --strict` in CI fails when a copy is missing, outdated or in conflict.
 
 Full reference: the CLI page on the documentation site, or `npx 231ui --help`.
 

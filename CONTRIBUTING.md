@@ -63,6 +63,7 @@ scripts/    repo tooling (clean, size budgets, versioning, release:pack, test:st
 - Updates docs and `CHANGELOG.md` (under **Unreleased**) for user-visible changes.
 - For a new or changed component: updates its page in `apps/docs/src/content/docs/components/`, with at least one example in `apps/docs/src/examples/<component>/` (the same file is the live preview and the copyable code), and adds it to `apps/docs/src/lib/nav.ts`. `pnpm test` fails if a public export or CSS component has no page.
 - For a new component: adds a registry entry in `packages/cli/build/entries.json`, so `231ui add` can copy it. `pnpm test` and `pnpm build` fail if a CSS component or element has no entry.
+- For a change to a component's CSS or element output: adds an upgrade note to the entry's `changes` in `packages/cli/build/entries.json`, `{ "version": "<next release>", "note": "What changed and what to do." }`, oldest first, plain text, at most 300 characters. `231ui update` prints it to people who copied the component (ADR-0014).
 - Keeps scope focused: one concern per pull request.
 - Follows [Conventional Commits](https://www.conventionalcommits.org/) for commit messages, e.g. `feat(core): add formatPhone national style`, `fix(css): restore select arrow in RTL`, `data(phone): add 889 block (LTA 2025-05-22)`.
 

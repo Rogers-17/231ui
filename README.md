@@ -15,7 +15,7 @@
 | [`@231ui/core`](packages/core)     | Liberian phone validation and formatting, county lookup, exact LRD/USD money handling, for browsers and Node.                                                                      | Experimental |
 | [`@231ui/data`](packages/data)     | Versioned datasets with provenance: LTA numbering plan, 15 counties, currencies. JSON for any language.                                                                            | Experimental |
 | [`@231ui/web`](packages/web)       | Custom elements: `<lr-phone-input>`, `<lr-county-select>`, `<lr-currency-input>`, plus `<lr-dialog>`, `<lr-dropdown>`, `<lr-tabs>`, `<lr-toast-region>`. One script, ~8.5 KB gzip. | Experimental |
-| [`@231ui/cli`](packages/cli)       | `npx 231ui add card dialog`: copies components into your project as files you can edit. Offline; never overwrites your changes.                                                    | Experimental |
+| [`@231ui/cli`](packages/cli)       | `npx 231ui add card dialog`: copies components into your project as files you can edit; `diff` and `update` after an upgrade. Offline; never overwrites your changes.              | Experimental |
 
 ## Quick look
 
@@ -88,6 +88,7 @@ To edit components like your own code, copy them in with the CLI instead (see [`
 npm install -D ./vendor/231ui/0.1.0-alpha.0/npm/231ui-cli-0.1.0-alpha.0.tgz
 npx 231ui init
 npx 231ui add card dialog phone-input
+npx 231ui update        # after installing a newer CLI: updates the copies you did not change
 ```
 
 ## Try the examples
