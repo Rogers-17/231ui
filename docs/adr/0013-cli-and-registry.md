@@ -1,6 +1,6 @@
 # 0013. CLI and source registry: copy-in, offline, path-safe, never overwrites changes
 
-- Status: Accepted
+- Status: Accepted (diff and update added by [ADR-0014](0014-cli-diff-and-update.md))
 - Date: 2026-12-28
 
 ## Context
@@ -49,5 +49,5 @@ This amends ADR-0002: Commander.js is no longer planned.
 
 - Every new component needs a registry entry; `pnpm test` and `pnpm build` fail otherwise (CONTRIBUTING).
 - Copied element files import each other by relative path and `@231ui/core` by name. Pages without a build step need an import map for the three Liberia elements; the CLI prints it.
-- Copies do not update themselves. Re-running `add` updates untouched files; `diff` and `update` for customised files are Milestone 5c. Framework wrappers (`@231ui/react`, `@231ui/vue`) are Milestone 5d and will be added to the registry with their own ADR.
+- Copies do not update themselves. Re-running `add` updates untouched files; `diff` and `update` for customised files are Milestone 5c (ADR-0014). Framework wrappers (`@231ui/react`, `@231ui/vue`) are Milestone 5d and will be added to the registry with their own ADR.
 - A remote registry, third-party registries and an `--install` option each need a new ADR. Third-party registries would also need signing, because the checksums in this design only protect against corruption, not against a malicious registry.

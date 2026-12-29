@@ -15,7 +15,8 @@ Each record captures one significant decision: its context, the options consider
 | [0009](0009-pre-release-distribution.md)              | Pre-release distribution: lockstep versions, versioned artifact folders, mandatory `@231ui/*` overrides | Accepted                         |
 | [0010](0010-documentation-site.md)                    | Static Astro documentation site built with 231UI, strict CSP, Pagefind search, sandboxed playground     | Accepted                         |
 | [0011](0011-interactive-components.md)                | Interactive components: native elements first, readable no-JS fallbacks, one bundle                     | Accepted                         |
-| [0013](0013-cli-and-registry.md)                      | CLI and source registry: copy-in, offline, path-safe, never overwrites changes                          | Accepted                         |
+| [0013](0013-cli-and-registry.md)                      | CLI and source registry: copy-in, offline, path-safe, never overwrites changes                          | Accepted (amended by 0014)       |
+| [0014](0014-cli-diff-and-update.md)                   | CLI diff and update: per-component versions, file states, upgrade notes, no merging                     | Accepted                         |
 
 ## Template
 
