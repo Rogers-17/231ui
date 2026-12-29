@@ -1,6 +1,6 @@
 ---
 title: CLI
-description: Copy 231UI components into your project as files you can edit, with 231ui init, add and list. Offline, no prompts, never overwrites your changes.
+description: Copy 231UI components into your project as files you can edit, with 231ui init, add and list, then compare and update them with diff and update. Offline, no prompts, never overwrites your changes.
 status: experimental
 ---
 
@@ -132,16 +132,103 @@ Shows every component, what it also copies and which packages it imports.
 | `county-select`  | Element | `field`, `select`                             | `@231ui/core` |
 | `currency-input` | Element | `field`, `input-group`, `select`, `utilities` | `@231ui/core` |
 
-## Options for every command
+## diff
 
-| Option            | Meaning                                                                          |
-| ----------------- | -------------------------------------------------------------------------------- |
-| `--dry-run`       | Show what would change and write nothing, not even `231ui.json`                  |
-| `--overwrite`     | Replace files you changed                                                        |
-| `--strict`        | Exit with code 1 when a file of a component you named was skipped (useful in CI) |
-| `--cwd <dir>`     | Run in another project folder                                                    |
-| `-h`, `--help`    | Show help                                                                        |
-| `-v`, `--version` | Show the version                                                                 |
+```bash
+npx 231ui diff                 # every component in 231ui.json
+npx 231ui diff card dialog     # only these, and what they need
+```
+
+Compares your copies with the version of the CLI you have installed. It prints one line per file, then a unified diff for each file that differs: lines starting with `-` are in your copy, lines starting with `+` are in 231UI. It writes nothing.
+
+```text
+231UI 0.1.0-alpha.1 compared with your copies:
+  same        231ui/css/tokens.css
+  customised  231ui/css/card.css
+  outdated    231ui/css/dialog.css
+
+--- 231ui/css/dialog.css (your copy)
++++ 231ui/css/dialog.css (231UI 0.1.0-alpha.1)
+@@ -12,3 +12,3 @@
+…
+```
+
+| State        | Meaning                                                                    |
+| ------------ | -------------------------------------------------------------------------- |
+| `same`       | Your copy is the same as this version                                      |
+| `missing`    | The file is not in your project                                            |
+| `outdated`   | You did not change the file, and this version has a newer one              |
+| `customised` | You changed the file; this version did not change it                       |
+| `conflict`   | You changed the file, and this version changed it too                      |
+| `untracked`  | The file was there before the CLI copied it, and differs from this version |
+
+When the only difference is the line endings (an editor saved the file with Windows line endings), `diff` says so instead of showing every line.
+
+With `--strict`, `diff` exits with code 1 when a file is `missing`, `outdated` or in `conflict`: a CI check that your copies are current. Customised files pass.
+
+## update
+
+```bash
+npx 231ui update               # every component in 231ui.json
+npx 231ui update dialog        # only this one, and what it needs
+npx 231ui update --dry-run     # show what would change
+```
+
+Brings your copies up to the version of the CLI you have installed:
+
+- **Files you did not change** are replaced with the new version (`update`).
+- **Files a component now needs** are created (`create`), and the CLI prints their `<link>` or `import` lines.
+- **Files you changed** are kept as they are: `keep (customised)` when 231UI did not change them, `conflict` when it did.
+- **Files no component uses any more** are listed as `unused`. The CLI never deletes files: delete them yourself once nothing imports them.
+- **Upgrade notes** for each component, from the version you copied to this one, are printed in order.
+
+```text
+231UI 0.1.0-alpha.1:
+  unchanged          231ui/css/tokens.css
+  conflict           231ui/css/button.css
+  update             231ui/css/dialog.css
+  …
+  write              231ui.json
+
+Upgrade notes:
+  dialog 0.1.0-alpha.1: Dialog padding changed.
+
+Summary: 5 updated, 4 unchanged, 1 conflict.
+```
+
+`update` never downgrades: a component copied by a newer CLI is left alone, with a message to install that version. `--strict` makes `update` exit with code 1 when a file is in conflict.
+
+### Merging a conflict
+
+A conflict means you and 231UI both changed a file. The CLI keeps your copy; it cannot merge the two, because the registry has only the new version. To merge:
+
+1. Run `npx 231ui diff <name>` and copy the `+` lines you want into your file.
+2. Run `npx 231ui update <name> --resolved`. This records your merged file against the new version, so the next `diff` shows it as `customised`, not `conflict`.
+
+To take the new version and drop your changes instead, run `npx 231ui add <name> --overwrite`.
+
+## Upgrading copied components
+
+The CLI version is the component version. To move to a new 231UI release:
+
+1. Vendor the new release folder and install its CLI tarball, as in [Install](#install).
+2. Run `npx 231ui diff` to see what changed, and `npx 231ui update` to copy it.
+3. Keep `@231ui/core` (if `update` says a component imports it) at the same version as the CLI.
+4. Commit `231ui.json` and the updated files together.
+
+An older CLI cannot read a `231ui.json` written by a newer one: upgrade the CLI and the copies together.
+
+## Options
+
+| Option            | Commands                | Meaning                                                                                             |
+| ----------------- | ----------------------- | --------------------------------------------------------------------------------------------------- |
+| `--dry-run`       | init, add, update       | Show what would change and write nothing, not even `231ui.json`                                     |
+| `--overwrite`     | init, add               | Replace files you changed                                                                           |
+| `--strict`        | init, add, diff, update | Exit with code 1 when a file of a component you named was skipped, or (diff, update) is in conflict |
+| `--resolved`      | update                  | Record the named components' conflicting files as merged by hand                                    |
+| `--cwd <dir>`     | all                     | Run in another project folder                                                                       |
+| `-h`, `--help`    |                         | Show help                                                                                           |
+| `-v`, `--version` |                         | Show the version                                                                                    |
 
 The CLI never asks questions, so it runs the same in scripts and CI. Output is plain text: every line starts with a word, with no colours or animations.
 
@@ -150,6 +237,5 @@ The CLI never asks questions, so it runs the same in scripts and CI. Output is p
 - **Offline.** No network requests, no telemetry.
 - **Stays in your project.** Every path is checked before writing; the CLI refuses to write outside the project folder, including through symbolic links.
 - **Runs nothing from the registry.** The registry is data only and is checked when it loads; any unknown field is an error.
-- **Commit the copies.** Keep `231ui/` and `231ui.json` in version control, like your own code.
-
-Updating copied files to a new 231UI version and showing differences (`diff` and `update`) are planned for a later milestone ([roadmap](/roadmap/)).
+- **Never overwrites your changes or deletes files**, in `add` or `update`, unless you pass `--overwrite` to `add`.
+- **Commit the copies.** Keep `231ui/` and `231ui.json` in version control, like your own code: your own Git history is the best record of what you changed.

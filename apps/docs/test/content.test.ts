@@ -123,7 +123,10 @@ describe('CLI page', () => {
     const options = [...block.matchAll(/^\s*'?([a-z-]+)'?:/gm)].map((match) => `--${match[1]}`);
     expect(options).toContain('--dry-run');
     expect(options.filter((option) => !page.includes(`\`${option}`))).toEqual([]);
-    for (const command of ['init', 'add', 'list']) expect(page).toContain(`## ${command}`);
+    const allowed = /const ALLOWED[^=]*= \{([\s\S]*?)\};/.exec(cliSource)?.[1] ?? '';
+    const commands = [...allowed.matchAll(/^\s*([a-z]+):/gm)].map((match) => match[1]);
+    expect(commands).toEqual(expect.arrayContaining(['init', 'add', 'list', 'diff', 'update']));
+    expect(commands.filter((command) => !page.includes(`\n## ${command}\n`))).toEqual([]);
   });
 
   it('lists every registry entry', () => {
