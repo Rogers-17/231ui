@@ -194,8 +194,19 @@ function runCli(dir, env, ver) {
     strictFailed = true;
   }
   if (!strictFailed) fail('231ui add --strict did not fail on a customised file');
+
+  const diff = cli('diff', 'card', '--strict');
+  if (!diff.includes('  customised  231ui/css/card.css')) fail('231ui diff did not show card.css');
+  if (!diff.includes('-/* customised by the starter test */')) fail('231ui diff showed no diff');
+  const updated = cli('update');
+  if (!updated.includes('keep (customised)  231ui/css/card.css'))
+    fail('231ui update did not keep the customised file');
+  if (!/^Summary: .*unchanged/m.test(updated)) fail('231ui update printed no summary');
+  if (!readFileSync(card, 'utf8').includes('customised by the starter test')) {
+    fail('231ui update overwrote a customised file');
+  }
   if (existsSync(join(dir, 'node_modules/@231ui/core'))) fail('the CLI installed a package');
-  console.log('✓ 231ui init and add copied the files and kept the customised one');
+  console.log('✓ 231ui init, add, diff and update copied the files and kept the customised one');
 }
 
 async function runCase({ starter, pm }, work, artifacts, ver) {
